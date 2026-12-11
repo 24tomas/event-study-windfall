@@ -1,0 +1,22 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+.Renviron
+*.Rcheck/
+renv/library/
+renv/staging/
+
+# Výstupy, které se dají znovu vygenerovat
+*.html
+*_cache/
+*_files/
+
+# Data (odkomentuj, pokud jsou velká nebo licencovaná)
+# data/raw/
+
+# Systémové soubory
+.DS_Store
+Thumbs.db
+*.log

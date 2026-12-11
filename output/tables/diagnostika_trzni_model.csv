@@ -1,0 +1,65 @@
+rada,test,H0,H1,statistika,p_hodnota,zamitame_H0,interpretace
+CEZ,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.8739839409159185,0.20784102406795696,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+CEZ,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-5.5772339270103,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+CEZ,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,1.8603727601804247,0.26975861105750043,FALSE,Autokorelaci reziduí 1. řádu neprokazujeme.
+CEZ,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,10.165510123817322,0.42609457614889634,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+CEZ,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,5.185227424562935,0.02277969081944778,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+CEZ,White,homoskedasticita,rozptyl závisí na Rm a Rm²,6.753025390994594,0.034166395848201615,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+CEZ,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),69.20223116347763,1.5018030199818492e-13,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+CEZ,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,61.537111208648454,4.340972026284362e-14,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+KOMB,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.5469314049914615,0.34553286110593484,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+KOMB,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-4.89751620250384,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+KOMB,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.0930968074445806,0.45754381505148295,FALSE,Autokorelaci reziduí 1. řádu neprokazujeme.
+KOMB,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,16.64250044772428,0.08265839123769281,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+KOMB,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,6.383562587341055,0.011518200219612081,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+KOMB,White,homoskedasticita,rozptyl závisí na Rm a Rm²,17.52594134316687,1.5641924749762744e-4,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+KOMB,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),21.25807402311627,7.23968507850477e-4,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+KOMB,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,1228.480979036494,0,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+MONET,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.6195723158504562,0.31495043363135544,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+MONET,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-5.663079382222028,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+MONET,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.0390711843840355,0.7533397365966418,FALSE,Autokorelaci reziduí 1. řádu neprokazujeme.
+MONET,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,8.891801403069016,0.5424019596399605,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+MONET,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,4.134762261296628,0.04201096812752654,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+MONET,White,homoskedasticita,rozptyl závisí na Rm a Rm²,5.558484507771735,0.06208553463035903,FALSE,Heteroskedasticitu (White) neprokazujeme.
+MONET,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),2.898331511122032,0.7156565396245606,FALSE,ARCH efekty neprokazujeme.
+MONET,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,663.3999971753797,0,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+BANKY,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.59090079001598,0.3270213844089477,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+BANKY,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-5.105519771845253,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+BANKY,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.140088395327841,0.2645310994775906,FALSE,Autokorelaci reziduí 1. řádu neprokazujeme.
+BANKY,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,18.142338498888638,0.05260953769949117,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+BANKY,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,7.597267259491448,0.0058456836526266645,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+BANKY,White,homoskedasticita,rozptyl závisí na Rm a Rm²,17.800521400020216,1.3635337452189852e-4,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+BANKY,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),16.911959306793886,0.004669830839599076,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+BANKY,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,1663.7078922235723,0,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+LS,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,1.636125954606315,0.003940661077611322,TRUE,Rezidua jsou autokorelovaná (1. řád) → klasické směrodatné chyby mohou být zkreslené.
+LS,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,13.510049978933536,0.19653497382803753,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+LS,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,0.9751886808535613,0.3233895370685003,FALSE,Heteroskedasticitu závislou na tržním výnosu neprokazujeme.
+LS,White,homoskedasticita,rozptyl závisí na Rm a Rm²,6.2762307346210005,0.043364446992890826,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+LS,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),37.32012385955427,5.166468114793251e-7,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+LS,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,24.381085810106043,5.0782547678096535e-6,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+ERBAG,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-1.879732580314764,0.6264291139958191,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+ERBAG,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-4.636151616955974,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+ERBAG,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.332886339840217,0.008157668601666525,TRUE,Rezidua jsou autokorelovaná (1. řád) → klasické směrodatné chyby mohou být zkreslené.
+ERBAG,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,23.253489977217125,0.009848603042450388,TRUE,Rezidua jsou autokorelovaná do 10. řádu → klasické směrodatné chyby mohou být zkreslené.
+ERBAG,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,7.909243706036379,0.004918282708200594,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+ERBAG,White,homoskedasticita,rozptyl závisí na Rm a Rm²,10.64870162353971,0.004871512516502417,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+ERBAG,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),107.64609967600481,1.2876828378421287e-21,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+ERBAG,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,1138.5578919801048,0,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+VIG,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-1.963353954731469,0.5912238200618312,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+VIG,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-5.142422656670957,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+VIG,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.252802065074447,0.04442524913807347,TRUE,Rezidua jsou autokorelovaná (1. řád) → klasické směrodatné chyby mohou být zkreslené.
+VIG,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,11.358251298010343,0.3302963670740331,FALSE,Autokorelaci reziduí do 10. řádu neprokazujeme.
+VIG,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,7.390564864328031,0.006556689449601952,TRUE,Rozptyl reziduí závisí na tržním výnosu (heteroskedasticita).
+VIG,White,homoskedasticita,rozptyl závisí na Rm a Rm²,7.6045923723921,0.02231946332814494,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+VIG,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),60.48647457742254,9.64254981057347e-12,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+VIG,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,108.17292473390444,0,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+TABAK,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.4363000969418858,0.3921095616846427,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+TABAK,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-5.276321911648968,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
+TABAK,Durbin-Watson,rezidua bez autokorelace 1. řádu,autokorelace 1. řádu,2.5035065000461616,6.354756888089128e-5,TRUE,Rezidua jsou autokorelovaná (1. řád) → klasické směrodatné chyby mohou být zkreslené.
+TABAK,Ljung-Box (10),rezidua bez autokorelace do 10. řádu,autokorelace do 10. řádu,53.76363907741958,5.3697221780169e-8,TRUE,Rezidua jsou autokorelovaná do 10. řádu → klasické směrodatné chyby mohou být zkreslené.
+TABAK,Breusch-Pagan,homoskedasticita,rozptyl závisí na Rm,2.079884480305789,0.14925147132802535,FALSE,Heteroskedasticitu závislou na tržním výnosu neprokazujeme.
+TABAK,White,homoskedasticita,rozptyl závisí na Rm a Rm²,9.969186629308268,0.006842560230654967,TRUE,Rozptyl reziduí závisí na tržním výnosu nebo jeho čtverci (heteroskedasticita).
+TABAK,ARCH LM (5),bez ARCH efektů,ARCH efekty (shlukování volatility),65.61768243869317,8.343564890551625e-13,TRUE,Rezidua mají ARCH efekty (shlukování volatility) → GARCH robustnost.
+TABAK,Jarque-Bera,normální rozdělení reziduí,nenormální rozdělení,9.908513112496324,0.0070533220791282325,TRUE,"Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado)."
+STOXX,ADF – log cena,jednotkový kořen (nestacionarita),stacionarita,-2.3831871435713428,0.4144705566832926,FALSE,Jednotkový kořen nezamítáme: log cena je nestacionární.
+STOXX,ADF – výnos,jednotkový kořen (nestacionarita),stacionarita,-6.158110003661344,0.01,TRUE,Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.
