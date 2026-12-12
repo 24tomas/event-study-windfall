@@ -193,10 +193,10 @@ text_udalosti <- tribble(
     "Premiér Fiala pro ČT: energetické firmy se musí o mimořádné zisky podělit (speciální daň, nebo dobrovolná platba)",
     "ČEZ (energetika)",
     "Výsledky: 28. 7. Moneta, 1. 8. Erste, 3. 8. KB; 4. 8. rozhodnutí ČNB", "ČT",
-  "E1",  "6. 10. 2022, 17:47",
+  "E1",  "6. 10. 2022, 18:15",
     "MF oznámilo návrh a parametry daně: přirážka 60 \\% v letech 2023–2025",
     "ČEZ, KB, Moneta",
-    "4. 10. návrh dividendy KB; 6. 10. únik podoby daně a nařízení EU 2022/1854", "MF, ČTK",
+    "4. 10. návrh dividendy KB; 6. 10. únik podoby daně a nařízení EU 2022/1854", "MF",
   "E2",  "18. 10. 2022 večer",
     "Lídři koalice: daň i za rok 2022",
     "ČEZ, KB, Moneta",
@@ -206,8 +206,8 @@ text_udalosti <- tribble(
     "ČEZ, KB, Moneta",
     "Výsledky: 27. 10. Moneta, 4. 11. KB a Erste, 10. 11. ČEZ; 3. 11. rozhodnutí ČNB", "ČTK")
 # Doložení zdrojů: E2 ČTK na webu ČT24 19. 10. 2022 (dohoda lídrů „v úterý večer“), obrat vlády Patria.cz 19. 10. 2022
-# v 16:07; E3 ČTK (České noviny) 4. 11. 2022, 13:17; E1 ČTK (České noviny) 6. 10. 2022 v 17:47 a tisková zpráva MF
-# v 18:15; E0a a E0b viz CLAUDE.md.
+# v 16:07; E3 ČTK (České noviny) 4. 11. 2022, 13:17; E1 tisková zpráva MF č. 48951 ze 6. 10. 2022 v 18:15
+# (prezentace MF z 6. 10. 2022 a večerní komentář Fio ve 22:43); E0a a E0b viz CLAUDE.md.
 tab1 <- text_udalosti |> inner_join(udalosti, by = "id")
 stopifnot(identical(tab1$id, udalosti_hlavni))
 kalendar <- nacti_vynosy()$datum
@@ -230,7 +230,7 @@ uloz_tabulku(
                     Firmy = str_remove(firmy, fixed(" (energetika)")), Zdroj = zdroj),
   "tab1_udalosti", "Přehled hlavních událostí v roce 2022", zdroj_zprav,
   paste0("Den t = 0 je první obchodní den, kdy se zpráva mohla promítnout do závěrečného kurzu na PSE. ",
-         "U E1 uvádíme čas zprávy ČTK (17:47). Tisková zpráva MF vyšla v 18:15. ",
+         "U E1 uvádíme čas zveřejnění tiskové zprávy MF (18:15, po závěrečné aukci PSE). ",
          "Souběžné zprávy v okně [-5, +5] uvádíme podle událostí. ",
          paste0(tab1$id, " (", sub("Výsledky: ", "výsledky firem ", tab1$soubezne), ")", collapse = ". "), "."),
   zarovnani = c("l", "l", sloupec_textu(2.2), "r", sloupec_textu(5.1), sloupec_textu(1.7), sloupec_textu(1.6)), mezera = 4,
@@ -343,7 +343,7 @@ model5    <- cti("trzni_model_odhad") |>
 # Pro poznámku pod tabulkou odvodíme závěr z nezaokrouhlených p-hodnot.
 zamitame <- function(test) {
   ano <- model5$rada[model5[[test]] < alfa]
-  if (length(ano) == nrow(model5)) "u všech řad" else if (!length(ano)) "u žádné řady" else paste0("pro řady ", paste(nazvy[ano], collapse = ", "))
+  if (length(ano) == nrow(model5)) "u všech řad" else if (!length(ano)) "u žádné řady" else paste0("pro řady ", paste(str_replace(nazvy[ano], fixed(" $-$ "), " - "), collapse = ", "))
 }
 tab5 <- model5 |>
   transmute(`Řada` = nazvy[rada], `$\\alpha$ (\\%)` = cislo(100 * alfa, 3), `$\\beta$` = cislo(beta, 2),
@@ -498,8 +498,8 @@ uloz_tabulku(
                          `$\\nu$` = cislo(if_else(is.finite(nu), nu, NA), 2),
                          !!radky("dlouhodobá", "$\\sigma$ (\\%)") := procento(sigma_dlouhodoba), BIC = cislo(BIC, 3)),
   "priloha_garch", "Odhadnuté parametry modelů GARCH", zdroj_data,
-  paste("Odhad jen z odhadovacího okna (250 dní). U KB, Monety a portfolia bank vychází b přibližně 0, model je fakticky ARCH(1).",
-        "AR(1) koeficient u rozdílu ČEZ - banky: p = ", sub(".", ",", sprintf("%.3f", garch_par$p_rho[garch_par$model == "LS"]), fixed = TRUE), "."),
+  paste0("Odhad jen z odhadovacího okna (250 dní). U KB, Monety a portfolia bank vychází b přibližně 0, model je fakticky ARCH(1). ",
+         "AR(1) koeficient u rozdílu ČEZ - banky: p = ", sub(".", ",", sprintf("%.3f", garch_par$p_rho[garch_par$model == "LS"]), fixed = TRUE), "."),
   panel = garch_par$panel, mezera = 4)
 
 # --- Alternativní specifikace: trh, okno, nulová α, Dimson, β = 1 ---------------------------------------------------------------
@@ -720,8 +720,9 @@ uloz_graf <- function(graf, nazev, vyska) {
 # Návrh titulku: Vývoj cen akcií a evropského trhu v období zpráv o mimořádné dani
 # Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
 # Poznámka: Základ 100 připadá na poslední obchodní den před odhadovacím oknem.
-# Akcie jsou upravené o dividendy. Portfolio KB a Monety má denně stejné váhy.
-# STOXX Europe 600 je cenový index v EUR. Svislice značí t = 0, šedá plocha odhadovací okno.
+# Akcie jsou upravené o dividendy (pokles ČEZ kolem 1. 7. je tedy už po očištění o dividendu 48 Kč).
+# Portfolio KB a Monety má denně stejné váhy. STOXX Europe 600 je cenový index v EUR.
+# Svislice značí t = 0, šedá plocha odhadovací okno.
 vynosy_g  <- nacti_vynosy()
 okno_dny  <- okno_odhadu(vynosy_g)
 zaklad    <- max(vynosy_g$datum[vynosy_g$datum < min(okno_dny)])             # den, ke kterému normujeme

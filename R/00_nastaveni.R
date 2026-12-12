@@ -106,7 +106,7 @@ stahovani_od   <- as.Date("2020-12-01")
 stahovani_do   <- as.Date("2023-01-01")   # Yahoo bere konec jako "do" (exkluzivně)
 
 # --- Události -------------------------------------------------------------------
-# t = 0 = obchodní den, kdy se zpráva mohla promítnout do cen Na PSE se
+# t = 0 = obchodní den, kdy se zpráva mohla promítnout do cen. Na PSE se
 # obchoduje kontinuálně do 16:10, závěrečný kurz určí závěrečná aukce do cca 16:15;
 # zpráva po stanovení závěrečného kurzu -> následující obchodní den. Zdroje: MF, ČTK, ČT24.
 # tyka_se: "energetika" = zpráva se týkala jen energetických firem (banky jsou
@@ -122,7 +122,7 @@ udalosti <- tribble(
   "E0b",  "neoficialni", as.Date("2022-08-01"),   TRUE,    "energetika", "30. 7. 2022 (so): Fiala pro ČT – energetické firmy se musí o zisky podělit",
   "E0c1", "neoficialni", as.Date("2022-08-10"),   FALSE,   "vse",        "10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ (doplňkově)",
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
-  "E1",   "oficialni",   as.Date("2022-10-07"),   TRUE,    "vse",        "6. 10. 2022 17:47: MF/Stanjura oznámil návrh a parametry daně",
+  "E1",   "oficialni",   as.Date("2022-10-07"),   TRUE,    "vse",        "6. 10. 2022 (tisková zpráva MF v 18:15, po uzávěrce PSE): MF/Stanjura oznámil návrh a parametry daně",
   "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. v 16:07 obrat stanoviska vlády",
   "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 – změna očekávání ohledně konečné podoby a časové působnosti daně (pozitivní, doplňkově; Fio 27. 10. 2022)",
   "E3",   "oficialni",   as.Date("2022-11-04"),   TRUE,    "vse",        "4. 11. 2022: schválení Poslaneckou sněmovnou",

@@ -66,7 +66,7 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
 
 | # | Typ | Zpráva | t = 0 |
 |---|---|---|---|
-| E1 | oficiální | 6. 10. 2022, 17:47: MF/Stanjura oznámil návrh a parametry (60% přirážka, 2023–2025) | **7. 10. 2022** |
+| E1 | oficiální | 6. 10. 2022 (tisková zpráva MF č. 48951 v 18:15, večerní komentář Fio ve 22:43; po uzávěrce PSE): MF/Stanjura oznámil návrh a parametry (60% přirážka, 2023–2025) | **7. 10. 2022** |
 | E2 | neoficiální | 18. 10. 2022 večer: lídři koalice / Richterová, daň i za rok 2022; 19. 10. obrat stanoviska vlády (Patria 16:07, před závěrečnou aukcí) | **19. 10. 2022** (okna [0] a [0, +1]) |
 | E2b | neoficiální, **pozitivní** | 26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022, ČEZ +3,88 % (Fio ranní přehled 27. 10. 2022) | **26. 10. 2022** (doplňkově, očekáváme kladnou reakci) |
 | E3 | oficiální | 4. 11. 2022: schválení Poslaneckou sněmovnou (během obchodování) | **4. 11. 2022** |
@@ -129,13 +129,14 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
   jsou ale **jen nedokonalá kontrola**, hlavně u E0b: o zdanění bank se mluvilo už v červenci
   a Fio (1. 8. 2022) připouští dopad i na banky.
 - **E0c = milníky konkretizace návrhu**, ne „první zmínka“ o zdanění bank.
-- Květen 2022 (18.–20. 5.): spekulace o rozdělení ČEZ, ČEZ +8 % → mimo odhadovací okno
-  (končí 29. 4. 2022), ale v textu zmínit jako kontext.
+- Květen 2022 (18.–20. 5.): spekulace o rozdělení / zestátnění ČEZ – prostý cenový výnos +8,00 % dne 18. 5.,
+  souhrnně +13,01 % za 18.–20. 5. (1 038 → 1 173 Kč), následná korekce 23.–24. 5. (−4,77 % a −3,40 %) → mimo
+  odhadovací okno (končí 29. 4. 2022), v textu zmínit jako kontext.
 - **Pravidlo proti data-miningu:** další data událostí nepřidávat podle toho, kde jsou
   v datech největší propady. Každá událost musí mít doložený zdroj (zprávu) nezávisle na datech.
 
 ### Souběžné vlivy (uvést v omezeních, krátká okna je z velké části odfiltrují)
-- Květen 2022: debata o zestátnění ČEZ (prudké propady ČEZ)
+- Květen 2022: debata o zestátnění / rozdělení ČEZ (prudký růst 18.–20. 5. o +13,0 % a následná korekce 23.–24. 5.)
 - Zastropování cen energií, odvod z nadměrných tržeb (ČEZ), nařízení EU 2022/1854 (říjen 2022)
 - Ceny energií, sazby ČNB, windfall daně v jiných zemích EU
 - **Metodická omezení:** blokový bootstrap, který by zachoval závislost a shlukování volatility
@@ -243,8 +244,10 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
   je doplňkové a vždy u něj uvádíme vliv α (α̂ · počet dní okna): u ČEZ asi **2,5 p. b.**,
   zatímco v [0] jen 0,23, v [0, +1] 0,46 a v [−1, +1] 0,70 p. b. Sloupce `vliv_alfa`
   a `CAR_bez_alfa` v `output/tables/car_okna.csv`.
-- Graf CAR kolem každé události pro ČEZ, portfolio bank, placebo (VIG). CAR je **kumulovaný od
-  t = −5** (ne od 0), u E1 je vyznačen únik (t = −1) i oznámení (t = 0) → napsat pod graf.
+- Graf CAR kolem každé události: pracovní grafy z `04_ar_car.R` zahrnují ČEZ, portfolio bank i placebo (VIG),
+  finální graf do práce `final_graf1_car.pdf` (`07_vystupy.R`) zobrazuje pro přehlednost ČEZ a portfolio bank
+  (VIG je v kontrolní rodině / příloze). CAR je **kumulovaný od t = −5** (ne od 0), u E1 je vyznačen únik
+  (t = −1) i oznámení (t = 0) → napsat pod graf.
 - AR a CAR jsou logaritmické. Procentní změna ceny je `exp(AR) − 1`: E0a [0] −12,0 % log = −11,3 %,
   E0b −7,5 = −7,2 %, E1 −6,1 = −5,9 %, E1 [0, +1] −10,7 = −10,2 %. V textu říct, co se uvádí.
 
@@ -460,7 +463,7 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
 |---|---|---|---|---|---|
 | Tržní model, konstantní rozptyl (plán) | < 0,001 | < 0,001 | < 0,001 | < 0,001 | < 0,001 |
 | Volatilita ex ante (05) | nespolehlivé (13 dní) | 0,033 | 0,41 | 0,37 | 0,063 |
-| **GARCH-t, do dne před oknem (rozhodující)** | **0,001** | **0,27** (0,007) | **1,00** (0,028) | **1,00** (0,10) | **1,00** (0,051) |
+| **GARCH-t, do dne před oknem (rozhodující)** | **0,001** | **0,275** (0,007) | **0,999** (0,028) | **1,000** (0,103) | **1,000** (0,051) |
 | GARCH-t, do t = −6 | 0,022 | 0,10 | 0,28 | 0,48 | 0,28 |
 | GARCH-t, průběžný odhad | 0,009 | 0,68 | 1,00 | 1,00 | 1,00 |
 | GARCH normální, do dne před oknem | < 0,001 | 0,009 | 0,59 | 1,00 | 1,00 |
@@ -507,8 +510,14 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
 | LS | 14,5 (7,2–25,0) | 11,6 (5,1–21,6) | 11,6 (5,1–21,6) |
 
   Četnost slučitelnou s nominální hladinou má GARCH-t u ČEZ, **ne u portfolia bank, Monety (13,0 %)
-  a LS** – tam je vyšší než 5 %. Nevýznamné výsledky bank a H2 to nezpochybňuje, ale případnou
-  významnost by bylo třeba brát s rezervou. Dvoudenní okno ČEZ: t-test 25 %, GARCH-t 9,4 %.
+  a LS** – tam je vyšší než 5 % (u portfolia bank dokonce vyšší než OLS 8,7 %). Nevýznamné výsledky bank a H2
+  to nezpochybňuje (banky nevycházejí ani v OLS, SQ či ex ante), ale případnou významnost by bylo třeba brát
+  s rezervou. **Ekonometrický důvod (pro diskusi i obhajobu):** u bank a portfolia bank vychází b ≈ 0
+  (bezpaměťový ARCH(1)), takže po jediném klidném dni klesne předpověď volatility na podlahu √ω (u portfolia
+  bank 0,75 % vs. OLS 1,09 %, u Monety 0,88 % vs. 0,99 %); standardizované t-rozdělení s nízkým ν má navíc na
+  5% hladině užší kritickou hodnotu než normální rozdělení (u Monety při ν = 2,87 jen 1,80 vs. 1,96), zatímco
+  v prvním kroku Holma (0,05/40) těžké chvosty práh prudce zvednou (5,49 u bank, 7,10 u Monety, 4,93 u ČEZ).
+  Dvoudenní okno ČEZ: t-test 25 %, GARCH-t 9,4 %.
 - **Není to čistý odhad chyby prvního druhu:** část těchto dnů obsahuje zprávy o dani a energiích
   (viz Měsíce), takže zamítnutí může odrážet i skutečnou reakci.
 - **Přiznat:** v odhadovacím okně se testovaný den vynechá jen z odhadu α, β a σ (OLS). Parametry GARCH
@@ -544,7 +553,10 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
   odvětví**, daň byla plánovaná na tři roky (2023–2025). Není to tedy odhad celé daně ani daně ČEZ.
 - Reakce jednotlivých událostí **nesčítat** (opakované přehodnocování téže daně).
 - Počty akcií (`pocty_akcii` v 00): ČEZ 537 989 759 (výroční zpráva 2022), KB 190 049 260 (výroční zpráva
-  2022, pozn. 35), Moneta 511 000 000 (výroční finanční zpráva 2022; moneta.cz, Financial Results).
+  2022, pozn. 35), Moneta 511 000 000 (výroční finanční zpráva 2022; moneta.cz, Financial Results). Jde o celkový
+  počet vydaných akcií k 31. 12. 2022 včetně vlastních akcií v držení emitenta (u ČEZ a KB řádově ~0,5 %, zanedbatelný
+  vliv na odhady v mld. Kč; stručně zmínit v textu). U E1 [0, +1] je součet bank +1,9 mld. Kč při CAR portfolia
+  −0,07 % proto, že KB měla před E1 kapitalizaci 129,2 mld. Kč oproti 37,0 mld. Kč u Monety (poměr ~3,5 : 1).
 
 **Síla testu** (`sila_testu.csv`; proč „nevýznamné“ neznamená „žádná reakce“):
 - Portfolio bank v [0]: aby aspoň jeden test prošel **prvním krokem Holma** (hladina 0,05/40), musel
@@ -563,8 +575,8 @@ změna tržní kapitalizace.
 |---|---|---|---|---|---|
 | ČEZ, E0a [0] | −12,01 | −11,90 | < 0,001 | **0,001** (< 0,001) | −71,7 |
 | ČEZ, E0a [0, +1] (zkreslené) | −8,05 | −7,85 | < 0,001 | 0,080 (0,002) | −49,2 |
-| ČEZ, E0b [0] | −7,46 | −7,38 | < 0,001 | 0,27 (0,007) | −42,3 |
-| ČEZ, E0b [0, +1] | −7,55 | −7,41 | < 0,001 | 1,00 (0,028) | −42,9 |
+| ČEZ, E0b [0] | −7,46 | −7,38 | < 0,001 | 0,275 (0,007) | −42,3 |
+| ČEZ, E0b [0, +1] | −7,55 | −7,41 | < 0,001 | 0,999 (0,028) | −42,9 |
 | ČEZ, E1 [0] | −6,08 | −6,06 | < 0,001 | 1,00 (0,10) | −29,5 |
 | ČEZ, E1 [0, +1] | −10,70 | −10,62 | < 0,001 | 1,00 (0,051) | −50,8 |
 | ČEZ, E2 [0] (zkreslené) | −4,30 | −4,25 | 0,018 | 0,94 (0,025) | −17,5 |
@@ -591,11 +603,19 @@ změna tržní kapitalizace.
 - **H2 – nepotvrzena v rozhodující specifikaci:** „V rozhodující specifikaci jsme H2 nepotvrdili. U E1 však
   plánovaný tržní model i kontrola s volatilitou ex ante ukazují výrazně záporný rozdíl mezi ČEZ a bankami.“
   Čísla k tomu: rozdíl −6,8 p. b. podle OLS a −7,2 p. b. podle GARCH-t, za dva dny −10,6 a −11,0 p. b.;
-  p po korekci 0,37 a 0,34 (GARCH-t bere v úvahu zvýšenou volatilitu po úniku z 6. 10.), ex ante 0,036
+  p po korekci 0,370 a 0,339 (GARCH-t bere v úvahu zvýšenou volatilitu po úniku z 6. 10.), ex ante 0,036
   a 0,024. U E2 rozdíl prokázán nebyl.
+  *Poznámka k AR(1) u LS (pro diskusi/obhajobu):* CAR_GARCH u LS (−7,24 % v [0]) se liší od prostého rozdílu
+  CAR_GARCH ČEZ − banky (−6,06 − 0,41 = −6,47 %) a v [−1, 0] má opačné znaménko než OLS (+0,41 vs. −0,45 %)
+  kvůli vlastnímu odhadu α, β a odečtení přenosu ρ·u_T (dne 6. 10. vyskočilo LS o +6,54 % → přenos +0,67 p. b.
+  do 7. 10. a předpověď volatility 4,96 %; dne 5. 10. bylo u_−2 = −3,83 %). Varianta `LS_bez_AR1` závěr nemění
+  (−6,58 % a −10,27 %, p_holm 0,465 a 0,345).
 - **H3 – nedostatečné podklady:** „Silnější reakci na neoficiální zprávy se nepodařilo doložit. Plán
   obsahuje jedinou neoficiální událost (E2), jejíž okno navíc zahrnuje i opačnou oficiální zprávu. Obecný
   vliv oficiálnosti proto z dat identifikovat nelze a kontrasty jsou exploratorní.“
+  *Proč H3 netestuje E0a a E0b:* rodina H3 z plánu (commit `0712943`) srovnává jen události společné všem čtyřem
+  řadám (E1–E3); letní propady ČEZ byly předem známé z médií a jejich dodatečné zařazení by bylo výběrem podle
+  výsledku (navíc by stejně neoddělily oficiálnost od míry překvapení a načasování).
 
 **Rozklad E1 po dnech** (do výsledkové kapitoly; AR a CAR z tržního modelu OLS v %, `ar_udalosti.csv`
 a `car_okna.csv`):
@@ -735,7 +755,9 @@ Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, b
   růst rozptylu vyvolaný událostí); Dimson (1979, Journal of Financial Economics 7, 197–226;
   nesynchronní obchodování); Gelbach, Helland & Klick (2013, American Law and Economics Review 15(2),
   495–541); Bartholdy, Olson & Peare (2007, malé
-  burzy); Kolari & Pynnönen (2010)
+  burzy); Kolari & Pynnönen (2010); **Holm (1979, Scandinavian Journal of Statistics 6(2), 65–70;
+  sekvenční korekce vícenásobného testování)**; **Bollerslev (1986, Journal of Econometrics 31(3),
+  307–327; GARCH)**; **Bollerslev (1987, Review of Economics and Statistics 69(3), 542–547; Studentovy inovace)**
 - **Dummy regrese:** pro jednodenní dummy primárně **Gelbach, Helland & Klick (2013, s. 508–509)**;
   **Binder (1985, RAND Journal of Economics 16(2), 167–183)** pro obecnou regresní metodiku a regulatorní
   události (ověřeno v plném textu). Karafiath (1988) je **jen volitelný**, plný text nemáme. Kothari & Warner
@@ -755,7 +777,8 @@ Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, b
   Maďarsko, banky daň přenesly na klienty s nejmenší elasticitou → možný důvod slabší reakce akcií)
 - **Česko:** Marek & Benada (2020, event study na PSE); **Uvírová (2024, DP VŠE)** – grafická
   analýza akcií českých bank bez tržního benchmarku, na kterou práce navazuje (sekce 8e); posudek kritizuje
-  chybějící exaktní metodu → hlavní motivace práce
+  chybějící exaktní metodu → hlavní motivace práce; **Seeuws (2025, DP Ghent University)** – evropská
+  event study bankovních daní zahrnující KB a Monetu k 4. 11. 2022 (E3, [−1, +1], STOXX Europe 600; srovnání v `OSNOVA.md`)
 - **Kurz:** Arlt & Arltová, Ekonomické časové řady; přednášky (regrese, CAPM)
 - **Kontext:** tisková zpráva MF (6. 10. 2022, 85 mld. Kč za rok 2023, všechna odvětví), ČT24 (6. 10. 2022, z toho banky 33 mld.),
   nařízení Rady (EU) 2022/1854, výroční zprávy 2022 ČEZ, KB a Monety (počty akcií)
@@ -816,7 +839,8 @@ output/figures/  output/tables/
 - [x] Dividendy zkontrolované: Yahoo vynechal dividendu KB 23,86 Kč (ex 10. 11. 2021) →
   doplněna ručně; ostatní (ČEZ, Moneta, TABAK, KB 2022) sedí, ERBAG/VIG přepočtené z EUR
 - [x] VIG jako placebo: pojišťovny pod windfall tax nespadají (MF)
-- [ ] Ověřit v datech květnové pohyby ČEZ vůči konci odhadovacího okna
+- [x] Ověřit v datech květnové pohyby ČEZ vůči konci odhadovacího okna (18. 5. +8,00 %, 18.–20. 5. +13,01 %,
+  korekce 23.–24. 5. −4,77 % a −3,40 %; vše mimo odhadovací okno končící 29. 4. 2022)
 - [x] Kladná α ČEZ (0,23 % denně): hlavní výsledky na krátkých oknech, u [−5, +5] uvést vliv α;
   v robustnosti tržní model s nulovou α, tržně očištěný model (β = 1) jen v příloze
 - [x] `06_robustnost.R`: oba modely z předchozího bodu, GARCH(1,1) s předpovědí před událostí,
@@ -831,3 +855,7 @@ output/figures/  output/tables/
 - [x] Zprávy z 10. 10. 2022 (E1, t = +1): žádná nová zpráva o dani, jediná firemní zpráva je snížení cílové ceny
   PKO BP Securities (sekce 8b, rozklad E1)
 - [x] Kontrola před skriptem 07 (Codex): MC chyba po Holmovi odstraněna, formulace závěrů a srovnání s literaturou
+- [x] Nezávislá kontrola výpočtů a závěrů (13. 12. 2026): přepočet OLS, diagnostiky, AR/CAR, F-testů H3,
+  GARCH-t log-věrohodnosti a 500k simulace sedí na strojovou přesnost; čas E1 sjednocen na ověřenou tiskovou
+  zprávu MF 18:15 (17:47 se nepodařilo nezávisle doložit), opraveny drobnosti v `00`/`07` a doplněny metodické
+  nuance (placebo GARCH-t u bank, AR(1) přenos u LS, vymezení H3 bez E0a/E0b, ex-dividenda v Grafu 0)
