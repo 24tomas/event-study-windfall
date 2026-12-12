@@ -114,9 +114,11 @@ stahovani_do   <- as.Date("2023-01-01")   # Yahoo bere konec jako "do" (exkluziv
 # hlavni_udalost: jen rozdělení grafů (hlavní / doplňkové události); které testy patří
 # k hypotézám, určují výhradně rodiny testů na konci souboru.
 # E0a–E0c jsou datované ze zpráv v médiích (ne z dat), zdroje viz CLAUDE.md.
+# Kritérium výběru: zpráva měnila pravděpodobnost, rozsah, sazbu nebo časovou působnost daně
+# a má doložený zdroj nezávisle na pohybu cen. Nejde o formální předregistraci (CLAUDE.md, sekce 7).
 udalosti <- tribble(
   ~id,    ~typ,          ~t0,                     ~hlavni_udalost, ~tyka_se, ~popis,
-  "E0a",  "neoficialni", as.Date("2022-06-27"),   TRUE,    "energetika", "26. 6. 2022 (ne): anketa ČT, 4 z 5 koaličních stran pro 25% sektorovou daň",
+  "E0a",  "neoficialni", as.Date("2022-06-27"),   TRUE,    "energetika", "26. 6. 2022 (ne), anketa ČT: čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %",
   "E0b",  "neoficialni", as.Date("2022-08-01"),   TRUE,    "energetika", "30. 7. 2022 (so): Fiala pro ČT – energetické firmy se musí o zisky podělit",
   "E0c1", "neoficialni", as.Date("2022-08-10"),   FALSE,   "vse",        "10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ (doplňkově)",
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
@@ -137,7 +139,7 @@ udalosti <- udalosti |> mutate(smer = if_else(id == "E2b", 1, -1))
 #   "firemni" -> soubezna_firemni_zprava (výsledky, dividendy, valná hromada)
 #   "danova"  -> jina_danova_udalost (jiná zpráva o dani; navíc se příznak nastaví
 #                automaticky, když je v okně jiná zkoumaná událost z tabulky `udalosti`)
-#   "makro"   -> makro_zprava (rozhodnutí ČNB, týká se všech řad)
+#   "makro"   -> makro_zprava (rozhodnutí ČNB, nařízení EU k cenám energií; týká se všech řad)
 # rady = řady, kterých se zpráva týká: firma sama, portfolio bank, které ji obsahuje,
 # a LS = ČEZ − banky, které dědí zprávy obou stran.
 rady_zdanene <- c("CEZ", "KOMB", "MONET", "BANKY", "LS", "ERBAG")
@@ -154,6 +156,8 @@ soubezne_zpravy <- tribble(
   as.Date("2022-08-18"), "firemni", "VIG",                           "výsledky VIG",
   as.Date("2022-10-04"), "firemni", c("KOMB", "BANKY", "LS"),        "návrh dividendy KB 55,50 Kč",
   as.Date("2022-10-06"), "danova",  rady_zdanene,                    "únik: daň 60 % pro 6 největších bank, ČEZ se „národnímu“ řešení zatím vyhne",
+  # politická dohoda Rady byla známá už 30. 9., 6. 10. šlo o formální přijetí
+  as.Date("2022-10-06"), "makro",   rady_vse,                        "Rada EU formálně přijala nouzová opatření k cenám energií (nařízení 2022/1854)",
   as.Date("2022-10-19"), "danova",  rady_zdanene,                    "obrat stanoviska vlády k dani za rok 2022 (Patria 16:07, před závěrečnou aukcí)",
   as.Date("2022-10-27"), "firemni", c("MONET", "BANKY", "LS"),       "výsledky Monety za 3Q 2022",
   as.Date("2022-11-03"), "makro",   rady_vse,                        "rozhodnutí ČNB o sazbách",
@@ -170,6 +174,22 @@ soubezne_zpravy <- tribble(
 #   ex ante: jen ty, které předcházejí dané události; pod min_dni_ex_ante = nespolehlivé
 volatilita_od   <- as.Date("2022-06-01")
 min_dni_ex_ante <- 20
+
+# Dny mimo vybraná okna událostí nejsou „čisté“: v září 2022 vyšly další zprávy o dani
+# a o cenách energií. Z placeba je NEVYŘAZUJEME (vybírat dny podle zpráv až po výsledcích by
+# zkreslilo četnost zamítnutí), jen je vypíšeme, aby šlo zamítnutí v těchto dnech vysvětlit.
+# První tři dny vybral oponentský posudek, 14. 9. byl doplněn při dohledávání zdrojů.
+placebo_zpravy <- tribble(
+  ~datum,                ~zprava, ~zdroj,
+  as.Date("2022-09-07"), "předsedkyně Evropské komise představila pět okamžitých opatření k cenám energií (mj. strop příjmů levných zdrojů a solidární příspěvek)",
+    "Zastoupení Evropské komise v ČR, tiskové prohlášení 7. 9. 2022",
+  as.Date("2022-09-08"), "MF dokončuje návrh mimořádné daně: energetika, petrochemie a banky, roky 2023–2025",
+    "E15, 8. 9. 2022, 10:48",
+  as.Date("2022-09-13"), "reakce na vládní cenové stropy na elektřinu a plyn oznámené 12. 9. večer",
+    "ČTK / oEnergetice.cz, 13. 9. 2022, 12:58",
+  as.Date("2022-09-14"), "návrh Evropské komise: strop příjmů 180 EUR/MWh a příspěvek fosilních firem",
+    "ČTK / oEnergetice.cz, 14. 9. 2022, 12:38"
+)
 
 # Popisný graf kumulovaného AR ČEZ přes léto 2022 (kontext k E0a–E0c)
 e0_graf_od <- as.Date("2022-06-09")
@@ -200,6 +220,7 @@ okna_car <- tribble(
   ~okno,       ~od, ~do,
   "[0]",        0,   0,
   "[0,+1]",     0,   1,
+  "[-1,0]",    -1,   0,     # u E1 únik 6. 10. i oznámení 7. 10. (kumulovaná reakce)
   "[-1,+1]",   -1,   1,
   "[-5,+5]",   -5,   5,
   "[-5,-1]",   -5,  -1     # kontrola úniku informací
@@ -242,6 +263,17 @@ rodina_h1_12 <- bind_rows(
   expand_grid(rada = "CEZ",   udalost = c("E0a", "E0b", "E1", "E2"), okno = okna_rodin),
   expand_grid(rada = "BANKY", udalost = c("E1", "E2"),               okno = okna_rodin)
 )
+# --- Doplňky (06a_doplnky.R) ------------------------------------------------------------
+# Počty vydaných akcií k 31. 12. 2022 pro změnu tržní kapitalizace
+pocty_akcii <- tribble(
+  ~rada,   ~ticker,    ~pocet_akcii, ~zdroj,
+  "CEZ",   "CEZ.PR",   537989759, "ČEZ, výroční finanční zpráva 2022",
+  "KOMB",  "KOMB.PR",  190049260, "KB, výroční finanční zpráva 2022, pozn. 35 Share capital (anglická verze)",
+  # výroční zprávu nešlo automaticky stáhnout (web Monety vrací 403) -> ověřit ručně
+  "MONET", "MONET.PR", 511000000, "Pražská burza, detail emise CZ0008040318; základní kapitál 10 220 mil. Kč podle dat Monety za 3Q 2022 (výroční zpráva 2022: ověřit)"
+)
+udalosti_hlavni <- c("E0a", "E0b", "E1", "E2", "E3")
+
 # --- Robustnost (06_robustnost.R) ------------------------------------------------------
 # GARCH(1,1): Studentovo t-rozdělení (rezidua mají těžké chvosty, normalitu zamítl JB;
 # v odhadovacím okně má nižší BIC u 6 z 8 řad, viz robustnost_garch_odhad.csv). Normální rozdělení
@@ -250,8 +282,19 @@ rodina_h1_12 <- bind_rows(
 # t = −6, tj. před celým oknem [−5,+5] (únik z 6. 10. pak předpověď pro E1 neovlivní).
 garch_rozdeleni   <- "std"
 garch_info_daleko <- -6
+# garch_info_unik = poslední den před únikem k E1 (5. 10. 2022, t = −2). Druhá otázka u E1:
+# jak trh reagoval na celou sekvenci únik + oznámení. EXPLORATORNÍ: formulovaná až po
+# výsledcích, není v žádné rodině testů.
+garch_info_unik <- -2
 # Startovací hodnoty (a, b): věrohodnost GARCH má u některých řad víc lokálních maxim,
-# proto se odhad spustí z každého bodu a bere se nejvyšší věrohodnost.
+# proto se odhad spustí z každého bodu a bere se nejvyšší věrohodnost. Čtyři starty riziko
+# lokálního maxima snižují, ale globální optimum nezaručují.
 garch_starty <- list(c(0.05, 0.90), c(0.15, 0.70), c(0.30, 0.30), c(0.60, 0.05))
+
+# Simulované predikční rozdělení CAR (vícedenní okna a předpovědi na víc dní dopředu):
+# počet trajektorií a pevný seed. Monte Carlo chyba p-hodnoty je sqrt(p(1 − p)/n),
+# u p = 0,05 tedy 0,0003.
+garch_sim_n    <- 500000
+garch_sim_seed <- 20221007
 
 set.seed(20221007)         # pro placebo dny a další náhodné kroky

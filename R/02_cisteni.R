@@ -11,6 +11,7 @@
 # =============================================================================
 
 source("R/00_nastaveni.R")
+source("R/funkce.R")
 
 # Krátký název sloupce z tickeru: "CEZ.PR" -> "CEZ", "EXSA.DE" -> "EXSA";
 # hlavní tržní index (STOXX 600 z Investing.com) -> "STOXX"
@@ -40,12 +41,8 @@ pse_tickery <- tickery$ticker[tickery$burza == "PSE"]
 # V období letního času je to 23:00 předchozího dne, takže kurzy mají v surových datech
 # datum o den dřív (neděle–čtvrtek místo pondělí–pátek). Posuneme je zpět, jinak by
 # se jako "poslední kurz před ex-dnem" použil kurz z ex-dne samotného.
-letni_cas <- \(d) dst(as.POSIXct(paste(d, "00:00"), tz = "Europe/London"))
-kurz <- ceny |>
-  filter(ticker == kurz_eurczk, !is.na(close)) |>
-  transmute(datum = if_else(letni_cas(datum + 1), datum + 1, datum), eurczk = close) |>
-  arrange(datum)
-stopifnot(!anyDuplicated(kurz$datum), all(wday(kurz$datum, week_start = 1) <= 5))
+# (funkce nacti_kurz() ve funkce.R, používá ji i 06a_doplnky.R)
+kurz <- nacti_kurz(ceny)
 # Pořadí posledního dne kurzové řady PŘED daným dnem (left.open -> ostře menší)
 posledni_kurz <- \(ex_den) findInterval(as.numeric(ex_den), as.numeric(kurz$datum), left.open = TRUE)
 

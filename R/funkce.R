@@ -1,6 +1,6 @@
 # =============================================================================
 # funkce.R
-# Pomocné funkce sdílené skripty 03–06 (odhadovací okno, tržní model), aby se
+# Pomocné funkce sdílené skripty 02–06b (okno, tržní model, AR, kurz), aby se
 # stejný výpočet nepsal na více místech. Načítá se přes source("R/funkce.R")
 # až po 00_nastaveni.R.
 # =============================================================================
@@ -145,4 +145,42 @@ sq_test <- function(ref, hodnota, smer) {
          sq_krit_dolni = if (c_krit > 0) serazene[c_krit] else -Inf,
          sq_krit_horni = if (c_krit > 0) serazene[n + 1 - c_krit] else Inf,
          sq_n = n)
+}
+
+# --- Lineární modely pro robustnost (sdílí 06 a 06a) -------------------------------------
+# Obě funkce používají kalendář PSE (`kalendar`), data_rady() i výnosy (`vynosy`) načtené ve skriptu.
+# Data pro jednu řadu a zvolený trh; Rm_1 = tržní výnos předchozího dne (STOXX zavírá
+# později než PSE, zbytek jeho pohybu se do pražských cen promítne až další den),
+# Rm_p1 = následujícího dne (jen v tabulce Dimsonových bet).
+data_rady <- function(rada, trh, data = vynosy) {
+  data |>
+    transmute(datum, R = .data[[rada]], Rm = .data[[trh]], Rm_1 = lag(Rm), Rm_p1 = lead(Rm))
+}
+
+# Test CAR pro libovolný lineární model (zobecnění vzorce z 05):
+#   CAR = Σ_τ (R_τ − x_τ'b),   Var(CAR) = σ²·N + x'·Var(b)·x,  kde x = Σ_τ x_τ.
+# Pro tržní model je to přesně MacKinlayův vzorec z 05 (shodu s 05 kontrolují 06 i 06a).
+test_ols <- function(model, d, dny, dny_modelu, smer = -1) {
+  d_okna <- d[match(dny, d$datum), ]
+  X      <- model.matrix(delete.response(terms(model)), d_okna)
+  x      <- colSums(X)
+  ar     <- d_okna$R - as.vector(X %*% coef(model))
+  N      <- length(dny)
+  se     <- sqrt(summary(model)$sigma^2 * N + as.numeric(t(x) %*% vcov(model) %*% x))
+  t      <- sum(ar) / se
+  sq     <- sq_test(soucty_n_dni(unname(residuals(model)), dny_modelu, N, kalendar), sum(ar), smer)
+  tibble(CAR = sum(ar), se, t, p = p_obou(t, df.residual(model)), p_SQ = sq$p_SQ)
+}
+
+# --- Kurz EUR/CZK (sdílí 02 a 06a) ---------------------------------------------------------
+# Yahoo značí denní kurz půlnocí londýnského času převedenou na UTC. V období letního času je
+# to 23:00 předchozího dne, takže kurzy mají v surových datech datum o den dřív -> posun zpět.
+nacti_kurz <- function(ceny) {
+  letni_cas <- \(d) dst(as.POSIXct(paste(d, "00:00"), tz = "Europe/London"))
+  kurz <- ceny |>
+    filter(ticker == kurz_eurczk, !is.na(close)) |>
+    transmute(datum = if_else(letni_cas(datum + 1), datum + 1, datum), eurczk = close) |>
+    arrange(datum)
+  stopifnot(!anyDuplicated(kurz$datum), all(wday(kurz$datum, week_start = 1) <= 5))
+  kurz
 }

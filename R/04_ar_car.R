@@ -2,10 +2,11 @@
 # 04_ar_car.R
 # 1) Abnormální výnosy AR_it = R_it − (alfa_i + beta_i · R_mt) s parametry
 #    tržního modelu z hlavního odhadovacího okna (03_model_diag.R).
-# 2) Kumulované abnormální výnosy CAR = součet AR přes okna [0], [0,+1], [−1,+1],
-#    [−5,+5] a [−5,−1] (kontrola úniku informací) pro všechny události.
+# 2) Kumulované abnormální výnosy CAR = součet AR přes okna [0], [0,+1], [−1,0],
+#    [−1,+1], [−5,+5] a [−5,−1] (kontrola úniku informací) pro všechny události.
 #    Hlavní výsledky = krátká okna. U každého okna je uveden i vliv alfy
-#    (alfa · počet dní): kladná alfa ČEZ snižuje CAR v [−5,+5] asi o 2,5 p. b.
+#    (alfa · počet dní): kladná alfa ČEZ snižuje CAR v [−5,+5] asi o 2,5 p. b. Nejde automaticky
+#    o zkreslení, ale o riziko, že model do roku 2022 protahuje růst ČEZ z odhadovacího okna.
 #    Okna se souběžnou zprávou (soubezne_zpravy v 00) mají příznaky
 #    soubezna_firemni_zprava, jina_danova_udalost a makro_zprava.
 # 3) Grafy CAR kolem událostí a popis ČEZ v létě 2022 (E0).
@@ -145,6 +146,10 @@ graf_car <- function(ids, ncol = 2) {
     mutate(nadpis = paste0(id, " – ", datum_cz(t0),
                            if_else(typ == "oficialni", " (oficiální", " (neoficiální"),
                            if_else(smer > 0, ", pozitivní)", ")")))
+  panely <- nadpisy |> filter(id %in% ids) |> mutate(panel = factor(id, levels = nadpisy$id, labels = nadpisy$nadpis))
+  # U E1 vyznačit den úniku (t = −1) i den, kdy se do cen promítlo oznámení MF (t = 0)
+  e1_popis <- panely |> filter(id == "E1") |> select(panel) |>
+    expand_grid(tibble(t = c(-1, 0), popis = c("únik\n6. 10.", "oznámení\n6. 10. večer"), hjust = c(1.1, -0.08)))
   ar_udalosti |>
     filter(udalost %in% ids, rada %in% names(popisky)) |>
     mutate(panel = factor(udalost, levels = nadpisy$id, labels = nadpisy$nadpis),
@@ -152,6 +157,9 @@ graf_car <- function(ids, ncol = 2) {
     ggplot(aes(t, CAR_od_zacatku, colour = rada, shape = rada, linetype = rada)) +
     geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
     geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3, linetype = "42") +
+    geom_vline(data = filter(e1_popis, t < 0), aes(xintercept = t), colour = "grey60", linewidth = 0.3, linetype = "12") +
+    geom_text(data = e1_popis, aes(x = t, label = popis, hjust = hjust), y = -Inf, vjust = -0.25, size = 2.6,
+              lineheight = 0.9, colour = "grey30", inherit.aes = FALSE) +
     geom_line(linewidth = 0.7) +
     geom_point(size = 1.7) +
     facet_wrap(~ panel, ncol = ncol, axes = "all_x") +
@@ -161,7 +169,7 @@ graf_car <- function(ids, ncol = 2) {
     scale_x_continuous(breaks = okno_graf[1]:okno_graf[2],
                        labels = \(x) sub("-", "−", x)) +
     scale_y_continuous(labels = procenta) +
-    labs(x = "Obchodní den vůči události (t = 0)", y = "CAR od t = −5") +
+    labs(x = "Obchodní den vůči události (t = 0)", y = "CAR kumulovaný od t = −5") +
     vzhled
 }
 

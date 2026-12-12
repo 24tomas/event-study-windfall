@@ -11,6 +11,10 @@
 #     kontrola citlivosti) a ex ante (p_t_vol_ex_ante, p_SQ_ex_ante: jen dny před událostí)
 # Rodiny testů H1, H2, H3 a kontrolní (00_nastaveni.R, plán z commitu 0712943) mají každá
 # vlastní Holmovu korekci, ostatní testy jsou doplňkové.
+# HIERARCHIE: tento skript je plánovaná specifikace (klasický tržní model) a zdroj ekonomické
+# velikosti AR/CAR (v tabulkách CAR_OLS). Rozhodující inference o H1 a H2 je GARCH-t
+# v 06_robustnost.R (tabulka zavery_hypotez.csv); SQ test a volatilita ex ante a ex post
+# jsou kontroly. Sloupec CAR v testy_car.csv a car_okna.csv je vždy z OLS.
 # Hlavní p-hodnoty jsou OBOUSTRANNÉ (přísnější); jednostranné (ve směru očekávané
 # reakce, sloupec `smer`) jsou uvedené vedle.
 # Okna se souběžnou zprávou mají příznaky (viz soubezne_zpravy v 00). Událost E3 je kvůli
@@ -256,7 +260,7 @@ write_csv(testy, file.path(cesta_tabulky, "testy_car.csv"))
 
 # --- H1: záporná reakce dotčených akcií ---------------------------------------------------------
 # Rodina H1 (40 testů) podle plánu z commitu 0712943, viz 00_nastaveni.R. Doplňkové řádky:
-# okno [−1,+1] (u E1 čistý efekt včetně úniku 6. 10.), E2b a ČEZ u E0c.
+# okna [−1,0] a [−1,+1] (u E1 kumulovaná reakce včetně úniku 6. 10.), E2b a ČEZ u E0c.
 # E3 u bank v rodině zůstává, protože bylo v plánu, ale okno je zkreslené výsledky KB a Erste.
 # Pořadový test se samostatně nevykazuje (je jen v testy_car.csv).
 sloupce_testu <- c("rodina", "udalost", "t0", "smer", "rada", "okno", "CAR", "se", "t", "p_t",
@@ -266,12 +270,13 @@ sloupce_testu <- c("rodina", "udalost", "t0", "smer", "rada", "okno", "CAR", "se
                    "p_t_jedn", "p_SQ_jedn", "smer_souhlasi", "vyznamne",
                    "soubezna_firemni_zprava", "jina_danova_udalost", "makro_zprava", "zkresleno")
 h1 <- testy |>
-  filter(rada %in% c("CEZ", banky_vse), okno %in% c("[0]", "[0,+1]", "[-1,+1]"),
+  filter(rada %in% c("CEZ", banky_vse), okno %in% c("[0]", "[0,+1]", "[-1,0]", "[-1,+1]"),
          rodina == "H1" | (rodina == "doplňkové" & !str_starts(udalost, "E4") &
                              (tyka_se == "vse" | rada == "CEZ"))) |>
   arrange(rodina != "H1") |>
   select(all_of(sloupce_testu), podporuje_H1, zpravy_v_okne)
-write_csv(h1, file.path(cesta_tabulky, "testy_h1.csv"))
+write_csv(h1 |> rename(CAR_OLS = CAR, vyznamne_OLS = vyznamne, podporuje_H1_OLS = podporuje_H1),
+          file.path(cesta_tabulky, "testy_h1.csv"))
 
 # Citlivost Holmovy korekce na vymezení rodiny H1:
 #   p_holm_plan_4okna = stejné firmy a události, ale všechna čtyři okna z plánu (80 testů)
@@ -294,21 +299,21 @@ write_csv(holm_citlivost, file.path(cesta_tabulky, "testy_h1_holm_citlivost.csv"
 # počet významných výsledků, tj. nahrává očekávání; proto se hodnotí i počet bez korekce
 # (při platné H0 čekáme zhruba 5 % ze 40, tedy 2).
 kontrolni <- testy |> filter(rodina == "kontrolní") |> select(all_of(sloupce_testu), zpravy_v_okne)
-write_csv(kontrolni, file.path(cesta_tabulky, "testy_kontrolni.csv"))
+write_csv(kontrolni |> rename(CAR_OLS = CAR, vyznamne_OLS = vyznamne), file.path(cesta_tabulky, "testy_kontrolni.csv"))
 
 # --- H2: ČEZ reagoval silněji než banky ----------------------------------------------------------
 # Long-short portfolio LS = ČEZ − banky. H0: γ_LS = 0, H1: γ_LS < 0.
-# Rodina H2 (4 testy): E1 a E2 v oknech [0] a [0,+1]; [−1,+1] doplňkově. Hlavní jsou
+# Rodina H2 (4 testy): E1 a E2 v oknech [0] a [0,+1]; [−1,0] a [−1,+1] doplňkově. Hlavní jsou
 # oboustranné p-hodnoty, jednostranné po Holmovi (p_t_jedn_holm) jsou kontrola podle plánu.
 # LS je rozdíl logaritmických výnosů, ne výnos obchodovatelné strategie, a rozdíl sám
 # neříká nic o příčině (firmy se liší i jinak než daní).
 h2 <- testy |>
-  filter(rada == "LS", udalost %in% c("E1", "E2"), okno %in% c("[0]", "[0,+1]", "[-1,+1]")) |>
+  filter(rada == "LS", udalost %in% c("E1", "E2"), okno %in% c("[0]", "[0,+1]", "[-1,0]", "[-1,+1]")) |>
   arrange(rodina != "H2") |>
   select(all_of(sloupce_testu), p_t_jedn_holm, zpravy_v_okne) |>
   relocate(p_t_jedn_holm, .after = p_t_jedn) |>
   rename(CAR_LS = CAR)
-write_csv(h2, file.path(cesta_tabulky, "testy_h2.csv"))
+write_csv(h2 |> rename(CAR_OLS_LS = CAR_LS, vyznamne_OLS = vyznamne), file.path(cesta_tabulky, "testy_h2.csv"))
 
 # --- H3: neoficiální zprávy (E2) vs. oficiální kroky (E1, E3) --------------------------------------
 # H0: CAR_E2 = CAR_E1 (resp. CAR_E3), F-test v dummy regresi. Zamítnutí samo H3
@@ -339,7 +344,8 @@ h3 <- rodina_h3 |>
   mutate(p_F_holm = p.adjust(p_F, method = "holm"),            # rodina H3 = všechny F-testy
          p_F_vol_holm = p.adjust(p_F_vol, method = "holm"),
          podporuje_H3 = p_F_holm < alfa & smer_podle_H3 & !zkresleno_srovnani)
-write_csv(h3, file.path(cesta_tabulky, "testy_h3.csv"))
+write_csv(h3 |> rename(CAR_OLS_E2 = CAR_E2, CAR_OLS_srovnani = CAR_srovnani, rozdil_OLS = rozdil),
+          file.path(cesta_tabulky, "testy_h3.csv"))
 
 # --- Výpis do konzole ---------------------------------------------------------------------------------
 vypis <- function(d) d |>
