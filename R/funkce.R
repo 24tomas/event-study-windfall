@@ -104,3 +104,45 @@ zkontroluj_prekryv <- function(dny_odhadu, dny_udalosti) {
   }
   invisible(TRUE)
 }
+
+# --- Testy (sdílí 05 a 06) -------------------------------------------------------------
+
+# Dny okna [od, do] kolem t0
+dny_okna <- function(t0, od, do, kalendar) kalendar[match(t0, kalendar) + od:do]
+
+# p-hodnota t-testu: oboustranná a jednostranná ve směru očekávané reakce (smer = −1 / +1)
+p_obou     <- function(t, df) 2 * pt(-abs(t), df)
+p_ve_smeru <- function(t, df, smer) pt(smer * t, df, lower.tail = FALSE)
+
+# SQ test (Gelbach, Helland & Klick 2013).
+# CAR události porovnáme s rozdělením, které měla akcie v odhadovacím okně: pro okno
+# délky N se všemi součty N po sobě jdoucích reziduí (250 − N + 1 hodnot).
+# Nepředpokládá normalitu.
+#   p-hodnota = (počet hodnot stejně nebo víc extrémních + 1) / (n + 1); +1 započítává
+#   samotnou událost, takže p nikdy není 0 (nejmenší oboustranné p pro N = 1 je
+#   2/251 = 0,008). Oboustranné p = 2 × menší chvost.
+#   Kritické hodnoty = přímo seřazené hodnoty (pořadové statistiky), NE quantile(),
+#   který mezi nimi interpoluje a mohl by být s p-hodnotou v rozporu. Nechť c je
+#   největší počet s 2·c/(n + 1) < alfa. Pak p < alfa právě tehdy, když je CAR ostře
+#   pod c-tou nejmenší nebo ostře nad c-tou největší hodnotou (pro n = 250 je c = 6).
+#   Je-li hodnot málo (n < 40), je c = 0 a test na 5 % nemůže oboustranně zamítnout.
+# Součty se překrývají -> u [−5,+5] je efektivně jen ~23 nezávislých hodnot.
+# Součty N po sobě jdoucích dnů PSE (referenční rozdělení pro SQ test)
+soucty_n_dni <- function(hodnoty, dny, N, kalendar) {
+  poz <- match(dny, kalendar)
+  zacatky <- seq_len(max(0, length(poz) - N + 1))
+  zacatky <- zacatky[poz[zacatky + N - 1] - poz[zacatky] == N - 1]   # jen souvislé dny PSE
+  map_dbl(zacatky, \(i) sum(hodnoty[i:(i + N - 1)]))
+}
+sq_test <- function(ref, hodnota, smer) {
+  n <- length(ref)
+  p_dolni <- (sum(ref <= hodnota) + 1) / (n + 1)
+  p_horni <- (sum(ref >= hodnota) + 1) / (n + 1)
+  c_krit  <- sum(2 * seq_len(n) / (n + 1) < alfa)
+  serazene <- sort(ref)
+  tibble(p_SQ = min(1, 2 * min(p_dolni, p_horni)),
+         p_SQ_jedn = if (smer < 0) p_dolni else p_horni,
+         sq_krit_dolni = if (c_krit > 0) serazene[c_krit] else -Inf,
+         sq_krit_horni = if (c_krit > 0) serazene[n + 1 - c_krit] else Inf,
+         sq_n = n)
+}

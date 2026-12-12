@@ -56,9 +56,6 @@ if (!identical(as.data.frame(zpravy_znovu[priznaky]), as.data.frame(car[priznaky
   stop("Příznaky zpráv v car_okna.csv neodpovídají tabulce soubezne_zpravy – spusť 04_ar_car.R.")
 }
 
-# Dny okna [od, do] kolem t0
-dny_okna <- function(t0, od, do) kalendar[match(t0, kalendar) + od:do]
-
 # --- 1) t-test (MacKinlay 1997) ----------------------------------------------------
 # H0: CAR = 0, H1: CAR ≠ 0. CAR je součet N chyb predikce. Jeho rozptyl má tři části:
 #   Var(CAR) = σ² · [ N  +  N²/L  +  (Σ_τ (R_m,τ − R̄_m))² / Σ_t (R_m,t − R̄_m)² ]
@@ -77,15 +74,12 @@ nasobek_rozptylu <- function(dny) {
   N <- length(dny)
   N + N^2 / L + sum(Rm_udalost - mean(Rm_odhad))^2 / sum((Rm_odhad - mean(Rm_odhad))^2)
 }
-p_obou     <- function(t, df) 2 * pt(-abs(t), df)
-p_ve_smeru <- function(t, df, smer) pt(smer * t, df, lower.tail = FALSE)
-
 # --- 2) Regrese s umělými proměnnými (Karafiath 1988) ----------------------------------
 # Vzorek = odhadovací okno + všechny dny v oknech [−5,+5]; každý den události má
 # vlastní dummy (D = 1 jen v ten den). Koeficient dummy = AR toho dne a jeho
 # t-statistika = test z bodu 1. Alfa, beta a sigma zůstávají určené odhadovacím oknem.
 # POZOR: HC/HAC chyby zde nejdou použít – reziduum dne s vlastní dummy je nulové.
-dny_udalosti <- sort(unique(do.call(c, map(udalosti$t0, dny_okna, od = -5, do = 5))))
+dny_udalosti <- sort(unique(do.call(c, map(udalosti$t0, dny_okna, od = -5, do = 5, kalendar = kalendar))))
 zkontroluj_prekryv(dny_odhadu, dny_udalosti)
 jmeno_dummy  <- function(d) paste0("D", format(as.Date(d), "%Y%m%d"))
 
@@ -116,37 +110,7 @@ kontrola_ar <- ar_testy |> left_join(select(ar, rada, datum, AR_04 = AR), by = c
 stopifnot(max(abs(kontrola_ar$AR - kontrola_ar$AR_04)) < 1e-10)   # dummy = AR z 04
 write_csv(ar_testy, file.path(cesta_tabulky, "testy_ar_denni.csv"))
 
-# --- 3) SQ test (Gelbach, Helland & Klick 2013) ------------------------------------------
-# CAR události porovnáme s rozdělením, které měla akcie v odhadovacím okně: pro okno
-# délky N se všemi součty N po sobě jdoucích reziduí (250 − N + 1 hodnot).
-# Nepředpokládá normalitu.
-#   p-hodnota = (počet hodnot stejně nebo víc extrémních + 1) / (n + 1); +1 započítává
-#   samotnou událost, takže p nikdy není 0 (nejmenší oboustranné p pro N = 1 je
-#   2/251 = 0,008). Oboustranné p = 2 × menší chvost.
-#   Kritické hodnoty = přímo seřazené hodnoty (pořadové statistiky), NE quantile(),
-#   který mezi nimi interpoluje a mohl by být s p-hodnotou v rozporu. Nechť c je
-#   největší počet s 2·c/(n + 1) < alfa. Pak p < alfa právě tehdy, když je CAR ostře
-#   pod c-tou nejmenší nebo ostře nad c-tou největší hodnotou (pro n = 250 je c = 6).
-#   Je-li hodnot málo (n < 40), je c = 0 a test na 5 % nemůže oboustranně zamítnout.
-# Součty se překrývají -> u [−5,+5] je efektivně jen ~23 nezávislých hodnot.
-soucty_n_dni <- function(hodnoty, dny, N) {
-  poz <- match(dny, kalendar)
-  zacatky <- seq_len(max(0, length(poz) - N + 1))
-  zacatky <- zacatky[poz[zacatky + N - 1] - poz[zacatky] == N - 1]   # jen souvislé dny PSE
-  map_dbl(zacatky, \(i) sum(hodnoty[i:(i + N - 1)]))
-}
-sq_test <- function(ref, hodnota, smer) {
-  n <- length(ref)
-  p_dolni <- (sum(ref <= hodnota) + 1) / (n + 1)
-  p_horni <- (sum(ref >= hodnota) + 1) / (n + 1)
-  c_krit  <- sum(2 * seq_len(n) / (n + 1) < alfa)
-  serazene <- sort(ref)
-  tibble(p_SQ = min(1, 2 * min(p_dolni, p_horni)),
-         p_SQ_jedn = if (smer < 0) p_dolni else p_horni,
-         sq_krit_dolni = if (c_krit > 0) serazene[c_krit] else -Inf,
-         sq_krit_horni = if (c_krit > 0) serazene[n + 1 - c_krit] else Inf,
-         sq_n = n)
-}
+# --- 3) SQ test: funkce sq_test() a soucty_n_dni() ve funkce.R (sdílí je i 06) ----------------
 
 # --- 4) Pořadový test podle Corrada (1989) s Wilcoxonovou kalibrací ---------------------------
 # AR z odhadovacího okna a okna události společně seřadíme (1 = nejnižší) a ptáme se,
@@ -219,7 +183,7 @@ testy <- car |>
          zkresleno, zpravy_v_okne) |>
   pmap_dfr(function(...) {
     x   <- tibble(...)
-    dny <- dny_okna(x$t0, x$od, x$do)
+    dny <- dny_okna(x$t0, x$od, x$do, kalendar)
     e   <- unname(residuals(modely[[x$rada]]))
     ar_okna <- ar$AR[ar$rada == x$rada][match(dny, kalendar)]
     nas <- nasobek_rozptylu(dny)
@@ -231,13 +195,13 @@ testy <- car |>
     pred     <- dny_pred(x$t0)
     ar_pred  <- ar_ve_dnech(x$rada, pred)
     t_ea     <- x$CAR / (sd(ar_pred) * sqrt(nas))
-    ref_pred <- soucty_n_dni(ar_pred, pred, x$dni)
+    ref_pred <- soucty_n_dni(ar_pred, pred, x$dni, kalendar)
     sq_ea    <- sq_test(ref_pred, x$CAR, x$smer)
     bind_cols(
       x,
       tibble(se, t, p_t = p_obou(t, L - 2), p_t_jedn = p_ve_smeru(t, L - 2, x$smer),
              F = f$F, p_F = f$p_F),
-      sq_test(soucty_n_dni(e, dny_odhadu, x$dni), x$CAR, x$smer),
+      sq_test(soucty_n_dni(e, dny_odhadu, x$dni, kalendar), x$CAR, x$smer),
       poradovy_test(e, ar_okna, x$smer),
       tibble(t_vol = t_v, p_t_vol = p_obou(t_v, df_2022[[x$rada]]),
              n_dni_ex_ante = length(pred), t_vol_ex_ante = t_ea,
@@ -285,7 +249,7 @@ cat("Řádků, kde si p-hodnota a kritické hodnoty SQ testu odporují:", sum(ro
 stopifnot(!any(rozpor_sq))
 stopifnot(max(abs(testy$F - testy$t^2)) < 1e-6, max(abs(testy$p_F - testy$p_t)) < 1e-8)
 e_cez  <- unname(residuals(modely$CEZ))
-ar_e1  <- ar$AR[ar$rada == "CEZ"][match(dny_okna(as.Date("2022-10-07"), 0, 1), kalendar)]
+ar_e1  <- ar$AR[ar$rada == "CEZ"][match(dny_okna(as.Date("2022-10-07"), 0, 1, kalendar), kalendar)]
 stopifnot(abs(wilcox.test(ar_e1, e_cez, exact = TRUE)$p.value -
               poradovy_test(e_cez, ar_e1, -1)$p_poradovy) < 1e-10)
 write_csv(testy, file.path(cesta_tabulky, "testy_car.csv"))
@@ -357,8 +321,8 @@ h3 <- rodina_h3 |>
   pmap_dfr(function(rada, srovnani, okno) {
     o  <- okna_car[okna_car$okno == okno, ]
     t0 <- set_names(udalosti$t0, udalosti$id)
-    d2 <- dny_okna(t0[["E2"]] |> as.Date(), o$od, o$do)
-    d1 <- dny_okna(t0[[srovnani]] |> as.Date(), o$od, o$do)
+    d2 <- dny_okna(t0[["E2"]] |> as.Date(), o$od, o$do, kalendar)
+    d1 <- dny_okna(t0[[srovnani]] |> as.Date(), o$od, o$do, kalendar)
     m  <- dummy_regrese[[rada]]
     f  <- f_test(m, c(vahy_okna(d2), vahy_okna(d1, -1)))
     # totéž s volatilitou z června–prosince 2022 (ex post, aproximativně): F se zmenší poměrem rozptylů

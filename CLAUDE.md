@@ -320,7 +320,8 @@ správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
     < 0,05, tj. n ≥ 40): u E0a, E0b a E0c nemůže, u E1–E3 ano.
 - **Pro psaní – shrnutí H1:** v hlavní specifikaci podporuje H1 **pět výsledků**, všechny u ČEZ: E0a [0],
   E0b [0] a [0, +1], E1 [0] a [0, +1]. Nejpřísnější kombinaci (volatilita ex ante, Holm, aspoň 20 dní)
-  **projde jen E0b [0]** (p = 0,033).
+  **projde jen E0b [0]** (p = 0,033). S GARCH (sekce 8) je
+  nejrobustnější E0a [0] a E1 je po Holmovi významná jen v jedné z pěti variant.
 - **H1, ČEZ:** po Holmově korekci významné v [0] E0a, E0b, E1 (p < 0,001) a E2 (0,018) a v [0, +1]
   E0a, E0b, E1 (p ≤ 0,001). **Nezkreslená podpora H1:** E0a [0], E0b [0] a [0, +1], E1 [0]
   a [0, +1]. E3 nevýznamné (−0,5 %, −1,9 %) → uvést v hlavním textu.
@@ -361,12 +362,66 @@ správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
 - tržní model s **GARCH(1,1)** chybami (`rugarch`), protože diagnostika ukáže ARCH efekty;
   testová statistika s **předpovědí podmíněného rozptylu dostupnou před událostí** (jen data do
   dne před oknem události). U **LS** navíc **AR(1) složka** ve střední hodnotě (ρ₁ = +0,18)
-- **placebo firmy** (VIG, doplňkově Philip Morris ČR) ve dnech událostí a **placebo dny** (např. 100 náhodných dní mimo
-  okna; podíl „významných“ výsledků by měl být ~5 %). Placebo dny vybírat zvlášť z odhadovacího
-  okna a z června–prosince 2022 (mimo okna událostí jen 69 dní), protože se liší volatilita
+- **placebo firmy** (VIG, doplňkově Philip Morris ČR) ve dnech událostí a **placebo dny** (podíl
+  „významných“ výsledků by měl být ~5 %), zvlášť z odhadovacího okna a z června–prosince 2022
+  (mimo okna událostí jen 69 dní), protože se liší volatilita. Místo 100 náhodných dní se berou
+  **všechny** dostupné dny (nezávisí na losování); v odhadovacím okně se testovaný den z odhadu vynechá
 - alternativní řada `STOXX_EXSA` v okně „rok 2021“ (dvě zastaralé hodnoty indexu)
 - **Nedělat:** blokový bootstrap (uvést v omezeních), SQ test s kvantily z celého
   června–prosince 2022
+
+**Jak je udělaný GARCH (`06_robustnost.R`):**
+- Parametry jen z odhadovacího okna, rozptyl se pak den po dni aktualizuje ruční rekurzí
+  `h_t = ω + a·ε²_{t−1} + b·h_{t−1}` (kontrola proti `rugarch`) až do dne před testovaným oknem a odtud
+  se předpovídá. Studentovo t-rozdělení: nižší BIC u 6 z 8 řad (ne Erste a TABAK), vybráno jen
+  z odhadovacího okna, ne podle výsledků testů.
+- **Víc lokálních maxim věrohodnosti:** z jednoho startu odhad u KB, Monety, bank a VIG uvázl → čtyři
+  pevné starty (`garch_starty`), bere se nejvyšší věrohodnost. ČEZ a LS na startu nezávisí.
+  U KB, Monety a bank pak b ≈ 0 (fakticky ARCH(1)).
+- Varianty nad rámec plánu: informace jen do t = −6, průběžně přeodhadnuté parametry rozptylu,
+  normální rozdělení. Přidány kvůli citlivosti, **uvádět všechny**, ne jen tu příznivou.
+- H3 se v robustnosti nepočítá (exploratorní, všechny kontrasty zkreslené).
+
+**Výsledky (`robustnost_*.csv`, graf `robustnost_cez.png`; p po Holmovi v každé variantě zvlášť):**
+- **Velikost efektů je stabilní, významnost závisí na modelu volatility.** Nulová α, PX, okno 120 dní,
+  rok 2021 (i `STOXX_EXSA`), Dimson i příloha β = 1: pokaždé stejných pět výsledků podporujících H1
+  (ČEZ E0a [0], E0b a E1 v [0] i [0, +1]). Všechny ale předpokládají konstantní rozptyl.
+- **ČEZ po variantách volatility** (p po Holmovi):
+
+| Varianta | E0a [0] | E0b [0] | E0b [0, +1] | E1 [0] | E1 [0, +1] |
+|---|---|---|---|---|---|
+| Hlavní (konstantní rozptyl) | < 0,001 | < 0,001 | 0,001 | < 0,001 | < 0,001 |
+| Volatilita ex ante (05) | nespolehlivé (13 dní) | 0,033 | 0,41 | 0,37 | 0,063 |
+| GARCH, do dne před oknem | 0,001 | 0,27 | 0,94 | 1,00 | 1,00 |
+| GARCH, do t = −6 | 0,003 | 0,035 | 0,16 | 0,33 | 0,13 |
+| GARCH, průběžný odhad | 0,009 | 0,68 | 1,00 | 1,00 | 1,00 |
+| GARCH normální, do dne před oknem | < 0,001 | 0,009 | 0,25 | 1,00 | 1,00 |
+| GARCH normální, do t = −6 | < 0,001 | < 0,001 | 0,001 | 0,007 | < 0,001 |
+
+- **Nejrobustnější je E0a [0]** (−12 %): významné ve všech variantách GARCH. Platí dál výhrada
+  k souběžným zprávám kolem 27. 6. (sekce Události).
+- **E0b [0]** (−7,5 %): drží ve většině variant, ne v GARCH s t-rozdělením a informacemi do dne před
+  událostí (bez korekce p = 0,007) ani v průběžném odhadu.
+- **E1: slabší, než vypadá v hlavní specifikaci.** Únik 6. 10. (AR +5,5 %) zvedl předpověď volatility
+  ČEZ z asi 2,3 % (předpověď z 5. 10.) na 3,9 % denně (předpověď z 6. 10.) → [0] p = 0,10 a [0, +1] 0,050 i **bez korekce**. S informacemi do
+  t = −6 vychází bez korekce 0,010 a 0,004, po Holmovi ne. Psát „reakce na E1 je velká, ale její
+  významnost závisí na předpokladu o volatilitě“, ne „E1 byla prokázána“.
+- **H2 (LS u E1)** drží s konstantním rozptylem, s volatilitou ex ante, s AR(1) (ρ = 0,18) i s GARCH
+  do t = −6 (p ≤ 0,004), **nedrží** s GARCH do dne před oknem (0,47 a 0,37; s AR(1) 0,37 a 0,36) ani
+  v průběžném odhadu (0,47). Důvod je stejný: únik 6. 10. → **H2 je podpořena jen podmíněně.**
+- **Banky:** po Holmovi nic v žádné variantě (nejblíž portfolio u E2 [0] v okně 2021 (0,08) a KB u E3 [0]
+  proti PX (0,07), obojí ve zkreslených oknech).
+- **PX jako trh:** AR ČEZ menší (E0a −9,8 místo −12,0; E0b −5,6 místo −7,5; E2 −2,3 místo −4,3 %;
+  E1 téměř stejné) a naopak uměle kladné AR bank ve dnech propadu ČEZ (KB u E0a [0] +4,8 %, v kontrolní
+  rodině po Holmovi 4 zamítnutí místo 1) → potvrzuje, proč PX není hlavní trh.
+- **Dimson:** zpožděná β není nikde na 5 % významná, závěry beze změny.
+- **Placebo dny** (podíl zamítnutí, 1 den): v odhadovacím okně všechny testy 3–7 %. V červnu–prosinci
+  2022 hlavní t-test u ČEZ a LS 14,5 % (dvoudenní okno ČEZ 25 %), SQ 11,6 %, GARCH u ČEZ 7,2 %, ale u LS
+  také 14,5 %; volatilita ex ante 2–8 % (jen 49 dní). → Hlavní t-test i SQ test v roce 2022 zamítají
+  příliš často a **variantám s časově proměnlivou volatilitou dávat větší váhu.**
+- Kontrolní rodina s GARCH: bez korekce 2–3 ze 40, po Holmovi 0 (s normálním rozdělením 1, resp. 0).
+- V grafu `robustnost_cez.png` je u „Volatilita ex ante“ E0a plným bodem, i když je odhad jen z 13 dní
+  → napsat do poznámky pod grafem.
 
 ### 9. Rozšíření (jen pokud zbude čas)
 Změna bety po zavedení daně (umělá proměnná / Chowův test). Interpretovat opatrně
@@ -424,6 +479,8 @@ Pod každým grafem/tabulkou „Zdroj: vlastní zpracování na základě dat �
   Očekávané: `quantmod`, `tidyverse`, `lubridate`, `lmtest`, `sandwich`, `car`, `tseries`,
   `FinTS`, `rugarch`, `EventStudy`.
   **Požadovaná verze R: 4.5.1** (conda, prostředí `r_env`; stejná verze je v `renv.lock`).
+  Pozor: `/usr/local/bin/Rscript` je R 4.5.2 a balíčky projektu nevidí („there is no package called
+  ‘tidyverse’“) → spouštět `/opt/anaconda3/envs/r_env/bin/Rscript` nebo nejdřív `conda activate r_env`.
   Obnova na macOS 27 s R z condy: `renv::restore()` překládá balíčky ze zdrojů a potřebuje
   `MACOSX_DEPLOYMENT_TARGET=15.0` (jinak gfortran hlásí neplatnou verzi 18.0), `cmake`
   a `pkg-config` s `PKG_CONFIG_PATH` do condy (u `textshaping` bez `--static`).
@@ -441,7 +498,7 @@ R/
   04_ar_car.R        AR, CAR, grafy CAR, popis E0
   05_testy.R         t-test, dummy regrese + F-testy, SQ test, volatilita ex post/ex ante, Holm, H1–H3,
                      kontrolní rodina
-  06_robustnost.R    PX, sektorový ETF, okna, nulová α, Dimson, GARCH, placebo firma a dny;
+  06_robustnost.R    PX, sektorový ETF, okna, nulová α, Dimson, GARCH, AR(1) u LS, placebo firma a dny;
                      do přílohy tržně očištěný model (β = 1)
   07_vystupy.R       finální tabulky a grafy do práce
 data/raw/  data/clean/
@@ -457,8 +514,8 @@ output/figures/  output/tables/
 - [ ] Ověřit v datech květnové pohyby ČEZ vůči konci odhadovacího okna
 - [x] Kladná α ČEZ (0,23 % denně): hlavní výsledky na krátkých oknech, u [−5, +5] uvést vliv α;
   v robustnosti tržní model s nulovou α, tržně očištěný model (β = 1) jen v příloze
-- [ ] Při psaní `06_robustnost.R` zahrnout oba modely z předchozího bodu, GARCH(1,1) s předpovědí
-  před událostí a AR(1) u LS (sekce 8)
+- [x] `06_robustnost.R`: oba modely z předchozího bodu, GARCH(1,1) s předpovědí před událostí,
+  AR(1) u LS, PX, sektorový ETF, okna, Dimson, placebo dny (výsledky v sekci 8)
 - [x] Recenze skriptů 00–05 (Codex) zapracována 12. 12. 2026
 - [x] Moneta 28. 6. 2022 (AR +5,8 %): možné vysvětlení viz výsledky kontrolní rodiny v sekci 7
 - [x] Druhá recenze (Codex): příznaky, kontroly vstupů, dokumentace; numerické výsledky beze změny

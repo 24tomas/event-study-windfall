@@ -242,4 +242,16 @@ rodina_h1_12 <- bind_rows(
   expand_grid(rada = "CEZ",   udalost = c("E0a", "E0b", "E1", "E2"), okno = okna_rodin),
   expand_grid(rada = "BANKY", udalost = c("E1", "E2"),               okno = okna_rodin)
 )
+# --- Robustnost (06_robustnost.R) ------------------------------------------------------
+# GARCH(1,1): Studentovo t-rozdělení (rezidua mají těžké chvosty, normalitu zamítl JB;
+# v odhadovacím okně má nižší BIC u 6 z 8 řad, viz robustnost_garch_odhad.csv). Normální rozdělení
+# se počítá jako kontrola citlivosti.
+# garch_info_daleko = druhá varianta informační množiny: rozptyl se předpovídá už ze dne
+# t = −6, tj. před celým oknem [−5,+5] (únik z 6. 10. pak předpověď pro E1 neovlivní).
+garch_rozdeleni   <- "std"
+garch_info_daleko <- -6
+# Startovací hodnoty (a, b): věrohodnost GARCH má u některých řad víc lokálních maxim,
+# proto se odhad spustí z každého bodu a bere se nejvyšší věrohodnost.
+garch_starty <- list(c(0.05, 0.90), c(0.15, 0.70), c(0.30, 0.30), c(0.60, 0.05))
+
 set.seed(20221007)         # pro placebo dny a další náhodné kroky
