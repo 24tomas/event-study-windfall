@@ -106,8 +106,9 @@ stahovani_od   <- as.Date("2020-12-01")
 stahovani_do   <- as.Date("2023-01-01")   # Yahoo bere konec jako "do" (exkluzivně)
 
 # --- Události -------------------------------------------------------------------
-# t = 0 = obchodní den, kdy se zpráva mohla promítnout do cen (PSE zavírá 16:20;
-# zpráva po uzávěrce -> následující obchodní den). Zdroje: MF, ČTK, ČT24.
+# t = 0 = obchodní den, kdy se zpráva mohla promítnout do cen Na PSE se
+# obchoduje kontinuálně do 16:10, závěrečný kurz určí závěrečná aukce do cca 16:15;
+# zpráva po stanovení závěrečného kurzu -> následující obchodní den. Zdroje: MF, ČTK, ČT24.
 # tyka_se: "energetika" = zpráva se týkala jen energetických firem (banky jsou
 # v ten den přirozená kontrolní skupina), "vse" = energetika i banky.
 # E0a–E0c jsou datované ze zpráv v médiích (ne z dat), zdroje viz CLAUDE.md.
@@ -121,31 +122,52 @@ udalosti <- tribble(
   "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. dementi",
   "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 (pozitivní zpráva, doplňkově; Fio 27. 10. 2022)",
   "E3",   "oficialni",   as.Date("2022-11-04"),   TRUE,    "vse",        "4. 11. 2022: schválení Poslaneckou sněmovnou",
-  "E4a",  "oficialni",   as.Date("2022-11-24"),   FALSE,   "vse",        "24. 11. 2022: schválení Senátem (příloha)",
+  "E4a",  "oficialni",   as.Date("2022-11-25"),   FALSE,   "vse",        "24. 11. 2022 večer (po uzávěrce, po 17:48): schválení Senátem -> t = 0 je 25. 11. (příloha)",
   "E4b",  "oficialni",   as.Date("2022-11-28"),   FALSE,   "vse",        "28. 11. 2022: podpis prezidentem (příloha)"
 )
 # Očekávaný směr reakce: −1 = špatná zpráva pro firmy (H1), +1 = dobrá (jen E2b).
 # Určen podle obsahu zprávy, ne podle dat; používá ho jednostranný test v 05.
 udalosti <- udalosti |> mutate(smer = if_else(id == "E2b", 1, -1))
 
-# Souběžné zprávy v oknech událostí (zdroje: Fio ranní přehledy, ČTK; viz CLAUDE.md).
-# Okno, do kterého takový den padne, se ve výstupech 04 a 05 označí jako zkreslené.
-# rady = řady, kterých se zpráva týká (LS = ČEZ − banky, dědí zkreslení obou stran).
+# Souběžné zprávy v oknech událostí (zdroje: Fio ranní přehledy, ČTK, Patria, výsledkové
+# kalendáře firem a ČNB; viz CLAUDE.md). Okno, do kterého takový den padne, dostane ve
+# výstupech 04 a 05 příznak podle typu zprávy:
+#   "firemni" -> soubezna_firemni_zprava (výsledky, dividendy, valná hromada)
+#   "danova"  -> jina_danova_udalost (jiná zpráva o dani; navíc se příznak nastaví
+#                automaticky, když je v okně jiná zkoumaná událost z tabulky `udalosti`)
+#   "makro"   -> makro_zprava (rozhodnutí ČNB, týká se všech řad)
+# rady = řady, kterých se zpráva týká: firma sama, portfolio bank, které ji obsahuje,
+# a LS = ČEZ − banky, které dědí zprávy obou stran.
+rady_zdanene <- c("CEZ", "KOMB", "MONET", "BANKY", "LS", "ERBAG")
+rady_vse     <- c(rady_zdanene, "VIG", "TABAK")
 soubezne_zpravy <- tribble(
-  ~datum,                ~rady,                                           ~zprava,
-  as.Date("2022-06-23"), c("CEZ", "LS"),                                  "den po projevu o možném rozdělení ČEZ",
-  as.Date("2022-06-28"), c("CEZ", "LS"),                                  "valná hromada ČEZ (dividenda 48 Kč)",
-  as.Date("2022-10-04"), c("KOMB", "BANKY", "LS"),                        "návrh dividendy KB 55,50 Kč",
-  as.Date("2022-10-06"), c("CEZ", "KOMB", "MONET", "BANKY", "LS", "ERBAG"), "únik: daň 60 % pro 6 největších bank, ČEZ se „národnímu“ řešení zatím vyhne",
-  # Moneta ten den výsledky nezveřejnila, ale jde o zprávu o sektoru -> označit také
-  as.Date("2022-11-04"), c("KOMB", "MONET", "BANKY", "LS", "ERBAG"),      "výsledky KB a Erste za 3Q 2022",
-  as.Date("2022-11-10"), c("CEZ", "LS"),                                  "výsledky ČEZ za 3Q 2022"
+  ~datum,                ~typ,      ~rady,                           ~zprava,
+  as.Date("2022-06-23"), "firemni", c("CEZ", "LS"),                  "den po projevu o možném rozdělení ČEZ",
+  as.Date("2022-06-28"), "firemni", c("CEZ", "LS"),                  "valná hromada ČEZ (dividenda 48 Kč)",
+  as.Date("2022-07-28"), "firemni", c("MONET", "BANKY", "LS"),       "výsledky Monety za 2Q 2022",
+  as.Date("2022-08-01"), "firemni", "ERBAG",                         "výsledky Erste za 2Q 2022",
+  as.Date("2022-08-03"), "firemni", c("KOMB", "BANKY", "LS"),        "výsledky KB za 2Q 2022",
+  as.Date("2022-08-04"), "makro",   rady_vse,                        "rozhodnutí ČNB o sazbách",
+  as.Date("2022-08-09"), "firemni", c("CEZ", "LS"),                  "výsledky ČEZ za 2Q 2022",
+  as.Date("2022-08-18"), "firemni", "VIG",                           "výsledky VIG",
+  as.Date("2022-10-04"), "firemni", c("KOMB", "BANKY", "LS"),        "návrh dividendy KB 55,50 Kč",
+  as.Date("2022-10-06"), "danova",  rady_zdanene,                    "únik: daň 60 % pro 6 největších bank, ČEZ se „národnímu“ řešení zatím vyhne",
+  as.Date("2022-10-19"), "danova",  rady_zdanene,                    "obrat stanoviska vlády k dani za rok 2022 (Patria 16:07, před závěrečnou aukcí)",
+  as.Date("2022-10-27"), "firemni", c("MONET", "BANKY", "LS"),       "výsledky Monety za 3Q 2022",
+  as.Date("2022-11-03"), "makro",   rady_vse,                        "rozhodnutí ČNB o sazbách",
+  # Moneta 4. 11. výsledky nezveřejnila, ale výsledky dvou bank najednou jsou zprávou
+  # o celém sektoru -> výjimečně označit také
+  as.Date("2022-11-04"), "firemni", c("KOMB", "MONET", "BANKY", "LS", "ERBAG"), "výsledky KB a Erste za 3Q 2022",
+  as.Date("2022-11-10"), "firemni", c("CEZ", "LS"),                  "výsledky ČEZ za 3Q 2022"
 ) |>
   unnest_longer(rady, values_to = "rada")
 
-# Období pro kontrolu volatility v 05_testy.R: dny červen–prosinec 2022 mimo okna
-# [−5,+5] všech událostí (květen vynechán kvůli debatě o zestátnění ČEZ)
-volatilita_od <- as.Date("2022-06-01")
+# Období pro kontroly volatility v 05_testy.R: dny od 1. 6. 2022 mimo okna [−5,+5]
+# všech událostí (květen vynechán kvůli debatě o zestátnění ČEZ).
+#   ex post: všechny takové dny do konce roku 2022
+#   ex ante: jen ty, které předcházejí dané události; pod min_dni_ex_ante = nespolehlivé
+volatilita_od   <- as.Date("2022-06-01")
+min_dni_ex_ante <- 20
 
 # Popisný graf kumulovaného AR ČEZ přes léto 2022 (kontext k E0a–E0c)
 e0_graf_od <- as.Date("2022-06-09")
@@ -184,4 +206,35 @@ okno_graf <- c(-5, 5)      # rozsah grafů CAR
 
 # --- Ostatní ----------------------------------------------------------------------
 alfa <- 0.05               # hladina významnosti
+
+# --- Rodiny testů (Holmova korekce v každé zvlášť, 05_testy.R) ----------------------
+# Kombinace firem a událostí podle plánu zapsaného v CLAUDE.md v commitu 0712943
+# (11. 12. 2026, 18:11), tj. před prvním výpočtem AR. Až později byla přidána Holmova
+# korekce a zúžení na okna [0] a [0,+1] (plán uváděl i [−1,+1] a [−5,+5]; varianta se
+# všemi čtyřmi okny je v testy_h1_holm_citlivost.csv).
+# Testy mimo rodiny (E2b, E4, ČEZ u E0c, Erste, ostatní okna) jsou doplňkové.
+okna_rodin <- c("[0]", "[0,+1]")
+banky_vse  <- c("KOMB", "MONET", "BANKY")
+
+# H1: ČEZ a banky u E1–E3, ČEZ navíc E0a a E0b, banky E0c -> 20 kombinací × 2 okna = 40
+plan_h1 <- bind_rows(
+  expand_grid(rada = c("CEZ", banky_vse), udalost = c("E1", "E2", "E3")),
+  expand_grid(rada = "CEZ",               udalost = c("E0a", "E0b")),
+  expand_grid(rada = banky_vse,           udalost = c("E0c1", "E0c2"))
+)
+rodina_h1 <- expand_grid(plan_h1, okno = okna_rodin)
+# H2: long-short portfolio u E1 a E2 -> 4 testy
+rodina_h2 <- expand_grid(rada = "LS", udalost = c("E1", "E2"), okno = okna_rodin)
+# H3: F-testy E2 = E1 a E2 = E3 pro ČEZ, KB, Monetu a portfolio bank -> 16 testů
+rodina_h3 <- expand_grid(rada = c("CEZ", banky_vse), srovnani = c("E1", "E3"), okno = okna_rodin)
+# Kontrolní rodina (čekáme NEvýznamnost): banky u zpráv jen o energetice (E0a, E0b)
+# a placebo firmy u všech událostí z rodiny H1 -> 12 + 28 = 40 testů
+rodina_kontrolni <- bind_rows(
+  expand_grid(rada = banky_vse,          udalost = c("E0a", "E0b"),         okno = okna_rodin),
+  expand_grid(rada = c("VIG", "TABAK"),  udalost = unique(plan_h1$udalost), okno = okna_rodin)
+)
+# Citlivostní varianta H1 (16 testů): ČEZ a portfolio bank × E0a, E0b, E1, E2; byla
+# stanovena až po první verzi výsledků, proto není hlavní
+rodina_h1_16 <- expand_grid(rada = c("CEZ", "BANKY"), udalost = c("E0a", "E0b", "E1", "E2"),
+                            okno = okna_rodin)
 set.seed(20221007)         # pro placebo dny a další náhodné kroky

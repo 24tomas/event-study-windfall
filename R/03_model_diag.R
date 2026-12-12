@@ -5,7 +5,7 @@
 #    STOXX Europe 600.
 # 2) Diagnostika (styl z kurzu): u každého testu H0, H1, p-hodnota vs. alfa
 #    a jedna věta interpretace.
-#      - ADF: log ceny I(1), výnosy stacionární
+#      - ADF: soulad s předpokladem log ceny I(1), výnosy stacionární
 #      - autokorelace reziduí: Durbin-Watson, Ljung-Box
 #      - heteroskedasticita reziduí: Breusch-Pagan, White
 #      - ARCH LM test
@@ -34,12 +34,13 @@ dny_odhadu <- okno_odhadu(vynosy)
 cat("Odhadovací okno:", format(min(dny_odhadu)), "až", format(max(dny_odhadu)),
     "(", length(dny_odhadu), "obchodních dní PSE )\n")
 
-# Upozornění, pokud do okna padá doplněný výnos STOXX (viz 02_cisteni.R)
-dopl <- vynosy |> filter(datum %in% dny_odhadu, stoxx_imputovano)
-if (nrow(dopl) > 0) message("V okně jsou doplněné výnosy STOXX: ", paste(dopl$datum, collapse = ", "))
+# Upozornění, pokud do okna padá zastaralá hodnota STOXX (viz 02_cisteni.R)
+dopl <- vynosy |> filter(datum %in% dny_odhadu, stoxx_problem)
+if (nrow(dopl) > 0) message("V okně jsou zastaralé hodnoty STOXX: ", paste(dopl$datum, collapse = ", "))
 
 # --- 1) Odhad tržního modelu ------------------------------------------------------
 modely <- set_names(rady) |> map(\(r) odhadni_trzni_model(vynosy, r, trh, dny_odhadu))
+zkontroluj_modely(modely, vynosy, dny_odhadu, trh)      # mj. přesně 250 úplných pozorování
 saveRDS(modely, file.path(cesta_clean, "trzni_model_hlavni.rds"))
 
 # Rm z okna: průměr a součet čtverců odchylek jsou potřeba pro korekci rozptylu
@@ -92,10 +93,10 @@ adf <- map_dfr(adf_rady, function(r) {
     radek_testu(r, "ADF – log cena", "jednotkový kořen (nestacionarita)", "stacionarita",
                 t_cena$statistic, t_cena$p.value,
                 "Log cena je stacionární kolem trendu (u ceny akcie neobvyklé).",
-                "Jednotkový kořen nezamítáme: log cena je nestacionární."),
+                "Jednotkový kořen nezamítáme."),
     radek_testu(r, "ADF – výnos", "jednotkový kořen (nestacionarita)", "stacionarita",
                 t_vynos$statistic, t_vynos$p.value,
-                "Výnosy jsou stacionární; spolu s nestacionární cenou je cena I(1) a model se odhaduje na výnosech.",
+                "Jednotkový kořen zamítáme; spolu s testem log ceny jsou výsledky v souladu s předpokladem, že logaritmické ceny jsou I(1) a výnosy stacionární.",
                 "Jednotkový kořen ve výnosech nezamítáme – výnosy nejsou stacionární, model na výnosech je sporný.")
   )
 })
@@ -134,7 +135,7 @@ diag_rezidui <- imap_dfr(modely, function(m, r) {
                 "ARCH efekty neprokazujeme."),
     radek_testu(r, "Jarque-Bera", "normální rozdělení reziduí", "nenormální rozdělení",
                 jb$statistic, jb$p.value,
-                "Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickými testy (SQ, Corrado).",
+                "Rezidua nejsou normálně rozdělená → t-test doplnit neparametrickým SQ testem.",
                 "Normalitu reziduí nezamítáme.")
   )
 })

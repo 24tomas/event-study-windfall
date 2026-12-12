@@ -1,5 +1,5 @@
-datum,stoxx_pozn,r_stoxx
-2021-02-05,doplněno výnosem EXSA.DE (zastaralá hodnota ve STOXX),-8.652606354546677e-4
-2021-02-08,dvoudenní výnos STOXX minus doplněný výnos,0.003888473392543723
-2021-03-15,doplněno výnosem EXSA.DE (zastaralá hodnota ve STOXX),6.710096507571706e-4
-2021-03-16,dvoudenní výnos STOXX minus doplněný výnos,0.008130082575215525
+datum,r_stoxx_puvodni,r_stoxx_exsa,pozn_k_exsa
+2021-02-05,0,-8.652606354546677e-4,doplněno výnosem EXSA.DE (zastaralá hodnota ve STOXX)
+2021-02-08,0.0030232127570890555,0.003888473392543723,dvoudenní výnos STOXX minus doplněný výnos
+2021-03-15,0,6.710096507571706e-4,doplněno výnosem EXSA.DE (zastaralá hodnota ve STOXX)
+2021-03-16,0.008801092225972695,0.008130082575215525,dvoudenní výnos STOXX minus doplněný výnos

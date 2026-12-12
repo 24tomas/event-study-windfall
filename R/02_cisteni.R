@@ -1,8 +1,9 @@
 # =============================================================================
 # 02_cisteni.R
 # 1) Kalendář PSE a zarovnání všech cen na něj.
-# 2) Ošetření STOXX Europe 600 (Investing.com): zastaralé hodnoty (5. 2. a
-#    15. 3. 2021) doplněné výnosem EXSA.DE (předtím kontrola korelace).
+# 2) STOXX Europe 600 (Investing.com): hlavní varianta (sloupec STOXX) = původní
+#    hodnoty indexu. Alternativa (STOXX_EXSA): zastaralé hodnoty z 5. 2. a 15. 3. 2021
+#    nahrazené výnosem EXSA.DE (předtím kontrola korelace), jen pro robustnost.
 # 3) Denní logaritmické výnosy z upravených cen, portfolia.
 # 4) Kontroly: chybějící výnosy, nulové výnosy (thin trading) a likvidita
 #    kandidátů na placebo, zohlednění dividend v upravených cenách.
@@ -28,37 +29,49 @@ pse_tickery <- tickery$ticker[tickery$burza == "PSE"]
 #   D = close(t-1) · (1 − f(t-1) / f(t)).
 # Dva problémy:
 #   a) U ERBAG.PR a VIG.PR vychází D v EUR (např. 1,60 = dividenda Erste 2022
-#      v EUR), ale cena je v CZK -> D převedeme kurzem EUR/CZK z posledního dne
-#      před ex-dividend dnem.
+#      v EUR), ale cena je v CZK -> D převedeme posledním kurzem EUR/CZK před
+#      ex-dividend dnem (datum_kurzu < ex_den). Hledá se v celé kurzové řadě, ne na
+#      kalendáři PSE: kurz se kotuje i ve dnech, kdy má pražská burza svátek.
 #   b) Některé dividendy Yahoo vůbec nemá -> doplníme je z ručně zadané tabulky
 #      `dividendy_rucne` (00_nastaveni.R, i se zdrojem).
 # U dotčených akcií pak upravené ceny dopočítáme znovu z neupravených cen:
 #   adjusted(t) = close(t) · Π_{ex-dny j > t} (1 − D_CZK(j) / close(j-1)).
+# Pozor na datum: Yahoo značí denní kurz půlnocí londýnského času převedenou na UTC.
+# V období letního času je to 23:00 předchozího dne, takže kurzy mají v surových datech
+# datum o den dřív (neděle–čtvrtek místo pondělí–pátek). Posuneme je zpět, jinak by
+# se jako "poslední kurz před ex-dnem" použil kurz z ex-dne samotného.
+letni_cas <- \(d) dst(as.POSIXct(paste(d, "00:00"), tz = "Europe/London"))
 kurz <- ceny |>
-  filter(ticker == kurz_eurczk) |>
-  select(datum, eurczk = close)
+  filter(ticker == kurz_eurczk, !is.na(close)) |>
+  transmute(datum = if_else(letni_cas(datum + 1), datum + 1, datum), eurczk = close) |>
+  arrange(datum)
+stopifnot(!anyDuplicated(kurz$datum), all(wday(kurz$datum, week_start = 1) <= 5))
+# Pořadí posledního dne kurzové řady PŘED daným dnem (left.open -> ostře menší)
+posledni_kurz <- \(ex_den) findInterval(as.numeric(ex_den), as.numeric(kurz$datum), left.open = TRUE)
 
 tickery_oprava <- union(tickery_dividenda_eur, dividendy_rucne$ticker)
 
 # a) dividendy, které Yahoo má (u akcií s dividendou v EUR přepočtené na CZK)
 dividendy_yahoo <- ceny |>
   filter(ticker %in% tickery_oprava) |>
-  left_join(kurz, by = "datum") |>
   arrange(ticker, datum) |>
   group_by(ticker) |>
-  fill(eurczk, .direction = "down") |>           # kurz z posledního dostupného dne
   mutate(f          = adjusted / close,
          ex         = !is.na(lag(f)) & abs(f / lag(f) - 1) > 1e-4,
-         div_yahoo  = lag(close) * (1 - lag(f) / f),
-         kurz_pred  = lag(eurczk)) |>
+         div_yahoo  = lag(close) * (1 - lag(f) / f)) |>
   ungroup() |>
   filter(ex) |>
-  mutate(v_eur = ticker %in% tickery_dividenda_eur) |>
+  mutate(v_eur     = ticker %in% tickery_dividenda_eur,
+         kurz_pred = kurz$eurczk[posledni_kurz(datum)],
+         kurz_den  = kurz$datum[posledni_kurz(datum)]) |>
   transmute(ticker, ex_den = datum,
             dividenda_yahoo = div_yahoo,
+            datum_kurzu     = if_else(v_eur, kurz_den, as.Date(NA)),
             kurz_eurczk     = if_else(v_eur, kurz_pred, NA_real_),
             dividenda_czk   = if_else(v_eur, div_yahoo * kurz_pred, div_yahoo),
             zdroj = if_else(v_eur, "Yahoo (částka v EUR, přepočet kurzem EURCZK=X)", "Yahoo"))
+
+stopifnot(all(dividendy_yahoo$datum_kurzu < dividendy_yahoo$ex_den, na.rm = TRUE))
 
 # b) + ručně doplněné dividendy
 dividendy_opr <- bind_rows(dividendy_yahoo, dividendy_rucne) |>
@@ -146,7 +159,10 @@ if (kontrola_exsa$korelace < 0.95) {
        " – doplnění mezer z EXSA.DE není obhajitelné, nutno přehodnotit.")
 }
 
-# --- 2b) Doplnění STOXX z EXSA.DE -------------------------------------------------
+# --- 2b) Alternativní řada STOXX_EXSA ------------------------------------------------
+# Hlavní varianta STOXX používá původní hodnoty indexu beze změny: 5. 2. a 15. 3. 2021
+# má nulový výnos a následující den dvoudenní. Oba dny leží mimo hlavní odhadovací okno,
+# týkají se jen robustnostního okna "rok 2021". Níže popsané doplnění je alternativa.
 # Problémový den g:
 #   - "zastaralá hodnota": STOXX má přesně stejnou hodnotu jako předchozí den,
 #     přičemž EXSA.DE se pohnulo (u indexu 600 akcií nulová změna nenastává;
@@ -179,8 +195,9 @@ for (i in seq_along(lp)[-1]) {
 stoxx <- stoxx |>
   mutate(
     STOXX_dopl = lp,
-    r_stoxx    = STOXX_dopl - lag(STOXX_dopl),
-    stoxx_imputovano = (!is.na(problem) | !is.na(lag(problem))) & !is.na(r_stoxx),
+    r_stoxx    = STOXX_dopl - lag(STOXX_dopl),       # alternativa (STOXX_EXSA)
+    r_puvodni  = STOXX - lag(STOXX),                 # hlavní varianta (STOXX)
+    stoxx_problem = !is.na(problem) | !is.na(lag(problem)),  # den g a den po něm
     stoxx_pozn = case_when(
       !is.na(problem) &  is.na(r_stoxx) ~ paste0("NA: ", problem, " ve STOXX a chybí i EXSA.DE"),
       !is.na(problem)                   ~ paste0("doplněno výnosem EXSA.DE (", problem, " ve STOXX)"),
@@ -192,7 +209,7 @@ stoxx <- stoxx |>
 
 kontrola_stoxx <- stoxx |>
   filter(datum >= obdobi_od, !is.na(stoxx_pozn)) |>
-  select(datum, stoxx_pozn, r_stoxx)
+  select(datum, r_stoxx_puvodni = r_puvodni, r_stoxx_exsa = r_stoxx, pozn_k_exsa = stoxx_pozn)
 write_csv(kontrola_stoxx, file.path(cesta_tabulky, "kontrola_stoxx_doplneni.csv"))
 
 # --- 3) Výnosy -------------------------------------------------------------------
@@ -200,8 +217,7 @@ write_csv(kontrola_stoxx, file.path(cesta_tabulky, "kontrola_stoxx_doplneni.csv"
 # v ten den i v den následující (nic se tiše nevyhazuje, NA jsou vypsané níže).
 vynosy <- logp_pse |>
   mutate(across(-datum, \(x) x - lag(x))) |>
-  select(-STOXX) |>
-  left_join(select(stoxx, datum, STOXX = r_stoxx, stoxx_imputovano, stoxx_pozn),
+  left_join(select(stoxx, datum, STOXX_EXSA = r_stoxx, stoxx_problem, stoxx_pozn),
             by = "datum") |>
   # Portfolio bank: stejné váhy, denně rebalancované. Průměr se počítá
   # z jednoduchých výnosů (ty se přes akcie sčítají), pak zpět na log výnos.
@@ -210,14 +226,14 @@ vynosy <- logp_pse |>
     LS    = CEZ - BANKY                 # long-short portfolio pro H2
   ) |>
   filter(datum >= obdobi_od) |>
-  relocate(datum, CEZ, KOMB, MONET, BANKY, LS, ERBAG, STOXX, stoxx_imputovano,
-           stoxx_pozn, EXSA, EXV1)
+  relocate(datum, CEZ, KOMB, MONET, BANKY, LS, ERBAG, STOXX, STOXX_EXSA,
+           stoxx_problem, stoxx_pozn, EXSA, EXV1)
 
 write_csv(vynosy, file.path(cesta_clean, "vynosy.csv"))
 
 # Explicitní seznam všech chybějících výnosů
 chybejici_vynosy <- vynosy |>
-  select(-stoxx_imputovano, -stoxx_pozn) |>
+  select(-stoxx_problem, -stoxx_pozn) |>
   pivot_longer(-datum, names_to = "rada", values_to = "r") |>
   filter(is.na(r)) |>
   select(datum, rada)
@@ -282,17 +298,18 @@ dividendy <- ceny |>
   group_by(ticker) |>
   mutate(f = adjusted / close,
          skok = f / lag(f) - 1,
-         dividenda_impl = lag(close) * (1 - lag(f) / f)) |>
+         close_pred = lag(close),                    # poslední cena před ex-dnem
+         dividenda_impl = close_pred * (1 - lag(f) / f)) |>
   filter(abs(skok) > 1e-4) |>
   ungroup() |>
-  select(ticker, ex_den = datum, dividenda_impl, close_pred = close)
+  select(ticker, ex_den = datum, dividenda_impl, close_pred, close_ex = close)
 write_csv(dividendy, file.path(cesta_tabulky, "kontrola_dividendy.csv"))
 
 # --- Výpis do konzole ----------------------------------------------------------------
 cat("\n=== Opravené dividendy (v CZK) ===\n");           print(dividendy_opr, width = Inf)
 cat("\nVýnos v ručně doplněné ex-dividend dny (Yahoo vs. opravený):\n"); print(kontrola_rucne)
 cat("\n=== EXSA.DE vs STOXX 600 (denní log výnosy) ===\n");  print(kontrola_exsa)
-cat("\n=== Ošetření STOXX 600 ===\n");                       print(kontrola_stoxx, n = Inf)
+cat("\n=== STOXX 600: původní výnosy vs. alternativa z EXSA.DE ===\n");                       print(kontrola_stoxx, n = Inf)
 cat("\n=== Chybějící výnosy ===\n");                       print(chybejici_vynosy, n = Inf)
 cat("\n=== Nulové výnosy a likvidita (PSE) ===\n");        print(nulove_souhrn, width = Inf)
 cat("\nDny, kdy měly nulový výnos všechny pražské akcie:", nrow(dny_bez_pohybu_trhu), "\n")

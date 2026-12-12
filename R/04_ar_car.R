@@ -6,8 +6,8 @@
 #    [−5,+5] a [−5,−1] (kontrola úniku informací) pro všechny události.
 #    Hlavní výsledky = krátká okna. U každého okna je uveden i vliv alfy
 #    (alfa · počet dní): kladná alfa ČEZ snižuje CAR v [−5,+5] asi o 2,5 p. b.
-#    Okna se souběžnou zprávou (soubezne_zpravy v 00) jsou označená: hlavně E1
-#    [−1,+1] (6. 10. únik, pro ČEZ příznivý) a E3 u bank a Erste (výsledky za 3Q).
+#    Okna se souběžnou zprávou (soubezne_zpravy v 00) mají příznaky
+#    soubezna_firemni_zprava, jina_danova_udalost a makro_zprava.
 # 3) Grafy CAR kolem událostí a popis ČEZ v létě 2022 (E0).
 # Statistické testy (významnost AR a CAR) jsou až v 05_testy.R.
 # Výstupy: data/clean/ar_denni.csv (AR pro všechny dny, vstup pro 05),
@@ -26,9 +26,7 @@ stopifnot(!is.unsorted(kalendar, strictly = TRUE))
 
 # Modely musí odpovídat aktuálnímu nastavení okna (jinak znovu spustit 03)
 dny_odhadu <- okno_odhadu(vynosy)
-if (!all(map_lgl(modely, \(m) setequal(as.Date(m$datum), dny_odhadu)))) {
-  stop("Modely v trzni_model_hlavni.rds neodpovídají odhadovacímu oknu – spusť 03_model_diag.R.")
-}
+zkontroluj_modely(modely, vynosy, dny_odhadu)
 
 # --- 1) Abnormální výnosy ------------------------------------------------------------
 ar <- imap_dfr(modely, \(m, r) spocti_ar(vynosy, m, r))
@@ -79,14 +77,14 @@ car <- pmap_dfr(okna_car, function(okno, od, do) {
          rada         = factor(rada, levels = rady),
          okno         = factor(okno, levels = okna_car$okno)) |>
   left_join(select(udalosti, udalost = id, t0, typ, hlavni, tyka_se, smer), by = "udalost") |>
-  mutate(soubezna_zprava = pmap_chr(list(as.character(rada), t0, od, do), najdi_soubezne,
-                                    kalendar = kalendar),
-         zkresleno = !is.na(soubezna_zprava)) |>
+  mutate(pmap_dfr(list(rada = as.character(rada), id = udalost, t0 = t0, od = od, do = do),
+                  zpravy_okna, kalendar = kalendar)) |>
   arrange(match(udalost, udalosti$id), rada, okno)
 stopifnot(all(car$dni == car$dni_ma_byt))
 car <- car |>
   select(udalost, t0, typ, smer, hlavni, tyka_se, rada, okno, od, do, dni, R_soucet, CAR,
-         vliv_alfa, CAR_bez_alfa, zkresleno, soubezna_zprava)
+         vliv_alfa, CAR_bez_alfa, soubezna_firemni_zprava, jina_danova_udalost,
+         makro_zprava, zkresleno, zpravy_v_okne)
 write_csv(car, file.path(cesta_tabulky, "car_okna.csv"))
 
 # Přehled do práce: CAR v %, sloupce = okna; hvězdička by se pletla s významností,

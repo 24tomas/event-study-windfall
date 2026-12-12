@@ -32,6 +32,26 @@ odhadni_trzni_model <- function(vynosy, rada, trh = "STOXX", dny) {
   model
 }
 
+# Kontrola, že uložené modely (trzni_model_hlavni.rds) odpovídají nastavení i datům:
+# požadovaný počet úplných pozorování, stejné dny odhadovacího okna a stejné výnosy
+# jako ve vynosy.csv. Jinak chyba – je potřeba znovu spustit 03_model_diag.R.
+zkontroluj_modely <- function(modely, vynosy, dny_odhadu, trh = "STOXX", delka = odhad_delka) {
+  d <- vynosy[match(dny_odhadu, vynosy$datum), ]
+  iwalk(modely, function(m, r) {
+    if (nobs(m) != delka) {
+      stop("Model ", r, " má ", nobs(m), " úplných pozorování místo ", delka, ".")
+    }
+    if (!all(as.Date(m$datum) == dny_odhadu)) {
+      stop("Model ", r, " je odhadnutý na jiném okně, než je v nastavení – spusť 03_model_diag.R.")
+    }
+    mf <- model.frame(m)
+    if (max(abs(mf$R - d[[r]]), abs(mf$Rm - d[[trh]])) > 1e-12) {
+      stop("Model ", r, " je odhadnutý na jiných datech, než jsou ve vynosy.csv – spusť 03_model_diag.R.")
+    }
+  })
+  invisible(TRUE)
+}
+
 # Abnormální výnosy AR_it = R_it − (alfa_i + beta_i · R_mt) pro VŠECHNY dny ve
 # `vynosy`. Parametry pocházejí z modelu odhadnutého na odhadovacím okně, takže
 # mimo okno je AR chyba predikce: skutečný výnos minus výnos, který bychom podle
@@ -52,12 +72,25 @@ relativni_den <- function(datum, kalendar, t0) {
   match(datum, kalendar) - match(t0, kalendar)
 }
 
-# Souběžné zprávy v okně události: pro danou řadu a okno [od, do] vrátí text
-# "t = −1: únik …" (víc zpráv oddělených středníkem), nebo NA, když v okně nic není.
-najdi_soubezne <- function(rada, t0, od, do, kalendar) {
-  z <- soubezne_zpravy[soubezne_zpravy$rada == rada, ]
-  t <- relativni_den(z$datum, kalendar, t0)
-  v_okne <- t >= od & t <= do
-  if (!any(v_okne)) return(NA_character_)
-  paste0("t = ", t[v_okne], ": ", z$zprava[v_okne], collapse = "; ")
+# Souběžné zprávy v okně [od, do] události `id` pro danou řadu. Vrací tři příznaky
+# a text ("t = −1: únik …"); zkresleno = platí aspoň jeden z nich.
+# jina_danova_udalost se nastaví i automaticky, když do okna padne t0 jiné zkoumané
+# události (jen u řad, kterých se daň týká, ne u placeba).
+zpravy_okna <- function(rada, id, t0, od, do, kalendar) {
+  zpravy <- soubezne_zpravy[soubezne_zpravy$rada == rada, c("datum", "typ", "zprava")]
+  if (rada %in% rady_zdanene) {
+    jine   <- udalosti[udalosti$id != id, ]
+    zpravy <- bind_rows(zpravy, tibble(datum = jine$t0, typ = "danova",
+                                       zprava = paste("událost", jine$id)))
+  }
+  zpravy <- zpravy |>
+    mutate(t = relativni_den(datum, kalendar, t0)) |>
+    filter(t >= od, t <= do) |>
+    arrange(t)
+  tibble(soubezna_firemni_zprava = any(zpravy$typ == "firemni"),
+         jina_danova_udalost     = any(zpravy$typ == "danova"),
+         makro_zprava            = any(zpravy$typ == "makro"),
+         zkresleno               = nrow(zpravy) > 0,
+         zpravy_v_okne = if (nrow(zpravy) == 0) NA_character_ else
+           paste0("t = ", zpravy$t, ": ", zpravy$zprava, collapse = "; "))
 }
