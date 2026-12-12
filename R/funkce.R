@@ -94,3 +94,13 @@ zpravy_okna <- function(rada, id, t0, od, do, kalendar) {
          zpravy_v_okne = if (nrow(zpravy) == 0) NA_character_ else
            paste0("t = ", zpravy$t, ": ", zpravy$zprava, collapse = "; "))
 }
+
+# Odhadovací okno a okna událostí se nesmějí překrývat (jinak by reakce na událost
+# ovlivnila odhad normálních výnosů).
+zkontroluj_prekryv <- function(dny_odhadu, dny_udalosti) {
+  spolecne <- dny_odhadu[dny_odhadu %in% dny_udalosti]
+  if (length(spolecne) > 0) {
+    stop("Odhadovací okno se překrývá s okny událostí: ", paste(spolecne, collapse = ", "))
+  }
+  invisible(TRUE)
+}

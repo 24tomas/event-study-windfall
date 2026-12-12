@@ -76,13 +76,13 @@ car <- pmap_dfr(okna_car, function(okno, od, do) {
          CAR_bez_alfa = CAR + vliv_alfa,
          rada         = factor(rada, levels = rady),
          okno         = factor(okno, levels = okna_car$okno)) |>
-  left_join(select(udalosti, udalost = id, t0, typ, hlavni, tyka_se, smer), by = "udalost") |>
+  left_join(select(udalosti, udalost = id, t0, typ, hlavni_udalost, tyka_se, smer), by = "udalost") |>
   mutate(pmap_dfr(list(rada = as.character(rada), id = udalost, t0 = t0, od = od, do = do),
                   zpravy_okna, kalendar = kalendar)) |>
   arrange(match(udalost, udalosti$id), rada, okno)
 stopifnot(all(car$dni == car$dni_ma_byt))
 car <- car |>
-  select(udalost, t0, typ, smer, hlavni, tyka_se, rada, okno, od, do, dni, R_soucet, CAR,
+  select(udalost, t0, typ, smer, hlavni_udalost, tyka_se, rada, okno, od, do, dni, R_soucet, CAR,
          vliv_alfa, CAR_bez_alfa, soubezna_firemni_zprava, jina_danova_udalost,
          makro_zprava, zkresleno, zpravy_v_okne)
 write_csv(car, file.path(cesta_tabulky, "car_okna.csv"))
@@ -166,10 +166,10 @@ graf_car <- function(ids, ncol = 2) {
 }
 
 ggsave(file.path(cesta_grafy, "car_hlavni_udalosti.png"),
-       graf_car(udalosti$id[udalosti$hlavni]),
+       graf_car(udalosti$id[udalosti$hlavni_udalost]),
        width = 17, height = 18, units = "cm", dpi = 300)
 ggsave(file.path(cesta_grafy, "car_doplnkove_udalosti.png"),
-       graf_car(udalosti$id[!udalosti$hlavni]),
+       graf_car(udalosti$id[!udalosti$hlavni_udalost]),
        width = 17, height = 18, units = "cm", dpi = 300)
 
 # Kumulovaný AR ČEZ přes léto 2022. Za ~60 dní se alfa nasčítá na víc než 10 p. b.,
@@ -200,9 +200,9 @@ ggsave(file.path(cesta_grafy, "car_cez_leto2022.png"), graf_e0,
 cat("\nKontroly: max |AR − reziduum| v okně =", format(max(kontrola_rez), digits = 2),
     "| max |AR_LS − (AR_CEZ − AR_BANKY)| =", format(kontrola_ls, digits = 2), "\n")
 cat("\n=== CAR v % (hlavní události) ===\n")
-print(car_prehled |> filter(udalost %in% udalosti$id[udalosti$hlavni]), n = Inf, width = Inf)
+print(car_prehled |> filter(udalost %in% udalosti$id[udalosti$hlavni_udalost]), n = Inf, width = Inf)
 cat("\n=== CAR v % (doplňkové události) ===\n")
-print(car_prehled |> filter(!udalost %in% udalosti$id[udalosti$hlavni]), n = Inf, width = Inf)
+print(car_prehled |> filter(!udalost %in% udalosti$id[udalosti$hlavni_udalost]), n = Inf, width = Inf)
 cat("\n=== Vliv alfy v oknech (p. b.) ===\n")
 print(car |> filter(udalost == "E1") |> mutate(vliv = round(100 * vliv_alfa, 2)) |>
         select(rada, okno, vliv) |> pivot_wider(names_from = okno, values_from = vliv), width = Inf)

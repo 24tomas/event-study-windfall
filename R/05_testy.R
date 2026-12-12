@@ -37,7 +37,8 @@ car <- read_csv(file.path(cesta_tabulky, "car_okna.csv"), show_col_types = FALSE
 #  - modely: 250 úplných pozorování, stejné okno a stejné výnosy
 #  - ar_denni.csv: stejné AR, jaké dávají uložené modely
 #  - car_okna.csv: právě všechny kombinace událost × řada × okno, se stejným t0, směrem
-#    a hranicemi oken
+#    a hranicemi oken a se stejnými příznaky souběžných zpráv
+#  - odhadovací okno se nepřekrývá s okny událostí (níže, až známe dny událostí)
 zkontroluj_modely(modely, vynosy, dny_odhadu, trh)
 ar_znovu <- imap_dfr(modely, \(m, r) spocti_ar(vynosy, m, r, trh))
 ocekavane <- expand_grid(select(udalosti, udalost = id, t0, smer), rada = rady, okna_car)
@@ -48,6 +49,11 @@ if (nrow(ar) != nrow(ar_znovu) || any(ar$datum != ar_znovu$datum) || any(ar$rada
 if (nrow(car) != nrow(ocekavane) ||
     nrow(anti_join(ocekavane, car, by = c("udalost", "t0", "smer", "rada", "okno", "od", "do"))) > 0) {
   stop("car_okna.csv neodpovídá událostem nebo oknům v nastavení – spusť 04_ar_car.R.")
+}
+priznaky <- c("soubezna_firemni_zprava", "jina_danova_udalost", "makro_zprava")
+zpravy_znovu <- pmap_dfr(transmute(car, rada, id = udalost, t0, od, do), zpravy_okna, kalendar = kalendar)
+if (!identical(as.data.frame(zpravy_znovu[priznaky]), as.data.frame(car[priznaky]))) {
+  stop("Příznaky zpráv v car_okna.csv neodpovídají tabulce soubezne_zpravy – spusť 04_ar_car.R.")
 }
 
 # Dny okna [od, do] kolem t0
@@ -80,6 +86,7 @@ p_ve_smeru <- function(t, df, smer) pt(smer * t, df, lower.tail = FALSE)
 # t-statistika = test z bodu 1. Alfa, beta a sigma zůstávají určené odhadovacím oknem.
 # POZOR: HC/HAC chyby zde nejdou použít – reziduum dne s vlastní dummy je nulové.
 dny_udalosti <- sort(unique(do.call(c, map(udalosti$t0, dny_okna, od = -5, do = 5))))
+zkontroluj_prekryv(dny_odhadu, dny_udalosti)
 jmeno_dummy  <- function(d) paste0("D", format(as.Date(d), "%Y%m%d"))
 
 dummy_regrese <- set_names(rady) |> map(function(r) {
@@ -207,7 +214,7 @@ write_csv(volatilita_ex_ante, file.path(cesta_tabulky, "testy_volatilita_ex_ante
 
 # --- Všechny testy pro každou řadu × událost × okno ---------------------------------------------
 testy <- car |>
-  select(udalost, t0, typ, smer, hlavni, tyka_se, rada, okno, od, do, dni, CAR,
+  select(udalost, t0, typ, smer, hlavni_udalost, tyka_se, rada, okno, od, do, dni, CAR,
          vliv_alfa, soubezna_firemni_zprava, jina_danova_udalost, makro_zprava,
          zkresleno, zpravy_v_okne) |>
   pmap_dfr(function(...) {
@@ -237,8 +244,10 @@ testy <- car |>
              p_t_vol_ex_ante = p_obou(t_ea, length(pred) - 1),
              ex_ante_spolehlive = length(pred) >= min_dni_ex_ante,
              p_SQ_ex_ante = sq_ea$p_SQ, n_SQ_ex_ante = sq_ea$sq_n,
-             min_p_SQ_ex_ante = min(1, 2 / (sq_ea$sq_n + 1)),     # nejmenší dosažitelné p
-             SQ_ex_ante_spolehlive = sq_ea$sq_n >= min_dni_ex_ante)
+             # dost dní pro odhad volatility (ex_ante_spolehlive) ještě neznamená, že SQ
+             # test může zamítnout: to jde, jen když je nejmenší dosažitelné p pod alfa (n >= 40)
+             min_p_SQ_ex_ante = min(1, 2 / (sq_ea$sq_n + 1)),
+             SQ_ex_ante_muze_zamitnout = min_p_SQ_ex_ante < alfa)
     )
   }) |>
   # --- Vícenásobné testování a závěr pro H1 ---
@@ -255,7 +264,10 @@ testy <- car |>
   group_by(rodina) |>
   mutate(across(c(p_t, p_t_vol, p_t_vol_ex_ante),
                 \(p) if (first(rodina) == "doplňkové") NA_real_ else p.adjust(p, method = "holm"),
-                .names = "{.col}_holm")) |>
+                .names = "{.col}_holm"),
+         # H2: původní plán měl jednostrannou alternativu (γ < 0) -> kontrola vedle
+         # přísnějších oboustranných testů
+         p_t_jedn_holm = if (first(rodina) == "H2") p.adjust(p_t_jedn, method = "holm") else NA_real_) |>
   ungroup() |>
   mutate(
     smer_souhlasi = sign(CAR) == smer,
@@ -285,7 +297,8 @@ write_csv(testy, file.path(cesta_tabulky, "testy_car.csv"))
 # Pořadový test se samostatně nevykazuje (je jen v testy_car.csv).
 sloupce_testu <- c("rodina", "udalost", "t0", "smer", "rada", "okno", "CAR", "se", "t", "p_t",
                    "p_t_holm", "p_SQ", "p_t_vol", "p_t_vol_holm", "p_t_vol_ex_ante",
-                   "p_t_vol_ex_ante_holm", "p_SQ_ex_ante", "n_dni_ex_ante", "ex_ante_spolehlive",
+                   "p_t_vol_ex_ante_holm", "n_dni_ex_ante", "ex_ante_spolehlive", "p_SQ_ex_ante",
+                   "n_SQ_ex_ante", "min_p_SQ_ex_ante", "SQ_ex_ante_muze_zamitnout",
                    "p_t_jedn", "p_SQ_jedn", "smer_souhlasi", "vyznamne",
                    "soubezna_firemni_zprava", "jina_danova_udalost", "makro_zprava", "zkresleno")
 h1 <- testy |>
@@ -298,18 +311,18 @@ write_csv(h1, file.path(cesta_tabulky, "testy_h1.csv"))
 
 # Citlivost Holmovy korekce na vymezení rodiny H1:
 #   p_holm_plan_4okna = stejné firmy a události, ale všechna čtyři okna z plánu (80 testů)
-#   p_holm_16         = ČEZ a portfolio bank × E0a, E0b, E1, E2 (16 testů, stanoveno dodatečně)
+#   p_holm_12         = ČEZ × E0a, E0b, E1, E2 a portfolio bank × E1, E2 (12 testů,
+#                       stanoveno dodatečně)
 holm_varianta <- function(rodina, nazev) {
   testy |> semi_join(rodina, by = c("rada", "udalost", "okno")) |>
     transmute(rada, udalost, okno, "{nazev}" := p.adjust(p_t, method = "holm"))
 }
 holm_citlivost <- testy |>
-  semi_join(bind_rows(rodina_h1, rodina_h1_16), by = c("rada", "udalost", "okno")) |>
-  select(udalost, rada, okno, CAR, p_t, rodina, p_holm_hlavni = p_t_holm) |>
-  mutate(p_holm_hlavni = if_else(rodina == "H1", p_holm_hlavni, NA)) |>   # banky E0a, E0b ne
+  filter(rodina == "H1") |>
+  select(udalost, rada, okno, CAR, p_t, p_holm_hlavni = p_t_holm) |>
   left_join(holm_varianta(expand_grid(plan_h1, okno = c("[0]", "[0,+1]", "[-1,+1]", "[-5,+5]")),
                           "p_holm_plan_4okna"), by = c("rada", "udalost", "okno")) |>
-  left_join(holm_varianta(rodina_h1_16, "p_holm_16"), by = c("rada", "udalost", "okno"))
+  left_join(holm_varianta(rodina_h1_12, "p_holm_12"), by = c("rada", "udalost", "okno"))
 write_csv(holm_citlivost, file.path(cesta_tabulky, "testy_h1_holm_citlivost.csv"))
 
 # --- Kontrolní rodina: kde reakci NEčekáme -------------------------------------------------------
@@ -321,19 +334,25 @@ write_csv(kontrolni, file.path(cesta_tabulky, "testy_kontrolni.csv"))
 
 # --- H2: ČEZ reagoval silněji než banky ----------------------------------------------------------
 # Long-short portfolio LS = ČEZ − banky. H0: γ_LS = 0, H1: γ_LS < 0.
-# Rodina H2 (4 testy): E1 a E2 v oknech [0] a [0,+1]; [−1,+1] doplňkově.
+# Rodina H2 (4 testy): E1 a E2 v oknech [0] a [0,+1]; [−1,+1] doplňkově. Hlavní jsou
+# oboustranné p-hodnoty, jednostranné po Holmovi (p_t_jedn_holm) jsou kontrola podle plánu.
+# LS je rozdíl logaritmických výnosů, ne výnos obchodovatelné strategie, a rozdíl sám
+# neříká nic o příčině (firmy se liší i jinak než daní).
 h2 <- testy |>
   filter(rada == "LS", udalost %in% c("E1", "E2"), okno %in% c("[0]", "[0,+1]", "[-1,+1]")) |>
   arrange(rodina != "H2") |>
-  select(all_of(sloupce_testu), zpravy_v_okne) |>
+  select(all_of(sloupce_testu), p_t_jedn_holm, zpravy_v_okne) |>
+  relocate(p_t_jedn_holm, .after = p_t_jedn) |>
   rename(CAR_LS = CAR)
 write_csv(h2, file.path(cesta_tabulky, "testy_h2.csv"))
 
 # --- H3: neoficiální zprávy (E2) vs. oficiální kroky (E1, E3) --------------------------------------
 # H0: CAR_E2 = CAR_E1 (resp. CAR_E3), F-test v dummy regresi. Zamítnutí samo H3
 # nepotvrzuje: H3 platí, jen když je CAR_E2 navíc ZÁPORNĚJŠÍ (rozdil < 0).
-# Rodina H3 = všech 16 F-testů podle plánu. Srovnání s E3 je u bank zkreslené výsledky KB
-# a Erste za 3Q (sloupec zkresleno_srovnani) -> počítá se, ale neinterpretuje.
+# Rodina H3 = všech 16 F-testů podle plánu, ale všechny jsou EXPLORATORNÍ: E2 je jediná
+# neoficiální událost a její okno obsahuje i obrat vlády z 19. 10. zkresleno_srovnani
+# kontroluje obě strany kontrastu (u bank navíc E3 zkreslují výsledky KB a Erste za 3Q).
+zkresleno_test <- function(r, u, o) testy$zkresleno[testy$rada == r & testy$udalost == u & testy$okno == o]
 h3 <- rodina_h3 |>
   pmap_dfr(function(rada, srovnani, okno) {
     o  <- okna_car[okna_car$okno == okno, ]
@@ -349,8 +368,9 @@ h3 <- rodina_h3 |>
            rozdil = f$odhad, F = f$F, p_F = f$p_F,
            p_F_vol = pf(F_vol, 1, df_2022[[rada]], lower.tail = FALSE),
            smer_podle_H3 = rozdil < 0,
-           zkresleno_srovnani = testy$zkresleno[testy$rada == rada & testy$udalost == srovnani &
-                                                  testy$okno == okno])
+           zkresleno_E2          = zkresleno_test(rada, "E2", okno),
+           zkresleno_protistrana = zkresleno_test(rada, srovnani, okno),
+           zkresleno_srovnani    = zkresleno_E2 | zkresleno_protistrana)
   }) |>
   mutate(p_F_holm = p.adjust(p_F, method = "holm"),            # rodina H3 = všechny F-testy
          p_F_vol_holm = p.adjust(p_F_vol, method = "holm"),
@@ -367,7 +387,8 @@ cat("\n=== Volatilita AR: odhadovací okno vs. červen–prosinec 2022 mimo udá
 cat("\n=== H1: rodina podle plánu,", nrow(rodina_h1), "testů (CAR v %) ===\n")
 vypis(h1 |> filter(rodina == "H1") |>
         select(udalost, rada, okno, CAR, t, p_t, p_t_holm, p_SQ, p_t_vol_holm, p_t_vol_ex_ante,
-               p_t_vol_ex_ante_holm, p_SQ_ex_ante, ex_ante_spolehlive, zkresleno, podporuje_H1))
+               p_t_vol_ex_ante_holm, ex_ante_spolehlive, p_SQ_ex_ante, SQ_ex_ante_muze_zamitnout,
+               zkresleno, podporuje_H1))
 cat("\n=== Doplňkové, jen řádky s p_t < 0,05 (bez korekce) ===\n")
 vypis(h1 |> filter(rodina != "H1", p_t < alfa) |>
         select(udalost, rada, okno, CAR, t, p_t, p_SQ, p_t_vol, p_t_vol_ex_ante, smer_souhlasi, zkresleno))
@@ -379,6 +400,6 @@ vypis(kontrolni |> filter(p_t < alfa) |>
         select(udalost, rada, okno, CAR, t, p_t, p_t_holm, p_SQ, p_t_vol, p_t_vol_ex_ante,
                p_t_vol_ex_ante_holm, zkresleno))
 cat("\n=== H2: LS = ČEZ − banky ===\n")
-vypis(h2 |> select(rodina, udalost, okno, CAR_LS, t, p_t, p_t_holm, p_SQ, p_t_vol, p_t_vol_ex_ante,
-                   p_t_vol_ex_ante_holm, p_SQ_ex_ante, vyznamne, zkresleno))
+vypis(h2 |> select(rodina, udalost, okno, CAR_LS, t, p_t, p_t_holm, p_t_jedn_holm, p_SQ, p_t_vol, p_t_vol_ex_ante,
+                   p_t_vol_ex_ante_holm, p_SQ_ex_ante, SQ_ex_ante_muze_zamitnout, vyznamne, zkresleno))
 cat("\n=== H3: F-testy ===\n"); vypis(h3)

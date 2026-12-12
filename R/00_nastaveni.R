@@ -111,18 +111,20 @@ stahovani_do   <- as.Date("2023-01-01")   # Yahoo bere konec jako "do" (exkluziv
 # zpráva po stanovení závěrečného kurzu -> následující obchodní den. Zdroje: MF, ČTK, ČT24.
 # tyka_se: "energetika" = zpráva se týkala jen energetických firem (banky jsou
 # v ten den přirozená kontrolní skupina), "vse" = energetika i banky.
+# hlavni_udalost: jen rozdělení grafů (hlavní / doplňkové události); které testy patří
+# k hypotézám, určují výhradně rodiny testů na konci souboru.
 # E0a–E0c jsou datované ze zpráv v médiích (ne z dat), zdroje viz CLAUDE.md.
 udalosti <- tribble(
-  ~id,    ~typ,          ~t0,                     ~hlavni, ~tyka_se,     ~popis,
+  ~id,    ~typ,          ~t0,                     ~hlavni_udalost, ~tyka_se, ~popis,
   "E0a",  "neoficialni", as.Date("2022-06-27"),   TRUE,    "energetika", "26. 6. 2022 (ne): anketa ČT, 4 z 5 koaličních stran pro 25% sektorovou daň",
   "E0b",  "neoficialni", as.Date("2022-08-01"),   TRUE,    "energetika", "30. 7. 2022 (so): Fiala pro ČT – energetické firmy se musí o zisky podělit",
   "E0c1", "neoficialni", as.Date("2022-08-10"),   FALSE,   "vse",        "10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ (doplňkově)",
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
   "E1",   "oficialni",   as.Date("2022-10-07"),   TRUE,    "vse",        "6. 10. 2022 17:47: MF/Stanjura oznámil návrh a parametry daně",
-  "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. dementi",
-  "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 (pozitivní zpráva, doplňkově; Fio 27. 10. 2022)",
+  "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. v 16:07 obrat stanoviska vlády",
+  "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 – změna očekávání ohledně konečné podoby a časové působnosti daně (pozitivní, doplňkově; Fio 27. 10. 2022)",
   "E3",   "oficialni",   as.Date("2022-11-04"),   TRUE,    "vse",        "4. 11. 2022: schválení Poslaneckou sněmovnou",
-  "E4a",  "oficialni",   as.Date("2022-11-25"),   FALSE,   "vse",        "24. 11. 2022 večer (po uzávěrce, po 17:48): schválení Senátem -> t = 0 je 25. 11. (příloha)",
+  "E4a",  "oficialni",   as.Date("2022-11-25"),   FALSE,   "vse",        "24. 11. 2022 večer: schválení Senátem po uzávěrce (poslední hlasování před přerušením v 17:48) -> t = 0 je 25. 11. (příloha)",
   "E4b",  "oficialni",   as.Date("2022-11-28"),   FALSE,   "vse",        "28. 11. 2022: podpis prezidentem (příloha)"
 )
 # Očekávaný směr reakce: −1 = špatná zpráva pro firmy (H1), +1 = dobrá (jen E2b).
@@ -233,8 +235,11 @@ rodina_kontrolni <- bind_rows(
   expand_grid(rada = banky_vse,          udalost = c("E0a", "E0b"),         okno = okna_rodin),
   expand_grid(rada = c("VIG", "TABAK"),  udalost = unique(plan_h1$udalost), okno = okna_rodin)
 )
-# Citlivostní varianta H1 (16 testů): ČEZ a portfolio bank × E0a, E0b, E1, E2; byla
-# stanovena až po první verzi výsledků, proto není hlavní
-rodina_h1_16 <- expand_grid(rada = c("CEZ", "BANKY"), udalost = c("E0a", "E0b", "E1", "E2"),
-                            okno = okna_rodin)
+# Citlivostní varianta H1 (12 testů): ČEZ × E0a, E0b, E1, E2 a portfolio bank × E1, E2
+# (banky u E0a a E0b jsou kontrolní skupina, do H1 nepatří); byla stanovena až po první
+# verzi výsledků, proto není hlavní
+rodina_h1_12 <- bind_rows(
+  expand_grid(rada = "CEZ",   udalost = c("E0a", "E0b", "E1", "E2"), okno = okna_rodin),
+  expand_grid(rada = "BANKY", udalost = c("E1", "E2"),               okno = okna_rodin)
+)
 set.seed(20221007)         # pro placebo dny a další náhodné kroky

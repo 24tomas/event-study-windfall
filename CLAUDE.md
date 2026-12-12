@@ -89,8 +89,8 @@ po stanovení závěrečného kurzu → t = 0 je následující obchodní den. D
 - **E2 [0] obsahuje obě protichůdné zprávy** (večer 18. 10. daň i za rok 2022, 19. 10. v 16:07
   obrat vlády) → je to **reakce na celý den**, ne na samotnou zprávu koalice. Proto `zkresleno`
   a `podporuje_H1 = FALSE`, i když je záporný AR ČEZ významný.
-- **E2b:** změna očekávání ohledně konečné podoby daně, **ne důkaz reakce na odstranění
-  retroaktivity**.
+- **E2b:** změna očekávání ohledně konečné podoby a časové působnosti daně, **ne důkaz reakce
+  na odstranění retroaktivity**.
 - **E3 (4. 11. 2022):** KB i Erste ten den zveřejnily výsledky za 3Q (Erste v 7:30 se zvýšeným
   výhledem) → okna bank jsou zkreslená. Testy H1 a H3 se pro banky u E3 počítají, protože byly
   v plánu, ale **neinterpretují se jako podpora hypotéz**; bez zkreslení je jen ČEZ (výsledky
@@ -137,8 +137,9 @@ po stanovení závěrečného kurzu → t = 0 je následující obchodní den. D
   (Investing 427,99 vs. Yahoo 427,68, 0,07 %; mimo odhadovací okno i okna událostí).
   Investing.com má navíc 24. 12. 2021, 31. 12. 2021 a 15. 4. 2022 (poslední dva výplň O = H = L = C) –
   nejsou to obchodní dny PSE, při zarovnání na kalendář PSE vypadnou.
-- **Zastaralé hodnoty STOXX:** 5. 2. 2021 a 15. 3. 2021 má STOXX (i na Investing.com) stejnou
-  hodnotu jako předchozí den. **Hlavní varianta (`STOXX`) používá původní hodnoty indexu**
+- **Pravděpodobně zastaralé hodnoty STOXX:** 5. 2. 2021 a 15. 3. 2021 má STOXX (Investing.com
+  i Yahoo) stejnou hodnotu jako předchozí den. Nulová změna indexu 600 akcií je podezřelá, ale
+  chyba poskytovatele není prokázaná. **Hlavní varianta (`STOXX`) používá původní hodnoty indexu**
   (nulový výnos a další den dvoudenní). Alternativa `STOXX_EXSA` je nahrazuje výnosem ETF
   **EXSA.DE** (korelace denních výnosů 0,994, β = 0,97, R² = 0,988, sd rozdílu 0,11 p. b.).
   Označení dní: `stoxx_problem`, `stoxx_pozn` ve `data/clean/vynosy.csv`. Oba dny jsou jen
@@ -224,13 +225,15 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
 
 | Událost | ČEZ [0] | ČEZ [0, +1] | ČEZ [−1, +1] | Banky [0] | Banky [0, +1] | Banky [−1, +1] | LS [0] |
 |---|---|---|---|---|---|---|---|
-| E0a | −12,0 | −8,1 | −8,1 | +0,5 | +3,8 | +2,7 | −12,5 |
-| E0b | −7,5 | −7,6 | −8,1 | −0,6 | −0,3 | −3,4 | −6,9 |
+| E0a | −12,0 | −8,0 | −8,1 | +0,5 | +3,7 | +2,7 | −12,5 |
+| E0b | −7,5 | −7,5 | −8,1 | −0,6 | −0,3 | −3,4 | −6,8 |
 | E1 | −6,1 | −10,7 | −5,2 | +0,7 | −0,1 | −0,9 | −6,8 |
 | E2 | −4,3 | +1,0 | +2,7 | −2,6 | −0,8 | +2,4 | −1,7 |
 | E2b (+) | +3,3 | +3,9 | +2,3 | +0,2 | +0,4 | −0,8 | +3,1 |
 | E3 (banky zkreslené) | −0,5 | −1,9 | −2,5 | +0,3 | +1,5 | +1,4 | −0,7 |
 
+- Hodnoty v textu zaokrouhlovat přímo z nezaokrouhlených CSV (`car_okna.csv`), ne z `car_prehled.csv`
+  (dvojí zaokrouhlení).
 - Okna [−5, +5] se překrývají u E1/E2 (3 společné dny), E2/E2b (6), E2b/E3 (5), E0b/E0c1
   a E0c1/E0c2 (4) a E4a/E4b (10, navíc 2 dny i v [−1, +1])
   → další důvod pro krátká okna (`car_prekryv_oken.csv`).
@@ -277,12 +280,14 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
 CLAUDE.md, sekce 7; skript 04 vznikl až 12. 12. 2026. V textu přesně rozlišit, co v plánu **nebylo**:
 - zúžení na okna [0] a [0, +1] (plán uváděl i [−1, +1] a [−5, +5]) a Holmova korekce přibyly
   až po prvních výsledcích,
+- H2 testujeme hlavně **oboustranně**, plán měl jednostrannou alternativu γ < 0 (oboustranný test
+  je přísnější; jednostranné p po Holmovi je jako kontrola ve sloupci `p_t_jedn_holm`),
 - E4a se později posunula na 25. 11. (není v žádné rodině), E2b byla přidána 12. 12.,
 - plán nebyl „naslepo“: propady ČEZ 27. 6. (−10,9 %) a 1. 8. 2022 (−7 %) byly z médií známé
   a v CLAUDE.md už uvedené. Nejde tedy o předregistraci v přísném smyslu.
 
 **Citlivost na vymezení rodiny H1** (`testy_h1_holm_citlivost.csv`): (a) všechna čtyři plánovaná okna
-(80 testů), (b) dodatečná rodina o 16 testech (ČEZ a portfolio bank × E0a, E0b, E1, E2).
+(80 testů), (b) dodatečná rodina o 12 testech (ČEZ × E0a, E0b, E1, E2 a portfolio bank × E1, E2).
 Které testy v [0] a [0, +1] jsou po Holmovi významné, je ve všech variantách stejné.
 
 **Sloupce závěru:** `vyznamne` = t-test po Holmově korekci (mimo rodiny bez korekce) i SQ test bez
@@ -290,10 +295,15 @@ korekce pod 5 %; `smer_souhlasi` = znaménko CAR odpovídá očekávání; `podp
 správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
 
 - **H1:** AR/CAR dotčených akcií, t-test + SQ test.
-- **H2:** long-short portfolio `R_CEZ − R_banky`: dummy regrese, test γ < 0 pro E1, E2
-  (ne E3: banky zkreslené výsledky za 3Q).
-- **H3:** v dummy regresi F-test `γ_E2 = γ_E1` (ČEZ i banky) a `γ_E2 = γ_E3` (jen ČEZ).
-  Zamítnutí rovnosti H3 podporuje jen tehdy, když je CAR_E2 zápornější.
+- **H2:** long-short portfolio `R_CEZ − R_banky`: dummy regrese, oboustranný test γ = 0 pro E1, E2
+  (kontrola: jednostranně γ < 0; ne E3: banky zkreslené výsledky za 3Q).
+  **Omezení:** LS je rozdíl logaritmických výnosů, ne výnos obchodovatelné strategie, a z rozdílu
+  nelze přímo vyvodit kauzální příčinu (ČEZ a banky se liší i jinak než daňovou zátěží).
+- **H3 (všechny kontrasty exploratorní):** v dummy regresi F-testy `γ_E2 = γ_E1` a `γ_E2 = γ_E3`,
+  obě srovnání u všech čtyř řad (ČEZ, KB, Moneta, portfolio bank) v [0] a [0, +1]. Zamítnutí rovnosti
+  H3 podporuje jen tehdy, když je CAR_E2 zápornější a obě strany kontrastu jsou nezkreslené
+  (`zkresleno_srovnani` = E2 nebo protistrana). E2 je **jediná neoficiální událost** v plánu H3
+  a její okno obsahuje i obrat vlády → zkreslené jsou všechny kontrasty, `podporuje_H3` je vždy FALSE.
 - Průřezová regrese CAR na daňovou zátěž (jako De Vito a kol. 2023) **není proveditelná**
   se 3 firmami → zmínit jako omezení a místo toho porovnat CAR s orientační daňovou zátěží
   (podíl ČEZ na výběru daně) slovně / v tabulce.
@@ -305,13 +315,19 @@ správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
   - `p_t_vol` = **ex post** (všechny dny od června 2022 mimo okna, i po události; aproximativní
     kontrola citlivosti),
   - `p_t_vol_ex_ante` a `p_SQ_ex_ante` = jen dny **před** událostí (E0a 13 dní → nespolehlivé,
-    E0b a E0c 25, E1–E3 48). SQ ex ante při n < 40 nemůže na 5 % zamítnout (E0b: min. p 0,077).
+    E0b a E0c 25, E1–E3 48). `ex_ante_spolehlive` (aspoň 20 dní) se týká jen odhadu volatility;
+    zda může zamítnout SQ test, říká `SQ_ex_ante_muze_zamitnout` (`min_p_SQ_ex_ante` = 2/(n + 1)
+    < 0,05, tj. n ≥ 40): u E0a, E0b a E0c nemůže, u E1–E3 ano.
+- **Pro psaní – shrnutí H1:** v hlavní specifikaci podporuje H1 **pět výsledků**, všechny u ČEZ: E0a [0],
+  E0b [0] a [0, +1], E1 [0] a [0, +1]. Nejpřísnější kombinaci (volatilita ex ante, Holm, aspoň 20 dní)
+  **projde jen E0b [0]** (p = 0,033).
 - **H1, ČEZ:** po Holmově korekci významné v [0] E0a, E0b, E1 (p < 0,001) a E2 (0,018) a v [0, +1]
   E0a, E0b, E1 (p ≤ 0,001). **Nezkreslená podpora H1:** E0a [0], E0b [0] a [0, +1], E1 [0]
   a [0, +1]. E3 nevýznamné (−0,5 %, −1,9 %) → uvést v hlavním textu.
   - Volatilita ex ante **bez korekce:** E0b (0,001; 0,012) a E1 (0,010; 0,002) drží, E2 [0] ne (0,064).
-  - Volatilita ex ante **i Holm (40 testů):** spolehlivě jen E0b [0] (0,033); E1 [0, +1] těsně ne
-    (0,063), E1 [0] ne (0,37); E0a vychází (< 0,001), ale odhad z 13 dní je nespolehlivý.
+  - Volatilita ex ante **i Holm (40 testů):** spolehlivě jen E0b [0] (0,033), E0b [0, +1] ne (0,41);
+    E1 [0, +1] těsně ne (0,063), E1 [0] ne (0,37). E0a vychází v obou oknech ([0] 0,00004,
+    [0, +1] 0,041), ale odhad volatility je jen z 13 dní → nespolehlivé.
 - **H1, banky: formulovat opatrně.** Po Holmovi **nic významného** u žádné banky ani portfolia.
   Nejblíž je E2 [0]: Moneta −2,4 % (p = 0,016, po korekci 0,53), portfolio −2,6 % (0,017 → 0,55);
   okno navíc obsahuje obě protichůdné zprávy. Psát „pro banky jsme záporný efekt neprokázali“,
@@ -319,7 +335,8 @@ správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
 - **E1, čistý efekt ČEZ [−1, +1]:** −5,2 %, p = 0,016 (bez korekce), ex post 0,14, ex ante 0,19.
 - **H2:** E1 ano v obou oknech (LS −6,8 % a −10,6 %, Holm p < 0,001; ex ante po korekci 0,036
   a 0,024; SQ ex ante 0,08 a 0,13), E2 ne (−1,7 % a +1,8 %, po korekci 0,37).
-- **H3: nepotvrzena.** Po Holmovi jsou významné dva rozdíly ze 16:
+  Jednostranně podle plánu (`p_t_jedn_holm`) totéž: E1 p < 0,001, E2 0,19 a 0,84.
+- **H3: nepotvrzena (exploratorní).** Po Holmovi jsou významné dva rozdíly ze 16:
   - ČEZ E2 vs. E1 v [0, +1] (p < 0,001): **opačný směr**, silnější byla oficiální E1;
   - Moneta E2 vs. E3 v [0] (0,041): směr podle H3, ale E3 zkreslují výsledky KB a Erste (Moneta
     ten den +1,9 %) a s vyšší volatilitou nevychází (0,38) → nepočítáme jako podporu, v textu uvést.
@@ -327,13 +344,12 @@ správný směr + nezkreslené okno (jen v rodině H1, jinde NA).
     překvapením a souběžnými zprávami).
 - **E2b:** ČEZ +3,3 %, t-test p = 0,008, SQ 0,056, ex ante 0,15 → jen slabý exploratorní náznak.
 - **Kontrolní rodina:** bez korekce významné 3 ze 40 testů (náhodou čekáme 2), po Holmovi 1:
-  **Moneta u E0a v [0, +1] +6,1 %** (p = 0,001; portfolio bank +3,8 %, po korekci 0,62). Celý efekt
-  je z 28. 6. 2022 (AR +5,8 %), v den události je nulový, a je **kladný** → nejde o zaměnitelný
-  vliv daně. **Pravděpodobná příčina: spekulace o změně akcionářské struktury** (nesouvisí
-  s daní): Fio ranní přehled 29. 6. 2022 uvádí +6,08 % „bez nových fundamentálních zpráv“, Fio
-  24. 6. 2022 zmiňuje, že Petrus Advisers prodává část podílu J&T Finance. Souvislost je náš
-  úsudek, ne doložená zpráva z 28. 6. → v textu psát „pravděpodobně“ a do `soubezne_zpravy` ji
-  nezapisovat (okno zůstává bez příznaku). Placebo VIG a TABAK po Holmovi nikde.
+  **Moneta u E0a v [0, +1] +6,1 %** (p = 0,001; portfolio bank +3,7 %, po korekci 0,62). Převážná část
+  kladného CAR Monety vznikla až následující obchodní den; v den události byl AR +0,30 % a nevýznamný.
+  Jedním z možných vysvětlení jsou spekulace o změně akcionářské struktury (Fio 29. 6. 2022: +6,08 %
+  „bez nových fundamentálních zpráv“; Fio 24. 6. 2022: Petrus Advisers prodává část podílu J&T
+  Finance). Do `soubezne_zpravy` nezapisovat, konkrétní zpráva z 28. 6. doložená není. Placebo
+  VIG a TABAK po Holmovi nikde.
 
 ### 8. Robustnost
 - jiný index (PX, sektorový ETF), jiná délka odhadovacího okna (120 dní, rok 2021)
@@ -444,6 +460,6 @@ output/figures/  output/tables/
 - [ ] Při psaní `06_robustnost.R` zahrnout oba modely z předchozího bodu, GARCH(1,1) s předpovědí
   před událostí a AR(1) u LS (sekce 8)
 - [x] Recenze skriptů 00–05 (Codex) zapracována 12. 12. 2026
-- [x] Moneta 28. 6. 2022 (AR +5,8 %): pravděpodobně spekulace o změně akcionářské struktury
-  (Fio 24. 6. a 29. 6. 2022), nesouvisí s daní; viz výsledky kontrolní rodiny v sekci 7
+- [x] Moneta 28. 6. 2022 (AR +5,8 %): možné vysvětlení viz výsledky kontrolní rodiny v sekci 7
+- [x] Druhá recenze (Codex): příznaky, kontroly vstupů, dokumentace; numerické výsledky beze změny
 - [x] Ověřit dostupnost všech tickerů na Yahoo za 2021–2022

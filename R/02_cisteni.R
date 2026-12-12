@@ -165,8 +165,9 @@ if (kontrola_exsa$korelace < 0.95) {
 # týkají se jen robustnostního okna "rok 2021". Níže popsané doplnění je alternativa.
 # Problémový den g:
 #   - "zastaralá hodnota": STOXX má přesně stejnou hodnotu jako předchozí den,
-#     přičemž EXSA.DE se pohnulo (u indexu 600 akcií nulová změna nenastává;
-#     v datech Investing.com i Yahoo 5. 2. a 15. 3. 2021 = chyba poskytovatele),
+#     přičemž EXSA.DE se pohnulo. Nulová změna indexu 600 akcií je velmi nepravděpodobná,
+#     proto ji považujeme za podezřelou; že jde o chybu poskytovatele, ale prokázané není
+#     (5. 2. a 15. 3. 2021 ji mají shodně Investing.com i Yahoo),
 #   - "mezera": STOXX v den obchodování PSE chybí (v datech z Investing.com za
 #     2021–2022 nenastává, větev je jen pojistka).
 # Postup: chybějící log cenu STOXX dopočítáme jako předchozí log cenu posunutou

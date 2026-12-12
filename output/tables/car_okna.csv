@@ -1,4 +1,4 @@
-udalost,t0,typ,smer,hlavni,tyka_se,rada,okno,od,do,dni,R_soucet,CAR,vliv_alfa,CAR_bez_alfa,soubezna_firemni_zprava,jina_danova_udalost,makro_zprava,zkresleno,zpravy_v_okne
+udalost,t0,typ,smer,hlavni_udalost,tyka_se,rada,okno,od,do,dni,R_soucet,CAR,vliv_alfa,CAR_bez_alfa,soubezna_firemni_zprava,jina_danova_udalost,makro_zprava,zkresleno,zpravy_v_okne
 E0a,2022-06-27,neoficialni,-1,TRUE,energetika,CEZ,[0],0,0,1,-0.11554766956784236,-0.12011226097414911,0.002316954597891873,-0.11779530637625724,FALSE,FALSE,FALSE,FALSE,NA
 E0a,2022-06-27,neoficialni,-1,TRUE,energetika,CEZ,"[0,+1]",0,1,2,-0.07246989759097656,-0.08049158267803994,0.004633909195783746,-0.0758576734822562,TRUE,FALSE,FALSE,TRUE,t = 1: valná hromada ČEZ (dividenda 48 Kč)
 E0a,2022-06-27,neoficialni,-1,TRUE,energetika,CEZ,"[-1,+1]",-1,1,3,-0.05959967424912184,-0.08106667794846097,0.00695086379367562,-0.07411581415478535,TRUE,FALSE,FALSE,TRUE,t = 1: valná hromada ČEZ (dividenda 48 Kč)
