@@ -119,13 +119,49 @@ udalosti <- tribble(
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
   "E1",   "oficialni",   as.Date("2022-10-07"),   TRUE,    "vse",        "6. 10. 2022 17:47: MF/Stanjura oznámil návrh a parametry daně",
   "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. dementi",
+  "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 (pozitivní zpráva, doplňkově; Fio 27. 10. 2022)",
   "E3",   "oficialni",   as.Date("2022-11-04"),   TRUE,    "vse",        "4. 11. 2022: schválení Poslaneckou sněmovnou",
   "E4a",  "oficialni",   as.Date("2022-11-24"),   FALSE,   "vse",        "24. 11. 2022: schválení Senátem (příloha)",
   "E4b",  "oficialni",   as.Date("2022-11-28"),   FALSE,   "vse",        "28. 11. 2022: podpis prezidentem (příloha)"
 )
+# Očekávaný směr reakce: −1 = špatná zpráva pro firmy (H1), +1 = dobrá (jen E2b).
+# Určen podle obsahu zprávy, ne podle dat; používá ho jednostranný test v 05.
+udalosti <- udalosti |> mutate(smer = if_else(id == "E2b", 1, -1))
+
+# Souběžné zprávy v oknech událostí (zdroje: Fio ranní přehledy, ČTK; viz CLAUDE.md).
+# Okno, do kterého takový den padne, se ve výstupech 04 a 05 označí jako zkreslené.
+# rady = řady, kterých se zpráva týká (LS = ČEZ − banky, dědí zkreslení obou stran).
+soubezne_zpravy <- tribble(
+  ~datum,                ~rady,                                           ~zprava,
+  as.Date("2022-06-23"), c("CEZ", "LS"),                                  "den po projevu o možném rozdělení ČEZ",
+  as.Date("2022-06-28"), c("CEZ", "LS"),                                  "valná hromada ČEZ (dividenda 48 Kč)",
+  as.Date("2022-10-04"), c("KOMB", "BANKY", "LS"),                        "návrh dividendy KB 55,50 Kč",
+  as.Date("2022-10-06"), c("CEZ", "KOMB", "MONET", "BANKY", "LS", "ERBAG"), "únik: daň 60 % pro 6 největších bank, ČEZ se „národnímu“ řešení zatím vyhne",
+  # Moneta ten den výsledky nezveřejnila, ale jde o zprávu o sektoru -> označit také
+  as.Date("2022-11-04"), c("KOMB", "MONET", "BANKY", "LS", "ERBAG"),      "výsledky KB a Erste za 3Q 2022",
+  as.Date("2022-11-10"), c("CEZ", "LS"),                                  "výsledky ČEZ za 3Q 2022"
+) |>
+  unnest_longer(rady, values_to = "rada")
+
+# Období pro kontrolu volatility v 05_testy.R: dny červen–prosinec 2022 mimo okna
+# [−5,+5] všech událostí (květen vynechán kvůli debatě o zestátnění ČEZ)
+volatilita_od <- as.Date("2022-06-01")
+
 # Popisný graf kumulovaného AR ČEZ přes léto 2022 (kontext k E0a–E0c)
 e0_graf_od <- as.Date("2022-06-09")
 e0_graf_do <- as.Date("2022-08-31")
+# Souběžné zprávy o ČEZ v okolí E0a/E0b (jen popis v 04_ar_car.R, netestují se).
+# Zdroje viz CLAUDE.md; dny jsou vybrané podle zpráv, ne podle pohybů v datech.
+e0_kontext <- tribble(
+  ~datum,                  ~popis,
+  as.Date("2022-06-23"),   "den po Fialově projevu o možném rozdělení ČEZ (22. 6. večer)",
+  as.Date("2022-06-27"),   "E0a: anketa ČT o sektorové dani (26. 6.)",
+  as.Date("2022-06-28"),   "valná hromada ČEZ (dividenda 48 Kč); večer Stanjura k dani",
+  as.Date("2022-07-01"),   "ex-dividend den ČEZ (48 Kč)",
+  as.Date("2022-08-01"),   "E0b: Fiala pro ČT o zdanění mimořádných zisků (30. 7.)",
+  as.Date("2022-08-10"),   "E0c1: Stanjura „vážně zvažujeme“",
+  as.Date("2022-08-19"),   "E0c2: energetika, banky + třetí sektor"
+)
 
 # --- Odhadovací okna ------------------------------------------------------------
 # Stejné parametry pro všechny události. Okno končí před květnovou debatou
