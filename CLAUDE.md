@@ -513,7 +513,7 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
   a LS** – tam je vyšší než 5 % (u portfolia bank dokonce vyšší než OLS 8,7 %). Nevýznamné výsledky bank a H2
   to nezpochybňuje (banky nevycházejí ani v OLS, SQ či ex ante), ale případnou významnost by bylo třeba brát
   s rezervou. **Ekonometrický důvod (pro diskusi i obhajobu):** u bank a portfolia bank vychází b ≈ 0
-  (bezpaměťový ARCH(1)), takže po jediném klidném dni klesne předpověď volatility na podlahu √ω (u portfolia
+  (bezpaměťový ARCH(1)), takže po jediném klidném dni klesne předpověď volatility na dolní mez √ω (u portfolia
   bank 0,75 % vs. OLS 1,09 %, u Monety 0,88 % vs. 0,99 %); standardizované t-rozdělení s nízkým ν má navíc na
   5% hladině užší kritickou hodnotu než normální rozdělení (u Monety při ν = 2,87 jen 1,80 vs. 1,96), zatímco
   v prvním kroku Holma (0,05/40) těžké chvosty práh prudce zvednou (5,49 u bank, 7,10 u Monety, 4,93 u ČEZ).
@@ -826,7 +826,8 @@ R/
                      kontrolní rodina
   06_robustnost.R    rozhodující inference (GARCH-t, zavery_hypotez.csv); PX, sektorový ETF, okna, nulová α,
                      Dimson, ARCH(1), E1 od úniku, placebo dny; do přílohy tržně očištěný model (β = 1)
-  06a_doplnky.R      ekonomická velikost v mld. Kč, měnová citlivost, síla testu
+  06a_doplnky.R      ekonomická velikost v mld. Kč, měnová citlivost, síla testu, popisná statistika,
+                     denní podmíněná volatilita GARCH-t
   06b_kontrola_eventstudy.R  kontrola balíčkem EventStudy (mimo řetězec; čte ji jen příloha v 07)
   07_vystupy.R       finální tabulky (CSV + LaTeX) a grafy (PDF + PNG) do práce; jen čte CSV, nic nepočítá
 data/raw/  data/clean/
@@ -859,3 +860,7 @@ output/figures/  output/tables/
   GARCH-t log-věrohodnosti a 500k simulace sedí na strojovou přesnost; čas E1 sjednocen na ověřenou tiskovou
   zprávu MF 18:15 (17:47 se nepodařilo nezávisle doložit), opraveny drobnosti v `00`/`07` a doplněny metodické
   nuance (placebo GARCH-t u bank, AR(1) přenos u LS, vymezení H3 bez E0a/E0b, ex-dividenda v Grafu 0)
+- [x] Kontrola a doplnění grafů a tabulek (13. 12. 2026): do `G2` doplněno označení `† souběh` pro zkreslená okna
+  (soulad s `T2`), přidán nový graf `G5` (`final_graf5_volatilita_cas.pdf`, časový průběh podmíněné volatility
+  GARCH-t vs. OLS pro ČEZ a banky) a nová tabulka `final_priloha_popisna_statistika.tex` (výnosy, špičatost,
+  nulové výnosy a medián obratu)

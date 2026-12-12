@@ -4,7 +4,10 @@
 #  1) ekonomická velikost: odhadovaná abnormální změna tržní kapitalizace v mld. Kč
 #  2) měnová citlivost: STOXX 600 je v EUR, akcie v CZK
 #  3) síla testu: jak velkou reakci by testy vůbec dokázaly odhalit
-# Výstupy: output/tables/{ekonomicka_velikost,robustnost_mena,sila_testu}.csv
+#  4) popisná statistika denních log výnosů a likvidity (2021–2022)
+#  5) denní podmíněná volatilita GARCH-t pro graf časového průběhu volatility
+# Výstupy: output/tables/{ekonomicka_velikost,robustnost_mena,sila_testu,
+#          popisna_statistika,garch_volatilita_denni}.csv
 # =============================================================================
 
 source("R/00_nastaveni.R")
@@ -130,6 +133,44 @@ sila_garch <- garch_testy |>
   })
 sila_testu <- bind_rows(sila_ols, sila_garch)
 write_csv(sila_testu, file.path(cesta_tabulky, "sila_testu.csv"))
+
+# --- 4) Popisná statistika denních výnosů a likvidity (2021–2022) ---------------------------------------
+# Souhrn za celé analyzované období (503 obchodních dnů PSE) pro kapitolu Data / přílohu:
+# střední hodnota, sm. odchylka, extrémy, šikmost, špičatost (normální = 3), podíl nulových
+# výnosů a medián denního obratu v mil. Kč (u jednotlivých akcií PSE z nulove_vynosy_souhrn.csv).
+nulove <- read_csv(file.path(cesta_tabulky, "nulove_vynosy_souhrn.csv"), show_col_types = FALSE) |>
+  transmute(rada = sub("\\..*$", "", ticker), obrat_median_mil)
+rady_popis <- c("CEZ", "KOMB", "MONET", "BANKY", "LS", "ERBAG", "VIG", "TABAK", "STOXX", "PX")
+popisna <- map_dfr(rady_popis, function(r) {
+  x <- vynosy[[r]]
+  m <- mean(x); m2 <- mean((x - m)^2)
+  tibble(rada = r, n = length(x), prumer = m, sd = sd(x), min = min(x), max = max(x),
+         sikmost = mean((x - m)^3) / m2^(3 / 2), spicatost = mean((x - m)^4) / m2^2,
+         podil_nulovych = mean(x == 0))
+}) |>
+  left_join(nulove, by = "rada")
+write_csv(popisna, file.path(cesta_tabulky, "popisna_statistika.csv"))
+
+# --- 5) Denní podmíněná volatilita GARCH-t v čase (pro graf v 07_vystupy.R) -----------------------------
+# Rekonstrukce jednodenní předpovědi volatility sqrt(h_t) z parametrů v robustnost_garch_odhad.csv
+# (stejná rekurze jako v 06_robustnost.R) a kontrola shody s sigma_predpoved ve dnech událostí.
+dny_filtr <- kalendar[kalendar >= min(dny_odhadu)]
+Rm_filtr  <- vynosy$STOXX[match(dny_filtr, kalendar)]
+garch_vol <- map_dfr(c("CEZ", "BANKY", "LS"), function(r) {
+  p   <- garch_odhad |> filter(model == r)
+  rho <- if (is.na(p$rho)) 0 else p$rho
+  u   <- vynosy[[r]][match(dny_filtr, kalendar)] - p$alfa - p$beta * Rm_filtr
+  eps <- u - rho * lag(u, default = 0)
+  h   <- numeric(length(u)); h[1] <- mean(eps[1:L]^2)
+  for (t in 2:length(h)) h[t] <- p$omega + p$a * eps[t - 1]^2 + p$b * h[t - 1]
+  tibble(datum = dny_filtr, rada = r, sigma_garch = sqrt(h), sigma_ols = summary(modely[[r]])$sigma,
+         sigma_podlaha = sqrt(p$omega))
+})
+kontrola_vol <- garch_testy |>
+  filter(varianta == "GARCH-t, do dne před oknem", okno == "[0]", rada %in% c("CEZ", "BANKY", "LS")) |>
+  inner_join(garch_vol, by = c("rada", "t0" = "datum"))
+stopifnot(nrow(kontrola_vol) > 0, max(abs(kontrola_vol$sigma_garch - kontrola_vol$sigma_predpoved)) < 1e-12)
+write_csv(garch_vol, file.path(cesta_tabulky, "garch_volatilita_denni.csv"))
 
 # --- Výpis do konzole -------------------------------------------------------------------------------------
 options(width = 200)

@@ -1,0 +1,31 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Popisná statistika denních logaritmických výnosů a likvidity (2021–2022)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance, Investing.com a pse.cz
+% Návrh poznámky: Celé analyzované období 1. 1. 2021 – 31. 12. 2022 (503 obchodních dnů PSE). Špičatost je
+%   prostá (normální rozdělení má hodnotu 3). Nulové: podíl dnů s nulovým výnosem. Obrat: medián denního
+%   obchodovaného objemu v mil. Kč na PSE (u portfolií a indexů neuvádíme). Kofola (21,9 % nulových výnosů),
+%   Colt CZ (zbrojní rally) a Photon Energy (výrobce elektřiny) byly z výběru kontrolních firem vyřazeny.
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Řada & \makecell[c]{Průměr\\(\%)} & \makecell[c]{Sm. odch.\\(\%)} & \makecell[c]{Min\\(\%)} & \makecell[c]{Max\\(\%)} & Šikmost & Špičatost & \makecell[c]{Nulové\\(\%)} & \makecell[c]{Obrat\\(mil. Kč)}\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{9}{l}{\textbf{Hlavní řady}}\\
+\hspace{1em}ČEZ & $0{,}106$ & $1{,}77$ & $-11{,}55$ & $7{,}69$ & $-0{,}45$ & $8{,}97$ & $2{,}8$ & $185{,}3$\\
+\hspace{1em}KB & $0{,}031$ & $1{,}84$ & $-12{,}09$ & $8{,}87$ & $-0{,}69$ & $12{,}06$ & $3{,}4$ & $113{,}5$\\
+\hspace{1em}Moneta & $0{,}044$ & $1{,}25$ & $-4{,}90$ & $9{,}65$ & $1{,}29$ & $12{,}98$ & $7{,}0$ & $51{,}3$\\
+\hspace{1em}Portfolio bank & $0{,}041$ & $1{,}28$ & $-8{,}43$ & $6{,}28$ & $-0{,}41$ & $11{,}80$ & $0{,}4$ & –\\
+\hspace{1em}ČEZ $-$ banky & $0{,}065$ & $1{,}83$ & $-12{,}46$ & $8{,}49$ & $-0{,}55$ & $10{,}87$ & $0{,}0$ & –\\
+\addlinespace[0.3em]
+\multicolumn{9}{l}{\textbf{Rozšíření a kontrolní firmy}}\\
+\hspace{1em}Erste & $0{,}036$ & $2{,}18$ & $-11{,}73$ & $10{,}82$ & $-0{,}39$ & $8{,}78$ & $0{,}8$ & $84{,}6$\\
+\hspace{1em}VIG & $0{,}018$ & $1{,}20$ & $-5{,}74$ & $4{,}67$ & $-0{,}35$ & $5{,}15$ & $6{,}8$ & $1{,}5$\\
+\hspace{1em}Philip Morris & $0{,}054$ & $0{,}81$ & $-3{,}61$ & $4{,}67$ & $0{,}11$ & $6{,}33$ & $11{,}5$ & $6{,}0$\\
+\addlinespace[0.3em]
+\multicolumn{9}{l}{\textbf{Tržní indexy}}\\
+\hspace{1em}STOXX Europe 600 & $0{,}012$ & $1{,}01$ & $-3{,}89$ & $4{,}58$ & $-0{,}26$ & $5{,}06$ & $0{,}4$ & –\\
+\hspace{1em}Index PX & $0{,}031$ & $1{,}03$ & $-6{,}00$ & $4{,}94$ & $-0{,}56$ & $7{,}81$ & $0{,}0$ & –\\
+\bottomrule
+\end{tabular}%
+\endgroup

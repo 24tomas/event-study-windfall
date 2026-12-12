@@ -460,6 +460,26 @@ uloz_tabulku(
         "o který se CAR v tomto okně snižuje."),
   panel = nazvy[okna_sir$rada])
 
+# --- Popisná statistika denních výnosů a likvidity (2021–2022) --------------------------------------------------
+popisna <- cti("popisna_statistika") |>
+  mutate(panel = case_when(rada %in% c("CEZ", "KOMB", "MONET", "BANKY", "LS") ~ "Hlavní řady",
+                           rada %in% c("ERBAG", "VIG", "TABAK") ~ "Rozšíření a kontrolní firmy",
+                           TRUE ~ "Tržní indexy"),
+         nazev = c(nazvy, STOXX = "STOXX Europe 600", PX = "Index PX")[rada])
+uloz_tabulku(
+  popisna |> transmute(`Řada` = nazev, !!radky("Průměr", "(\\%)") := cislo(100 * prumer, 3),
+                       !!radky("Sm. odch.", "(\\%)") := procento(sd), !!radky("Min", "(\\%)") := procento(min),
+                       !!radky("Max", "(\\%)") := procento(max), `Šikmost` = cislo(sikmost, 2),
+                       `Špičatost` = cislo(spicatost, 2), !!radky("Nulové", "(\\%)") := cislo(100 * podil_nulovych, 1),
+                       !!radky("Obrat", "(mil. Kč)") := cislo(obrat_median_mil, 1)),
+  "priloha_popisna_statistika", "Popisná statistika denních logaritmických výnosů a likvidity (2021–2022)",
+  "vlastní zpracování na základě dat Yahoo Finance, Investing.com a pse.cz",
+  paste("Celé analyzované období 1. 1. 2021 – 31. 12. 2022 (503 obchodních dnů PSE). Špičatost je prostá (normální",
+        "rozdělení má hodnotu 3). Nulové: podíl dnů s nulovým výnosem. Obrat: medián denního obchodovaného objemu",
+        "v mil. Kč na PSE (u portfolií a indexů neuvádíme). Kofola (21,9 % nulových výnosů), Colt CZ (zbrojní rally)",
+        "a Photon Energy (výrobce elektřiny) byly z výběru kontrolních firem vyřazeny."),
+  panel = popisna$panel, mezera = 3)
+
 # --- Odhady tržního modelu ---------------------------------------------------------------------------------------------
 odhad <- cti("trzni_model_odhad") |> arrange(match(rada, names(nazvy)))
 uloz_tabulku(
@@ -736,11 +756,10 @@ cez_ceny <- read_csv(file.path(cesta_clean, "ceny.csv"), show_col_types = FALSE)
   transmute(datum, z_cen = 100 * adjusted / adjusted[datum == zaklad]) |> inner_join(filter(ceny_g, rada == "CEZ"), by = "datum")
 stopifnot(nrow(cez_ceny) == sum(ceny_g$rada == "CEZ"), max(abs(cez_ceny$z_cen - cez_ceny$index)) < 1e-6)
 
-# Posunuté jsou jen popisky nad křivkami. Svislá část každé spojnice leží přesně v t = 0.
-posun_popisu <- c(E0a = -87, E0b = -90, E0c1 = -63, E0c2 = -31, E1 = -43,
-                  E2 = -32, E2b = -13, E3 = 4, E4a = 12, E4b = 44)
-stopifnot(setequal(udalosti$id, names(posun_popisu)))
-osa_g <- udalosti |> mutate(x_text = t0 + posun_popisu[id])
+# Posunuté jsou jen popisky nad křivkami (rozestupy podle šířky popisků). Svislá část leží přesně v t = 0.
+osa_g <- udalosti |> arrange(t0) |>
+  mutate(x_text = as.Date(c("2022-03-26", "2022-04-22", "2022-05-24", "2022-06-29", "2022-08-01",
+                            "2022-08-27", "2022-09-25", "2022-10-25", "2022-11-24", "2022-12-26")))
 pata <- 80
 strop <- 225
 stopifnot(min(ceny_g$index) > pata, max(ceny_g$index) < strop)
@@ -756,13 +775,13 @@ graf0 <- ggplot(ceny_g, aes(datum, index)) +
   geom_hline(yintercept = 100, colour = "#9BAAB5", linewidth = 0.35) +
   geom_segment(data = osa_g, aes(x = t0, xend = t0, y = pata, yend = strop, linetype = if_else(hlavni_udalost, "hlavni", "dalsi")),
                inherit.aes = FALSE, colour = seda, linewidth = 0.31, show.legend = FALSE) +
-  geom_segment(data = osa_g, aes(x = t0, xend = x_text, y = strop, yend = 250),
+  geom_segment(data = osa_g, aes(x = t0, xend = x_text, y = strop, yend = 249),
                inherit.aes = FALSE, colour = seda, linewidth = 0.25) +
   geom_text(data = osa_g, aes(x = x_text, y = 257, label = id, fontface = if_else(hlavni_udalost, "bold", "plain")),
             inherit.aes = FALSE, size = 2.85, colour = inkoust) +
-  annotate("segment", x = zaklad + c(6, 135), xend = zaklad + c(28, 157), y = 253, yend = 253,
+  annotate("segment", x = zaklad + c(6, 132), xend = zaklad + c(28, 154), y = 257, yend = 257,
            linetype = c("solid", "13"), linewidth = 0.4, colour = seda) +
-  annotate("text", x = zaklad + c(34, 163), y = 253, label = c("Hlavní událost", "Doplňková událost"),
+  annotate("text", x = zaklad + c(34, 160), y = 257, label = c("Hlavní událost", "Doplňková událost"),
            hjust = 0, size = 2.95, colour = inkoust) +
   geom_line(aes(colour = rada, linetype = rada, linewidth = rada), lineend = "round") +
   scale_linewidth_manual(values = c(CEZ = 0.63, BANKY = 0.56, STOXX = 0.39), labels = popisky0, name = NULL) +
@@ -818,7 +837,8 @@ uloz_graf(graf1, "graf1_car", 11.6)
 # Poznámka: Úsečky ukazují pouze velikost směrodatné chyby násobené 1,96 na obě strany
 # od odhadu. Pro GARCH-t nejsou 95% intervalem z prediktivního rozdělení. O významnosti
 # rozhoduje p-hodnota po Holmovi v rodině H1 (40 testů pro každý model zvlášť).
-# Obě varianty GARCH používají informace do t = −1. V E0a [0,+1] a v E2 se překrývá více zpráv.
+# Obě varianty GARCH používají informace do t = −1. Křížek † označuje okna se souběžnou zprávou
+# (E0a [0,+1] valná hromada ČEZ, E2 obrat stanoviska vlády 19. 10. 2022).
 varianty_graf <- c("Hlavní (STOXX, 250 dní)"           = "OLS (plán)",
                    "Volatilita ex ante (05)"           = "Volatilita ex ante",
                    "GARCH-t, do dne před oknem"        = "GARCH-t (hlavní)",
@@ -840,6 +860,7 @@ graf2_data <- rob |>
          udalost = factor(udalost, levels = udalosti_hlavni),
          okno = factor(okno, levels = okna_rodin, labels = c("[0]", "[0, +1]")))
 stopifnot(all(with(graf2_data, table(varianta, udalost, okno)) == 1), !anyNA(graf2_data$p_holm))
+soubeh_g2 <- graf2_data |> filter(zkresleno) |> distinct(udalost, okno) |> mutate(popis = "† souběh")
 hlavni_radek <- match("GARCH-t, do dne před oknem", rev(names(varianty_graf)))
 graf2 <- ggplot(graf2_data, aes(100 * CAR, varianta, shape = stav)) +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = hlavni_radek - 0.46, ymax = hlavni_radek + 0.46, fill = "#E8F2F9") +
@@ -847,10 +868,14 @@ graf2 <- ggplot(graf2_data, aes(100 * CAR, varianta, shape = stav)) +
   geom_linerange(aes(xmin = 100 * (CAR - 1.96 * se), xmax = 100 * (CAR + 1.96 * se)),
                  colour = modra, linewidth = 0.48) +
   geom_point(colour = modra, fill = "white", size = 2.15, stroke = 0.82) +
+  geom_text(data = soubeh_g2, aes(label = popis), x = -Inf, y = Inf, hjust = -0.1, vjust = 1.05,
+            size = 2.55, colour = seda, fontface = "italic", inherit.aes = FALSE) +
   facet_grid(okno ~ udalost) +
   scale_shape_manual(values = c(16, 21, 4), drop = FALSE, name = "Po Holmově korekci") +
+  scale_y_discrete(expand = expansion(add = c(0.55, 0.90))) +
   scale_x_continuous(breaks = c(-20, -10, 0), labels = osa_cislo, expand = expansion(mult = 0.065)) +
-  labs(x = "CAR ČEZ (%)", y = NULL, caption = "Úsečky ukazují CAR ± 1,96 SE bez korekce. Výplň bodu vychází z testu po Holmovi.") +
+  labs(x = "CAR ČEZ (%)", y = NULL,
+       caption = "Úsečky ukazují CAR ± 1,96 SE bez korekce. Výplň bodu vychází z testu po Holmovi. † značí souběžnou zprávu.") +
   vzhled + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.location = "plot",
                  legend.title = element_text(face = "bold"), legend.justification = "center",
                  plot.caption = element_text(hjust = 0.5, colour = seda, size = 8.5, margin = margin(t = 5)),
@@ -884,6 +909,7 @@ graf3 <- ggplot(graf3_data, aes(100 * podil, test, shape = obdobi, colour = rada
             position = posun, show.legend = FALSE, colour = inkoust) +
   facet_wrap(~ panel, nrow = 1) +
   scale_shape_manual(values = c(16, 22), labels = popisy_obdobi, name = NULL) +
+  guides(shape = guide_legend(override.aes = list(colour = inkoust))) +
   scale_colour_manual(values = barvy, guide = "none") +
   scale_x_continuous(breaks = seq(0, okraj - 5, 5), limits = c(0, okraj + 6), labels = osa_cislo,
                      expand = expansion(add = c(0.5, 0))) +
@@ -922,6 +948,110 @@ graf4 <- ggplot(graf4_data, aes(100 * vynos, rada)) +
   vzhled + theme(panel.grid.major = element_blank(), strip.text = element_text(size = 8.5),
                  panel.spacing.x = unit(3.2, "mm"))
 uloz_graf(graf4, "graf4_rozklad_e1", 6.8)
+
+# --- Graf 5: časový průběh podmíněné volatility GARCH-t vs. konstantní OLS --------------------
+# Návrh titulku: Podmíněná denní volatilita GARCH-t a konstantní volatilita OLS v roce 2022
+# Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+# Poznámka: Pro přehlednost zobrazen rok 2022 (odhadovací okno začíná 4. 5. 2021 a končí 29. 4. 2022).
+# Plná křivka zobrazuje jednodenní předpověď směrodatné odchylky inovací sqrt(h_t) z modelu GARCH(1,1)-t
+# (parametry z odhadovacího okna, stav aktualizován do t − 1). Přerušovaná čára označuje konstantní
+# směrodatnou odchylku reziduí z OLS. Body vyznačují dny hlavních událostí (t = 0). U portfolia bank
+# (b ≈ 0, fakticky ARCH(1)) klesá předpověď po klidných dnech na dolní mez sqrt(ω) = 0,75 %.
+g5_par <- garch_par |> filter(rada %in% c("CEZ", "BANKY"), rozdeleni == "std", typ == "GARCH(1,1)")
+fmt_cz <- \(x) sub(".", ",", sprintf("%.2f", x), fixed = TRUE)
+popis_panelu_g5 <- c(
+  CEZ   = paste0("ČEZ  ·  GARCH(1,1)-t (a = ", fmt_cz(g5_par$a[g5_par$rada == "CEZ"]),
+                 "; b = ", fmt_cz(g5_par$b[g5_par$rada == "CEZ"]), ")"),
+  BANKY = paste0("Portfolio bank  ·  GARCH(1,1)-t (a = ", fmt_cz(g5_par$a[g5_par$rada == "BANKY"]),
+                 "; b ≈ 0; fakticky ARCH(1))")
+)
+vol_g5 <- cti("garch_volatilita_denni") |>
+  filter(rada %in% c("CEZ", "BANKY"), datum >= as.Date("2022-01-01")) |>
+  mutate(panel = factor(rada, levels = c("CEZ", "BANKY"), labels = popis_panelu_g5[c("CEZ", "BANKY")]))
+ols_g5 <- vol_g5 |> distinct(rada, panel, sigma_ols) |>
+  mutate(popis_ols = paste0("OLS ", fmt_cz(100 * sigma_ols), " %"))
+ev_g5 <- udalosti |> filter(id %in% udalosti_hlavni) |> select(id, t0) |>
+  inner_join(vol_g5, by = c("t0" = "datum")) |>
+  mutate(zvyraznit = (rada == "CEZ" & id == "E1") | (rada == "BANKY" & id == "E2"))
+ev_hlavicka_g5 <- ev_g5 |> filter(rada == "CEZ") |>
+  mutate(x_id = t0 + c(E0a = 0, E0b = 0, E1 = -2, E2 = 1, E3 = 0)[id])
+# Přímé popisky jen u klíčových hodnot v čistém prostoru (všechna přesná čísla jsou v CSV a příloze)
+ev_hodnoty_g5 <- ev_g5 |>
+  filter((rada == "CEZ" & id %in% c("E0a", "E1")) | (rada == "BANKY" & id %in% c("E0b", "E2"))) |>
+  mutate(
+    hodnota = paste0(fmt_cz(100 * sigma_garch), " %"),
+    x_lab = case_when(
+      rada == "CEZ"   & id == "E0a" ~ t0 + 4,
+      rada == "CEZ"   & id == "E1"  ~ t0 - 4,
+      rada == "BANKY" & id == "E0b" ~ t0,
+      rada == "BANKY" & id == "E2"  ~ t0 + 4
+    ),
+    y_lab = case_when(
+      rada == "CEZ"   & id == "E0a" ~ 0.52,
+      rada == "CEZ"   & id == "E1"  ~ 4.55,
+      rada == "BANKY" & id == "E0b" ~ 100 * sigma_garch + 0.65,
+      rada == "BANKY" & id == "E2"  ~ 100 * sigma_garch + 0.50
+    ),
+    zarovnani = case_when(
+      rada == "CEZ"   & id == "E0a" ~ 0,
+      rada == "CEZ"   & id == "E1"  ~ 1,
+      rada == "BANKY" & id == "E0b" ~ 0.5,
+      rada == "BANKY" & id == "E2"  ~ 0
+    )
+  )
+okno_popis_g5 <- tibble(
+  datum = as.Date("2022-01-08"), y = c(7.35, 6.45),
+  panel = factor("CEZ", levels = c("CEZ", "BANKY"), labels = levels(vol_g5$panel)),
+  label = c("Odhadovací okno", "závěr do 29. 4. 2022"),
+  rez   = c("bold", "plain"),
+  barva = c("text", "seda")
+)
+graf5 <- ggplot(vol_g5, aes(datum, 100 * sigma_garch)) +
+  annotate("rect", xmin = as.Date("2022-01-01"), xmax = max(okno_dny), ymin = 0, ymax = 8.0, fill = podklad) +
+  geom_segment(data = ev_g5, aes(x = t0, xend = t0, y = 0, yend = 8.0),
+               colour = "#B0BEC9", linewidth = 0.30, linetype = "13", inherit.aes = FALSE) +
+  geom_area(aes(fill = rada), alpha = 0.08, show.legend = FALSE) +
+  geom_segment(data = ols_g5, aes(x = as.Date("2022-01-01"), xend = as.Date("2022-12-31"),
+                                  y = 100 * sigma_ols, yend = 100 * sigma_ols, linetype = "ols"),
+               colour = seda, linewidth = 0.42, inherit.aes = FALSE) +
+  geom_text(data = ols_g5, aes(x = as.Date("2023-01-04"), y = 100 * sigma_ols, label = popis_ols),
+            hjust = 0, size = 2.65, colour = seda, inherit.aes = FALSE) +
+  geom_text(data = okno_popis_g5, aes(x = datum, y = y, label = label, fontface = rez, colour = barva),
+            hjust = 0, size = 2.75, inherit.aes = FALSE, show.legend = FALSE) +
+  geom_line(aes(colour = rada, linetype = "garch"), linewidth = 0.52, lineend = "round") +
+  geom_point(data = ev_g5, aes(x = t0, y = 100 * sigma_garch, colour = rada, shape = "udalost"),
+             fill = if_else(ev_g5$zvyraznit, barvy[ev_g5$rada], "white"),
+             size = 2.1, stroke = 0.85, inherit.aes = FALSE) +
+  geom_text(data = ev_hlavicka_g5, aes(x = x_id, y = 8.40, label = id),
+            fontface = "bold", size = 2.7, colour = inkoust, inherit.aes = FALSE) +
+  geom_text(data = ev_hodnoty_g5, aes(x = x_lab, y = y_lab, label = hodnota, hjust = zarovnani,
+                                      fontface = if_else(zvyraznit, "bold", "plain"),
+                                      colour = if_else(zvyraznit, rada, "text")),
+            size = 2.7, inherit.aes = FALSE, show.legend = FALSE) +
+  facet_wrap(~ panel, ncol = 1) +
+  scale_colour_manual(values = c(barvy, text = inkoust, seda = seda), guide = "none") +
+  scale_fill_manual(values = barvy, guide = "none") +
+  scale_linetype_manual(
+    values = c(garch = "solid", ols = "42"),
+    breaks = c("garch", "ols"),
+    labels = c(garch = "Podmíněná volatilita GARCH-t", ols = "Konstantní OLS"),
+    name = NULL
+  ) +
+  scale_shape_manual(values = c(udalost = 21), labels = c(udalost = "Den události (t = 0)"), name = NULL) +
+  guides(
+    linetype = guide_legend(order = 1, override.aes = list(colour = c(inkoust, seda), linewidth = c(0.55, 0.45))),
+    shape    = guide_legend(order = 2, override.aes = list(colour = inkoust, fill = "white", size = 2.2, stroke = 0.85))
+  ) +
+  scale_x_date(breaks = seq(as.Date("2022-01-01"), as.Date("2022-11-01"), by = "2 months"),
+               labels = \(d) paste0(month(d), "/", year(d)),
+               limits = c(as.Date("2022-01-01"), as.Date("2023-02-14")),
+               expand = expansion(mult = c(0.01, 0.01))) +
+  scale_y_continuous(breaks = seq(0, 8, 2), limits = c(0, 8.85), expand = expansion(0)) +
+  labs(x = NULL, y = "Denní podmíněná volatilita (%)") +
+  vzhled + theme(panel.grid.major.x = element_blank(), axis.ticks.x = element_line(colour = seda, linewidth = 0.3),
+                 legend.position = "top", legend.location = "plot", legend.justification = "center",
+                 legend.key.width = unit(0.85, "cm"), panel.spacing = unit(3.5, "mm"))
+uloz_graf(graf5, "graf5_volatilita_cas", 10.6)
 
 # =============================================================================
 # 5) Preambule a kontroly
