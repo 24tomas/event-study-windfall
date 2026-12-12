@@ -269,8 +269,7 @@ pocty_akcii <- tribble(
   ~rada,   ~ticker,    ~pocet_akcii, ~zdroj,
   "CEZ",   "CEZ.PR",   537989759, "ČEZ, výroční finanční zpráva 2022",
   "KOMB",  "KOMB.PR",  190049260, "KB, výroční finanční zpráva 2022, pozn. 35 Share capital (anglická verze)",
-  # výroční zprávu nešlo automaticky stáhnout (web Monety vrací 403) -> ověřit ručně
-  "MONET", "MONET.PR", 511000000, "Pražská burza, detail emise CZ0008040318; základní kapitál 10 220 mil. Kč podle dat Monety za 3Q 2022 (výroční zpráva 2022: ověřit)"
+  "MONET", "MONET.PR", 511000000, "MONETA Money Bank, výroční finanční zpráva 2022 (moneta.cz, Financial Results)"
 )
 udalosti_hlavni <- c("E0a", "E0b", "E1", "E2", "E3")
 

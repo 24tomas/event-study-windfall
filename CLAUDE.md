@@ -265,7 +265,7 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
 1. **Parametrický t-test** AR a CAR se směrodatnou odchylkou reziduí z odhadovacího okna
    **včetně korekce na chybu predikce** (MacKinlay 1997):
    `Var(AR) = σ²·(1 + 1/L + (R_m,τ − R̄_m)² / Σ(R_m,t − R̄_m)²)`.
-2. **Ekvivalentní kontrola: dummy-variable regrese** (Karafiath 1988): tržní model odhadnutý
+2. **Ekvivalentní kontrola: dummy-variable regrese** (citace viz Literatura): tržní model odhadnutý
    na odhadovacím okně + dnech události s dummy pro každý den události; koeficient dummy = AR,
    jeho t-statistika = test AR. CAR = součet dummy → F-test (`car::linearHypothesis`).
    Výhoda: H2 a H3 jako F-testy lineárních restrikcí (navazuje na F-test z kurzu).
@@ -523,7 +523,7 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
   (mld. Kč; E1 včetně úniku [−1, +1]: ČEZ −24,0, banky +1,3.) Pro srovnání: odhad MF byl 85 mld. Kč
   na celou daň. Reakce jednotlivých událostí **nesčítat** (opakované přehodnocování téže daně).
   Počty akcií (`pocty_akcii` v 00): ČEZ 537 989 759 (výroční zpráva 2022), KB 190 049 260 (výroční zpráva
-  2022, pozn. 35), Moneta 511 000 000 (detail emise na pse.cz) – **u Monety ověřit ve výroční zprávě 2022**.
+  2022, pozn. 35), Moneta 511 000 000 (výroční finanční zpráva 2022; moneta.cz, Financial Results).
 
 **Síla testu** (`sila_testu.csv`; proč „nevýznamné“ neznamená „žádná reakce“):
 - Portfolio bank v [0]: aby aspoň jeden test prošel **prvním krokem Holma** (hladina 0,05/40), musel
@@ -548,6 +548,27 @@ Rozhodující závěry podle GARCH jsou v sekci 8b:**
   obsahuje jedinou neoficiální událost (E2), jejíž okno navíc zahrnuje i opačnou oficiální zprávu. Obecný
   vliv oficiálnosti proto z dat identifikovat nelze a kontrasty jsou exploratorní.“
 
+**Rozklad E1 po dnech** (do výsledkové kapitoly; AR a CAR z tržního modelu v %, `ar_udalosti.csv`
+a `car_okna.csv`):
+
+| Řada | [−1] únik, 6. 10. | [0] oznámení, 7. 10. | [+1] 10. 10. | [−1, 0] | [0, +1] | [−1, +1] |
+|---|---|---|---|---|---|---|
+| ČEZ | +5,50 | −6,08 | −4,62 | **−0,58** | −10,70 | −5,20 |
+| KB | −0,03 | +1,55 | +0,60 | +1,52 | +2,15 | +2,12 |
+| Moneta | −1,70 | −0,07 | −2,22 | −1,77 | −2,29 | −4,00 |
+| Portfolio bank | −0,87 | +0,73 | −0,81 | −0,14 | −0,07 | −0,94 |
+| LS (ČEZ − banky) | +6,37 | −6,82 | −3,81 | −0,45 | −10,63 | −4,26 |
+
+- **ČEZ:** únik (daň se ho zatím netýká, +5,50 %) a oznámení (týká se ho, −6,08 %) se téměř vyrušily,
+  [−1, 0] = −0,58 %. Kumulovaný pokles za [−1, +1] (−5,20 %) tak vznikl **hlavně 10. 10.** (−4,62 %).
+- **Banky:** opačné pořadí znamének (únik −0,87, oznámení +0,73 %), součet skoro nulový (−0,14 %)
+  a i tady připadá většina malého poklesu za [−1, +1] (−0,94 %) na 10. 10. Za průměrem jsou rozdílné
+  banky: KB +2,12, Moneta −4,00 %.
+- **LS:** stejný obraz jako ČEZ, [−1, 0] = −0,45 %; z −4,26 p. b. připadá −3,81 p. b. na 10. 10.
+- **Pro psaní:** okna od úniku jsou exploratorní a zahrnují i nařízení 2022/1854. Pro 10. 10. nemáme
+  doloženou konkrétní zprávu → pokles popsat časově („vznikl hlavně 10. 10.“), ne jako prokázanou
+  zpožděnou reakci na daň.
+
 **Hierarchie síly důkazů** (od nejsilnějšího):
 1. **ČEZ, E0a [0]:** významné ve všech modelech volatility i po Holmovi; výhrada: souběžné zprávy
    o ČEZ z 22.–28. 6.
@@ -568,6 +589,41 @@ i v souboru DESCRIPTION na GitHubu `sipemu/eventstudy` (12. 12. 2026). Stejné o
 - **GARCH:** balíček má jen normální rozdělení; proti naší normální variantě se α, β a CAR shodují
   (rozdíl β nejvýš 0,00004, CAR 0,0002 p. b.), u LS se liší do 0,6 p. b. kvůli naší AR(1) složce. **p-hodnoty srovnatelné
   nejsou:** balíček dělí AR průměrnou volatilitou odhadovacího okna, ne předpovědí pro den události.
+
+### 8d. Srovnání s literaturou (do diskuse)
+Jen popisně, **bez testu rozdílu**: studie se liší počtem firem, oknem i modelem. Naše čísla jsou z tržního modelu.
+
+| Studie | Koho se týká | Výsledek | U nás (stejné třídenní okno) |
+|---|---|---|---|
+| De Vito a kol. (2023) | italské banky, srpen 2023 | CAR [−1, +1] asi −3 % (samotné výnosy asi −7 %) | banky E1 −0,94 % (KB +2,12, Moneta −4,00 %) |
+| Allee a kol. (2024) | 27 britských firem těžby ropy a plynu, květen 2022 | −6,0 % v [−1, +1] až −7,3 % v [−5, +5] | ČEZ E0b −8,1 %, E1 −5,2 % ([0, +1]: −7,5 a −10,7 %) |
+| Martins (2025) | banky eurozóny, Itálie a Španělsko | významně záporná reakce, výraznější u přímo zdaněných bank | banky bez průkazné reakce |
+
+- **ČEZ** reagoval řádově stejně jako britská energetika, **české banky** slaběji než italské.
+- **Možné důvody rozdílu u bank** (psát jako možnosti, ne jako zjištění):
+  - *Překvapivost:* italská daň přišla nečekaně (oznámena pozdě večer 7. 8. 2023). České zdanění bank
+    se probíralo od léta 2022, takže část reakce mohla být v cenách už před E1.
+  - *Postupné zveřejňování:* u nás šlo o řadu dílčích zpráv (léto, 8. 9., únik 6. 10., oznámení), reakce
+    se rozložila do víc dní a jednotlivá událost zachytí jen rozdíl proti předchozímu očekávání.
+  - *Počet firem:* máme dvě banky a jednu energetickou firmu. Průměr dvou bank s opačnou reakcí je
+    málo přesný a test má nízkou sílu; zahraniční studie průměrují víc firem.
+  - Další rozdíly: konstrukce daně a možnost se jí vyhnout, a tržní index. De Vito a kol. používají FTSE
+    MIB, ve kterém mají banky velkou váhu, Allee a kol. výnos očištěný jen o trh (bez α a β).
+- Doplňkově: Chronopoulos a kol. (2019) našli u čtyř zdaněných australských bank pokles asi 5,2 % v
+  [−3, +3] → i malý vzorek může dát průkazný výsledek, když je daň náhlá.
+
+### 8e. Přínos práce (do úvodu a závěru)
+Práce:
+1. dokumentuje **časový průběh reakce českého trhu na postupně zveřejňovanou daň**, od letních
+   politických výroků po schválení zákona (dosud jen grafická analýza, Uvírová 2024);
+2. ukazuje **ekonomicky velké reakce ČEZ**, u E0a asi −72 mld. Kč tržní kapitalizace za jediný den;
+3. ukazuje **význam předběžných informací**: největší jednodenní reakce přišly na zprávy z léta
+   a u E1 se únik a oficiální oznámení téměř vyrušily, takže samotný den oznámení by reakci zkreslil;
+4. ukazuje, že **standardní event study** s konstantním rozptylem dává v prostředí měnící se volatility
+   roku 2022 **příliš optimistické závěry** o významnosti: v placebo dnech zamítá u ČEZ ve 14,5 % místo 5 %
+   a z pěti „významných“ výsledků H1 zůstane v GARCH jediný.
+
+Bod 3 nezaměňovat s potvrzením H3 (vliv oficiálnosti z dat identifikovat nelze).
 
 ### 9. Rozšíření (jen pokud zbude čas)
 Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, bootstrap parametrů GARCH.
@@ -591,15 +647,29 @@ Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, b
 - Měna: akcie v CZK, STOXX v EUR. Kurz CZK/EUR byl v roce 2022 stabilizován intervencemi
   ČNB, takže hlavní model bez úpravy; citlivost na měnu v sekci 8 závěry nemění.
 
-## Literatura (cíl 10–14 zdrojů)
-- **Metodika:** MacKinlay (1997); Brown & Warner (1985); Corrado (1989); Karafiath (1988);
-  Gelbach, Helland & Klick (2013); Bartholdy, Olson & Peare (2007, malé burzy);
-  Kolari & Pynnönen (2010); Kiss (2025, Prague Economic Papers, přehled nastavení)
-- **Regulační události a clustering:** Binder (1985)
-- **Windfall tax:** De Vito, Pancotto, Perdichizzi & Reghezza (2023, Economics Letters, Itálie;
-  tržní model, okno 260 dní, CAR [−1, +1], FTSE MIB a EuroStoxx); Martins (2025, Journal of
-  Banking Regulation, Itálie a Španělsko; Česko vynechal kvůli málu bank na burze);
-  Allee a kol. (2024, Economics Letters, UK ropa a plyn, abnormální efekt 6,0–7,3 %)
+## Literatura (cíl byl 10–14 zdrojů, seznam je širší → v práci citovat jen použité)
+- **Metodika:** MacKinlay (1997); Brown & Warner (1985); Corrado (1989);
+  Kothari & Warner (2007, Econometrics of Event Studies, Handbook of Corporate Finance: Empirical
+  Corporate Finance, kap. 1); Boehmer, Musumeci & Poulsen (1991, Journal of Financial Economics 30;
+  růst rozptylu vyvolaný událostí); Dimson (1979, Journal of Financial Economics 7, 197–226;
+  nesynchronní obchodování); Gelbach, Helland & Klick (2013); Bartholdy, Olson & Peare (2007, malé
+  burzy); Kolari & Pynnönen (2010)
+- **Dummy regrese:** citovat **Binder (1985)** a **Gelbach, Helland & Klick (2013)**; obě práce ji popisují
+  (ověřeno v plném textu). Karafiath (1988) je **jen volitelný**, plný text nemáme. Kothari & Warner
+  (2007) regresi s dummy **nepopisují** (v rukopisu kapitoly není) → pro ni je necitovat, jen obecně
+  pro metodiku event study.
+- **Doplňkově:** Kiss (2025, Prague Economic Papers 34(4), přehled nastavení event studies)
+- **Regulační události a clustering:** Schwert (1981, Using Financial Data to Measure Effects of
+  Regulation, Journal of Law and Economics 24, 121–158; záleží na tom, kdy se změní očekávání);
+  Binder (1985)
+- **Windfall tax:** De Vito, Pancotto, Perdichizzi & Reghezza (2023, Economics Letters 233, Itálie;
+  tržní model, okno 260 dní, CAR [−1, +1], trh FTSE MIB, kontrola EuroStoxx); Martins (2025, Journal of Banking Regulation
+  26, 54–61, Itálie a Španělsko; Česko vynechal kvůli málu bank na burze); Allee, Speitmann, Stenzel
+  & Wu (2024, Economics Letters 238, UK ropa a plyn, abnormální efekt −6,0 až −7,3 %)
+- **Bankovní daně a jejich dopad:** Chronopoulos, Sobiech & Wilson (2019, The Australian bank levy: Do
+  shareholders pay?, Finance Research Letters 28; čtyři zdaněné banky, asi −5,2 %); Capelle-Blancard &
+  Havrylchyk (2017, Incidence of Bank Levy and Bank Market Power, Review of Finance 21(3), 1023–1046;
+  Maďarsko, banky daň přenesly na klienty s nejmenší elasticitou → možný důvod slabší reakce akcií)
 - **Česko:** Marek & Benada (2020, event study na PSE); **Uvírová (2024, DP VŠE)** – jediná česká
   práce o dani a akciích, jen grafická analýza bez tržního benchmarku; posudek kritizuje
   chybějící exaktní metodu → hlavní motivace práce
@@ -670,4 +740,5 @@ output/figures/  output/tables/
 - [x] Ověřit dostupnost všech tickerů na Yahoo za 2021–2022
 - [x] Třetí recenze (Codex): simulované p-hodnoty GARCH, E1 od úniku, placebo po měsících, hierarchie
   inference, ekonomická velikost, měna, síla testu, kontrola EventStudy
-- [ ] Ověřit počet akcií Monety (511 000 000) ve výroční zprávě 2022 (web ji automatickému stažení nevydal)
+- [x] Počet akcií Monety (511 000 000) potvrzen: výroční finanční zpráva 2022 (moneta.cz, Financial Results)
+- [ ] Dohledat zprávy z 10. 10. 2022 (E1, t = +1), kdy vznikla většina kumulovaného poklesu ČEZ
