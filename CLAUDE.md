@@ -101,8 +101,9 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
      Okno [−1, +1] samo v plánu bylo; dodatečný je jeho výklad jako sekvence, okno [−1, 0] a t = −2.
      Kumulovaná reakce včetně úniku je u ČEZ −0,6 % (p = 0,84) a −5,2 % (p = 0,15).
   Okna od úniku obsahují i nařízení 2022/1854 a únik se ČEZ týkal příznivě → vždy uvádět obojí.
-  Příznivé čtení úniku dokládá Fio (Ranní přehled 7. 10. 2022): růst ČEZ se vypařil, protože se
-  nepotvrdila spekulace, že ČEZ dani nebude podléhat.
+  Příznivé čtení úniku dokládá Fio (**Ranní přehled 10. 10. 2022**): růst ČEZ se vypařil, protože se
+  nepotvrdila spekulace, že ČEZ dani nebude podléhat. Ranní přehled 7. 10. 2022 uvádí jen růst ČEZ
+  6. 10. o 5,61 % na 932 Kč, důvod ne.
 - **4. 10. 2022 (E1, t = −3):** kladný AR KB (+5,7 %) souvisí s návrhem dividendy 55,50 Kč
   (Fio 4. 10. 2022) → zkresluje [−5, +5] a [−5, −1] u KB, bank a LS.
 - **E2 [0] obsahuje obě protichůdné zprávy** (večer 18. 10. daň i za rok 2022, 19. 10. v 16:07
@@ -621,12 +622,12 @@ a `car_okna.csv`):
   - Jediná firemní zpráva: PKO BP Securities snížila cílovou cenu z 1 057 na 886 Kč (důvod neuveden).
   - Víkend 8.–9. 10. bez českých zpráv o ČEZ či dani (Fio, Ranní přehled 10. 10. 2022).
   - Dobový výklad: CNN Prima NEWS 12. 10. 2022 („Pád akcií ČEZ a sílící kritika“), pokles „již třetím dnem“,
-    návrh daně „nepřestává dráždit ekonomy a investory“; podobně Komora daňových poradců. 11. 10. ČEZ znovu
+    návrh daně „nepřestává dráždit ekonomy a investory“. Citovat CNN Prima jako původní zdroj; text na webu
+    Komory daňových poradců je převzatá verze se stejným titulkem. 11. 10. ČEZ znovu
     přes −4 % (ČTK).
   - Kontrola proti našim datům: ČEZ 10. 10. 875 → 836 Kč (−4,46 %), 11. 10. 800 Kč (−4,31 %); od 6. 10. do
     10. 10. 932,5 → 836 Kč, tj. −10,3 % (Fio píše „téměř −11 %“); STOXX 600 za celý den −0,40 % (Fio −0,25 %).
-    V textu uvádět naše hodnoty. Článek CNN Prima Komoru daňových poradců nejmenuje → komoru citovat jen
-    podle jejího vlastního textu.
+    V textu uvádět naše hodnoty.
 - **Pro psaní:** okna od úniku jsou exploratorní a zahrnují i nařízení 2022/1854. Pokles z 10. 10. popsat
   časově a s odkazem na dobové komentáře, ne jako prokázanou zpožděnou reakci na daň.
 
@@ -775,7 +776,7 @@ Pod každým grafem/tabulkou „Zdroj: vlastní zpracování na základě dat �
   STOXX 600 z Investing.com do `data/raw/stoxx600_investing.csv`).
 - Balíčky přes `renv`; nový balíček → `renv::snapshot()`.
   Očekávané: `quantmod`, `tidyverse`, `lubridate`, `lmtest`, `sandwich`, `car`, `tseries`,
-  `FinTS`, `rugarch`, `EventStudy`.
+  `FinTS`, `rugarch`, `EventStudy`, `knitr`, `kableExtra` (jen 07).
   **Požadovaná verze R: 4.5.1** (conda, prostředí `r_env`; stejná verze je v `renv.lock`).
   Pozor: `/usr/local/bin/Rscript` je R 4.5.2 a balíčky projektu nevidí („there is no package called
   ‘tidyverse’“) → spouštět `/opt/anaconda3/envs/r_env/bin/Rscript` nebo nejdřív `conda activate r_env`.
@@ -783,6 +784,10 @@ Pod každým grafem/tabulkou „Zdroj: vlastní zpracování na základě dat �
   `MACOSX_DEPLOYMENT_TARGET=15.0` (jinak gfortran hlásí neplatnou verzi 18.0), `cmake`
   a `pkg-config` s `PKG_CONFIG_PATH` do condy (u `textshaping` bez `--static`).
 - Grafy `ggplot2` → `output/figures/`, tabulky → `output/tables/`.
+- **Do práce (LaTeX, Overleaf, pdflatex) jdou jen výstupy z `07_vystupy.R`:** `output/tables/final_*.tex`,
+  `preambule.tex` a `output/figures/final_*.pdf`. Ručně neupravovat, měnit skript. Titulek, label a zdroj
+  se píšou v Overleafu (návrhy jsou v komentáři na začátku `.tex`); u dlouhých tabulek (longtable) přes makro
+  `\titulektabulky`, návod je v `preambule.tex`. Šířku (nejvýš 16 cm při písmu 12 pt) hlídá skript.
 - Nic s klíči/hesly do repa. **Necommituj a nepushuj bez mého pokynu.**
 
 ## Struktura
@@ -799,8 +804,8 @@ R/
   06_robustnost.R    rozhodující inference (GARCH-t, zavery_hypotez.csv); PX, sektorový ETF, okna, nulová α,
                      Dimson, ARCH(1), E1 od úniku, placebo dny; do přílohy tržně očištěný model (β = 1)
   06a_doplnky.R      ekonomická velikost v mld. Kč, měnová citlivost, síla testu
-  06b_kontrola_eventstudy.R  kontrola balíčkem EventStudy (mimo řetězec, nic na ní nezávisí)
-  07_vystupy.R       finální tabulky a grafy do práce
+  06b_kontrola_eventstudy.R  kontrola balíčkem EventStudy (mimo řetězec; čte ji jen příloha v 07)
+  07_vystupy.R       finální tabulky (CSV + LaTeX) a grafy (PDF + PNG) do práce; jen čte CSV, nic nepočítá
 data/raw/  data/clean/
 output/figures/  output/tables/
 ```

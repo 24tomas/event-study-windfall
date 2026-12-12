@@ -1,0 +1,28 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Kontrola ručních výpočtů balíčkem EventStudy
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Největší absolutní rozdíl přes události E0a-E3 a okna [0] a [0, +1]. Balíček nemá v t-testu
+%   korekci na chybu predikce; po jejím doplnění jsou p-hodnoty shodné. U GARCH používá průměrnou volatilitu
+%   odhadovacího okna, p-hodnoty proto nejsou srovnatelné.
+\begingroup\footnotesize%
+\begin{tabular}{lrrrrr}
+\toprule
+Řada & $\Delta\alpha$ & $\Delta\beta$ & \makecell[c]{$\Delta$CAR\\(p. b.)} & $\Delta p$ & \makecell[c]{$\Delta p$ po\\korekci}\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{Tržní model (OLS)}}\\
+\hspace{1em}ČEZ & $1{,}3\cdot10^{-18}$ & $5{,}6\cdot10^{-16}$ & $1{,}8\cdot10^{-14}$ & $3{,}9\cdot10^{-3}$ & $7{,}1\cdot10^{-15}$\\
+\hspace{1em}KB & $2{,}6\cdot10^{-18}$ & $8{,}9\cdot10^{-16}$ & $3{,}4\cdot10^{-14}$ & $3{,}6\cdot10^{-3}$ & $1{,}1\cdot10^{-14}$\\
+\hspace{1em}Moneta & $1{,}1\cdot10^{-18}$ & $1{,}1\cdot10^{-15}$ & $2{,}4\cdot10^{-14}$ & $2{,}2\cdot10^{-3}$ & $1{,}9\cdot10^{-14}$\\
+\hspace{1em}Portfolio bank & $3{,}4\cdot10^{-18}$ & $1{,}9\cdot10^{-15}$ & $2{,}6\cdot10^{-14}$ & $3{,}9\cdot10^{-3}$ & $1{,}8\cdot10^{-14}$\\
+\hspace{1em}ČEZ $-$ banky & $1{,}3\cdot10^{-18}$ & $9{,}7\cdot10^{-16}$ & $3{,}1\cdot10^{-14}$ & $3{,}1\cdot10^{-3}$ & $6{,}4\cdot10^{-15}$\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{GARCH(1,1), normální inovace}}\\
+\hspace{1em}ČEZ & $1{,}4\cdot10^{-7}$ & $1{,}4\cdot10^{-7}$ & $2{,}8\cdot10^{-5}$ & $1{,}1\cdot10^{-1}$ & –\\
+\hspace{1em}KB & $5{,}5\cdot10^{-7}$ & $4{,}2\cdot10^{-5}$ & $2{,}0\cdot10^{-4}$ & $2{,}2\cdot10^{-1}$ & –\\
+\hspace{1em}Moneta & $8{,}3\cdot10^{-9}$ & $1{,}9\cdot10^{-6}$ & $5{,}7\cdot10^{-6}$ & $4{,}2\cdot10^{-1}$ & –\\
+\hspace{1em}Portfolio bank & $1{,}8\cdot10^{-7}$ & $1{,}4\cdot10^{-5}$ & $6{,}7\cdot10^{-5}$ & $2{,}3\cdot10^{-1}$ & –\\
+\hspace{1em}ČEZ $-$ banky & $3{,}1\cdot10^{-5}$ & $7{,}3\cdot10^{-4}$ & $6{,}1\cdot10^{-1}$ & $1{,}5\cdot10^{-1}$ & –\\
+\bottomrule
+\end{tabular}%
+\endgroup

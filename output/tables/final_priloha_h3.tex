@@ -1,0 +1,38 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Testy hypotézy H3: shoda reakcí na neoficiální (E2) a oficiální události (E1, E3)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: F-testy lineárních restrikcí v regresi s umělými proměnnými (OLS). Okno E2 obsahuje i opačnou
+%   zprávu vlády, proto jsou všechny kontrasty zkreslené a exploratorní; žádný nepočítáme jako podporu H3. Ex
+%   post: volatilita z dnů od června 2022.
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{llrrrrrrrc}
+\toprule
+Srovnání & Okno & \makecell[c]{CAR E2\\(\%)} & \makecell[c]{CAR E1/E3\\(\%)} & \makecell[c]{Rozdíl\\(p. b.)} & $F$ & $p$ & \makecell[c]{$p$\\Holm} & \makecell[c]{$p$ ex post\\Holm} & \makecell[c]{E2\\nižší}\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{ČEZ}}\\
+\hspace{1em}E2 a E1 & $[0]$ & $-4{,}30$ & $-6{,}08$ & $1{,}78$ & $1{,}06$ & $0{,}304$ & $1{,}000$ & $1{,}000$ & ne\\
+\hspace{1em}E2 a E1 & $[0,+1]$ & $1{,}00$ & $-10{,}70$ & $11{,}71$ & $22{,}89$ & $<0{,}001$ & $<0{,}001$ & $0{,}072$ & ne\\
+\hspace{1em}E2 a E3 & $[0]$ & $-4{,}30$ & $-0{,}45$ & $-3{,}85$ & $4{,}91$ & $0{,}028$ & $0{,}358$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E3 & $[0,+1]$ & $1{,}00$ & $-1{,}94$ & $2{,}94$ & $1{,}44$ & $0{,}232$ & $1{,}000$ & $1{,}000$ & ne\\
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{KB}}\\
+\hspace{1em}E2 a E1 & $[0]$ & $-2{,}83$ & $1{,}55$ & $-4{,}37$ & $3{,}52$ & $0{,}062$ & $0{,}673$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E1 & $[0,+1]$ & $0{,}45$ & $2{,}15$ & $-1{,}70$ & $0{,}27$ & $0{,}607$ & $1{,}000$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E3 & $[0]$ & $-2{,}83$ & $-1{,}28$ & $-1{,}55$ & $0{,}44$ & $0{,}510$ & $1{,}000$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E3 & $[0,+1]$ & $0{,}45$ & $-0{,}27$ & $0{,}72$ & $0{,}05$ & $0{,}828$ & $1{,}000$ & $1{,}000$ & ne\\
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{Moneta}}\\
+\hspace{1em}E2 a E1 & $[0]$ & $-2{,}42$ & $-0{,}07$ & $-2{,}35$ & $2{,}79$ & $0{,}096$ & $0{,}867$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E1 & $[0,+1]$ & $-2{,}01$ & $-2{,}29$ & $0{,}28$ & $0{,}02$ & $0{,}886$ & $1{,}000$ & $1{,}000$ & ne\\
+\hspace{1em}E2 a E3 & $[0]$ & $-2{,}42$ & $1{,}86$ & $-4{,}27$ & $9{,}16$ & $0{,}003$ & $0{,}041$ & $0{,}384$ & ano\\
+\hspace{1em}E2 a E3 & $[0,+1]$ & $-2{,}01$ & $3{,}20$ & $-5{,}21$ & $6{,}85$ & $0{,}009$ & $0{,}132$ & $0{,}735$ & ano\\
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{Portfolio bank}}\\
+\hspace{1em}E2 a E1 & $[0]$ & $-2{,}63$ & $0{,}73$ & $-3{,}36$ & $4{,}74$ & $0{,}030$ & $0{,}365$ & $0{,}940$ & ano\\
+\hspace{1em}E2 a E1 & $[0,+1]$ & $-0{,}78$ & $-0{,}07$ & $-0{,}70$ & $0{,}10$ & $0{,}748$ & $1{,}000$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E3 & $[0]$ & $-2{,}63$ & $0{,}29$ & $-2{,}92$ & $3{,}54$ & $0{,}061$ & $0{,}673$ & $1{,}000$ & ano\\
+\hspace{1em}E2 a E3 & $[0,+1]$ & $-0{,}78$ & $1{,}47$ & $-2{,}24$ & $1{,}05$ & $0{,}306$ & $1{,}000$ & $1{,}000$ & ano\\
+\bottomrule
+\end{tabular}%
+\endgroup

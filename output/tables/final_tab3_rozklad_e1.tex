@@ -1,0 +1,19 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Rozklad reakce na oznámení daně (E1) po dnech (v \%)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Tržní model (OLS). Dne 6. 10. 2022 unikla informace o podobě daně; 7. 10. je první obchodní
+%   den po oznámení MF (6. 10. v 17:47, po uzávěrce). Okna od úniku obsahují i nařízení EU 2022/1854 a jsou
+%   exploratorní.
+\begingroup\small%
+\begin{tabular}{lrrrrrr}
+\toprule
+Řada & \makecell[c]{AR 6. 10.\\$t=-1$\\(únik)} & \makecell[c]{AR 7. 10.\\$t=0$\\(po oznámení)} & \makecell[c]{AR 10. 10.\\$t=+1$} & \makecell[c]{CAR\\$[-1,0]$} & \makecell[c]{CAR\\$[0,+1]$} & \makecell[c]{CAR\\$[-1,+1]$}\\
+\midrule
+ČEZ & $5{,}50$ & $-6{,}08$ & $-4{,}62$ & $-0{,}58$ & $-10{,}70$ & $-5{,}20$\\
+KB & $-0{,}03$ & $1{,}55$ & $0{,}60$ & $1{,}52$ & $2{,}15$ & $2{,}12$\\
+Moneta & $-1{,}70$ & $-0{,}07$ & $-2{,}22$ & $-1{,}77$ & $-2{,}29$ & $-4{,}00$\\
+Portfolio bank & $-0{,}87$ & $0{,}73$ & $-0{,}81$ & $-0{,}14$ & $-0{,}07$ & $-0{,}94$\\
+ČEZ $-$ banky & $6{,}37$ & $-6{,}82$ & $-3{,}81$ & $-0{,}45$ & $-10{,}63$ & $-4{,}26$\\
+\bottomrule
+\end{tabular}%
+\endgroup

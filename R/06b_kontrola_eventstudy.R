@@ -1,7 +1,8 @@
 # =============================================================================
 # 06b_kontrola_eventstudy.R
 # Nezávislá kontrola ručních výpočtů balíčkem EventStudy. NENÍ součástí řetězce
-# výsledků (nic dalšího na něm nezávisí); spouští se samostatně po 06_robustnost.R.
+# výsledků (žádný výpočet na něm nezávisí, jen přílohová tabulka v 07_vystupy.R); spouští se
+# samostatně po 06_robustnost.R.
 #
 # Verze: kontrola je napsaná pro EventStudy 0.70 (CRAN 31. 10. 2026). Stejnou verzi má
 # i soubor DESCRIPTION v hlavní větvi https://github.com/sipemu/eventstudy (stav

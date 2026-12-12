@@ -1,0 +1,11 @@
+Panel,Řada,Δα,Δβ,ΔCAR (p. b.),Δ p,Δ p po korekci
+Tržní model (OLS),ČEZ,"1,3e-18","5,6e-16","1,8e-14","3,9e-3","7,1e-15"
+Tržní model (OLS),KB,"2,6e-18","8,9e-16","3,4e-14","3,6e-3","1,1e-14"
+Tržní model (OLS),Moneta,"1,1e-18","1,1e-15","2,4e-14","2,2e-3","1,9e-14"
+Tržní model (OLS),Portfolio bank,"3,4e-18","1,9e-15","2,6e-14","3,9e-3","1,8e-14"
+Tržní model (OLS),ČEZ - banky,"1,3e-18","9,7e-16","3,1e-14","3,1e-3","6,4e-15"
+"GARCH(1,1), normální inovace",ČEZ,"1,4e-7","1,4e-7","2,8e-5","1,1e-1",–
+"GARCH(1,1), normální inovace",KB,"5,5e-7","4,2e-5","2,0e-4","2,2e-1",–
+"GARCH(1,1), normální inovace",Moneta,"8,3e-9","1,9e-6","5,7e-6","4,2e-1",–
+"GARCH(1,1), normální inovace",Portfolio bank,"1,8e-7","1,4e-5","6,7e-5","2,3e-1",–
+"GARCH(1,1), normální inovace",ČEZ - banky,"3,1e-5","7,3e-4","6,1e-1","1,5e-1",–

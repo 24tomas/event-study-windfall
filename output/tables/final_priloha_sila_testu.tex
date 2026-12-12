@@ -1,0 +1,42 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Jak velkou reakci by testy dokázaly odhalit
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Práh: nejmenší absolutní hodnota CAR, kterou test zamítne na 5 % bez korekce, resp. v prvním
+%   kroku Holmovy korekce (40 testů, u rozdílu ČEZ - banky 4). Síla a efekt jsou spočítané pro první krok
+%   Holmovy korekce.
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{lllrrrrr}
+\toprule
+Řada & Událost & Okno & \makecell[c]{sm. chyba\\(\%)} & \makecell[c]{práh bez\\korekce (\%)} & \makecell[c]{práh,\\Holm (\%)} & \makecell[c]{síla pro\\$-3$ \% (\%)} & \makecell[c]{efekt pro\\sílu 80 \% (\%)}\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{Tržní model (OLS), všechny události}}\\
+\hspace{1em}ČEZ & – & $[0]$ & $1{,}22$ & $2{,}41$ & $4{,}00$ & $21{,}07$ & $5{,}04$\\
+\hspace{1em}ČEZ & – & $[0,+1]$ & $1{,}74$ & $3{,}42$ & $5{,}67$ & $6{,}46$ & $7{,}14$\\
+\hspace{1em}KB & – & $[0]$ & $1{,}65$ & $3{,}25$ & $5{,}39$ & $7{,}64$ & $6{,}79$\\
+\hspace{1em}KB & – & $[0,+1]$ & $2{,}34$ & $4{,}61$ & $7{,}64$ & $2{,}51$ & $9{,}62$\\
+\hspace{1em}Moneta & – & $[0]$ & $1{,}00$ & $1{,}96$ & $3{,}25$ & $40{,}31$ & $4{,}09$\\
+\hspace{1em}Moneta & – & $[0,+1]$ & $1{,}41$ & $2{,}78$ & $4{,}61$ & $13{,}08$ & $5{,}80$\\
+\hspace{1em}Portfolio bank & – & $[0]$ & $1{,}09$ & $2{,}15$ & $3{,}57$ & $30{,}48$ & $4{,}49$\\
+\hspace{1em}Portfolio bank & – & $[0,+1]$ & $1{,}55$ & $3{,}05$ & $5{,}06$ & $9{,}51$ & $6{,}37$\\
+\hspace{1em}ČEZ $-$ banky & – & $[0]$ & $1{,}27$ & $2{,}49$ & $3{,}18$ & $44{,}38$ & $4{,}25$\\
+\hspace{1em}ČEZ $-$ banky & – & $[0,+1]$ & $1{,}79$ & $3{,}53$ & $4{,}51$ & $20{,}20$ & $6{,}02$\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{GARCH-t, předpověď pro danou událost}}\\
+\hspace{1em}ČEZ & E1 & $[0]$ & $3{,}90$ & $7{,}78$ & $19{,}22$ & $0{,}17$ & $22{,}03$\\
+\hspace{1em}ČEZ & E2 & $[0]$ & $1{,}74$ & $3{,}48$ & $8{,}59$ & $0{,}44$ & $9{,}85$\\
+\hspace{1em}ČEZ & E3 & $[0]$ & $0{,}92$ & $1{,}84$ & $4{,}55$ & $4{,}19$ & $5{,}21$\\
+\hspace{1em}KB & E1 & $[0]$ & $1{,}18$ & $2{,}29$ & $7{,}17$ & $0{,}42$ & $7{,}92$\\
+\hspace{1em}KB & E2 & $[0]$ & $2{,}73$ & $5{,}30$ & $16{,}57$ & $0{,}16$ & $18{,}32$\\
+\hspace{1em}KB & E3 & $[0]$ & $1{,}59$ & $3{,}09$ & $9{,}65$ & $0{,}25$ & $10{,}67$\\
+\hspace{1em}Moneta & E1 & $[0]$ & $1{,}48$ & $2{,}66$ & $10{,}48$ & $0{,}19$ & $11{,}28$\\
+\hspace{1em}Moneta & E2 & $[0]$ & $2{,}48$ & $4{,}45$ & $17{,}57$ & $0{,}15$ & $18{,}91$\\
+\hspace{1em}Moneta & E3 & $[0]$ & $1{,}55$ & $2{,}79$ & $11{,}00$ & $0{,}18$ & $11{,}85$\\
+\hspace{1em}Portfolio bank & E1 & $[0]$ & $1{,}09$ & $2{,}16$ & $6{,}00$ & $0{,}88$ & $6{,}75$\\
+\hspace{1em}Portfolio bank & E2 & $[0]$ & $2{,}53$ & $5{,}01$ & $13{,}90$ & $0{,}19$ & $15{,}63$\\
+\hspace{1em}Portfolio bank & E3 & $[0]$ & $0{,}79$ & $1{,}56$ & $4{,}34$ & $3{,}85$ & $4{,}88$\\
+\hspace{1em}ČEZ $-$ banky & E1 & $[0]$ & $4{,}96$ & $9{,}91$ & $14{,}33$ & $1{,}84$ & $17{,}97$\\
+\hspace{1em}ČEZ $-$ banky & E2 & $[0]$ & $1{,}42$ & $2{,}84$ & $4{,}11$ & $18{,}80$ & $5{,}15$\\
+\bottomrule
+\end{tabular}%
+\endgroup

@@ -1,0 +1,16 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Zprávy o dani a cenách energií v placebo dnech (září 2022)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com; Zastoupení Evropské komise v ČR, tiskové prohlášení 7. 9. 2022; E15, 8. 9. 2022, 10:48; ČTK / oEnergetice.cz, 13. 9. 2022, 12:58; ČTK / oEnergetice.cz, 14. 9. 2022, 12:38
+% Návrh poznámky: Dny se známou zprávou z placeba nevyřazujeme. P-hodnoty jsou bez korekce.
+\begingroup\footnotesize%
+\begin{tabular}{l>{\raggedright\arraybackslash}p{7cm}rrr}
+\toprule
+Datum & Zpráva & \makecell[c]{AR ČEZ\\(\%)} & \makecell[c]{$p$\\t-test} & \makecell[c]{$p$\\GARCH-t}\\
+\midrule
+7. 9. 2022 & předsedkyně Evropské komise představila pět okamžitých opatření k cenám energií (mj. strop příjmů levných zdrojů a solidární příspěvek) & $5{,}86$ & $<0{,}001$ & $0{,}015$\\
+8. 9. 2022 & MF dokončuje návrh mimořádné daně: energetika, petrochemie a banky, roky 2023–2025 & $-0{,}76$ & $0{,}537$ & $0{,}845$\\
+13. 9. 2022 & reakce na vládní cenové stropy na elektřinu a plyn oznámené 12. 9. večer & $3{,}17$ & $0{,}010$ & $0{,}128$\\
+14. 9. 2022 & návrh Evropské komise: strop příjmů 180 EUR/MWh a příspěvek fosilních firem & $1{,}68$ & $0{,}171$ & $0{,}430$\\
+\bottomrule
+\end{tabular}%
+\endgroup

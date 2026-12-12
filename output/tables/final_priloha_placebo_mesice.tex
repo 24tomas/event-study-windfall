@@ -1,0 +1,36 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Počet zamítnutí ve dnech mimo okna událostí podle měsíců (jednodenní okno)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Počet dnů s p < 0,05. V říjnu 2022 žádný den mimo okna událostí nezbyl.
+\begingroup\footnotesize%
+\begin{tabular}{lrrrrl}
+\toprule
+Měsíc 2022 & Dnů & t-test & SQ test & GARCH-t & Dny zamítnutí t-testem\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{ČEZ}}\\
+\hspace{1em}červen & $13$ & $0$ & $0$ & $0$ & –\\
+\hspace{1em}červenec & $12$ & $2$ & $2$ & $1$ & 7. 7., 18. 7.\\
+\hspace{1em}srpen & $3$ & $0$ & $0$ & $0$ & \vphantom{1} –\\
+\hspace{1em}září & $20$ & $7$ & $5$ & $3$ & 2. 9., 5. 9., 7. 9., 9. 9., 13. 9., 22. 9., 29. 9.\\
+\hspace{1em}listopad & $3$ & $0$ & $0$ & $0$ & \vphantom{2} –\\
+\hspace{1em}prosinec & $18$ & $1$ & $1$ & $1$ & 6. 12.\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{Portfolio bank}}\\
+\hspace{1em}červen & $13$ & $0$ & $0$ & $1$ & \vphantom{1} –\\
+\hspace{1em}červenec & $12$ & $1$ & $1$ & $1$ & 19. 7.\\
+\hspace{1em}srpen & $3$ & $1$ & $1$ & $1$ & 29. 8.\\
+\hspace{1em}září & $20$ & $4$ & $4$ & $5$ & 9. 9., 13. 9., 21. 9., 22. 9.\\
+\hspace{1em}listopad & $3$ & $0$ & $0$ & $0$ & \vphantom{1} –\\
+\hspace{1em}prosinec & $18$ & $0$ & $0$ & $0$ & –\\
+\addlinespace[0.3em]
+\multicolumn{6}{l}{\textbf{ČEZ $-$ banky}}\\
+\hspace{1em}červen & $13$ & $0$ & $0$ & $1$ & –\\
+\hspace{1em}červenec & $12$ & $5$ & $3$ & $3$ & 7. 7., 12. 7., 15. 7., 18. 7., 19. 7.\\
+\hspace{1em}srpen & $3$ & $0$ & $0$ & $0$ & –\\
+\hspace{1em}září & $20$ & $4$ & $4$ & $3$ & 5. 9., 7. 9., 8. 9., 9. 9.\\
+\hspace{1em}listopad & $3$ & $0$ & $0$ & $0$ & –\\
+\hspace{1em}prosinec & $18$ & $1$ & $1$ & $1$ & 16. 12.\\
+\bottomrule
+\end{tabular}%
+\endgroup

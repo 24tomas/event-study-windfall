@@ -1,0 +1,18 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Kompletní výsledky testů hypotézy H2 (rozdíl ČEZ $-$ portfolio bank)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: p po Holmovi: korekce v rámci rodiny testů (H1 40 testů, H2 4 testy), zvlášť pro každý model.
+%   V okně [0] je CAR roven AR. CAR jsou logaritmické. Jednostranný test má alternativu záporného rozdílu
+%   (původní plán). GARCH-t obsahuje AR(1) složku.
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{llrrrrrrrrc}
+\toprule
+Událost & Okno & \makecell[c]{CAR\\OLS (\%)} & \makecell[c]{$p$ OLS\\Holm} & \makecell[c]{$p$ OLS\\jednostr.\\Holm} & \makecell[c]{$p$\\SQ} & \makecell[c]{$p$\\ex ante\\Holm} & \makecell[c]{CAR\\GARCH-t\\(\%)} & \makecell[c]{$p$\\GARCH-t} & \makecell[c]{$p$\\GARCH-t\\Holm} & \makecell[c]{Zkres.\\okno}\\
+\midrule
+E1 & $[0]$ & $-6{,}82$ & $<0{,}001$ & $<0{,}001$ & $0{,}008$ & $0{,}036$ & $-7{,}24$ & $0{,}123$ & $0{,}370$ & ne\\
+E1 & $[0,+1]$ & $-10{,}63$ & $<0{,}001$ & $<0{,}001$ & $0{,}008$ & $0{,}024$ & $-10{,}99$ & $0{,}085$ & $0{,}339$ & ne\\
+E2 & $[0]$ & $-1{,}68$ & $0{,}373$ & $0{,}186$ & $0{,}159$ & $1{,}000$ & $-1{,}37$ & $0{,}280$ & $0{,}459$ & ano\\
+E2 & $[0,+1]$ & $1{,}78$ & $0{,}373$ & $0{,}839$ & $0{,}248$ & $1{,}000$ & $2{,}13$ & $0{,}229$ & $0{,}459$ & ano\\
+\bottomrule
+\end{tabular}%
+\endgroup

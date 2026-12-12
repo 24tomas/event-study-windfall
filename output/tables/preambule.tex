@@ -1,0 +1,24 @@
+% Balíčky potřebné pro output/tables/final_*.tex. Vygeneroval skript R/07_vystupy.R.
+% Předpoklad: pdflatex, \usepackage[utf8]{inputenc}, \usepackage[T1]{fontenc}, \usepackage[czech]{babel}.
+\usepackage{booktabs}    % \toprule, \midrule, \bottomrule, \addlinespace
+\usepackage{array}       % sloupce >{\raggedright\arraybackslash}p{...}
+\usepackage{makecell}    % víceřádkové hlavičky a buňky
+\usepackage{longtable}   % dlouhé tabulky v příloze
+\usepackage{graphicx}    % grafy final_*.pdf
+% Nepovinné: \usepackage{threeparttable} pro poznámky pod tabulkou. Tabulky samy nepoužívají multirow, xcolor ani tabularx.
+
+% Titulek dlouhých tabulek (longtable) musí být uvnitř prostředí, proto se předává tímto makrem.
+\newcommand{\titulektabulky}{}
+
+% --- Příklad: běžná tabulka ---
+% \begin{table}[htbp]\centering
+%   \caption{Rozklad reakce na oznámení daně (E1) po dnech (v \%)}\label{tab:rozklad}
+%   \input{tables/final_tab3_rozklad_e1.tex}
+%   \par\smallskip\footnotesize Zdroj: ...
+% \end{table}
+% --- Příklad: dlouhá tabulka (mimo prostředí table) ---
+% \renewcommand{\titulektabulky}{\caption{Kompletní výsledky testů H1}\label{tab:h1}\\}
+% \input{tables/final_priloha_h1.tex}
+% \noindent{\footnotesize Zdroj: ...}
+% --- Příklad: graf ---
+% \includegraphics[width=\textwidth]{figures/final_graf1_car.pdf}
