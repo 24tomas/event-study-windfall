@@ -1,7 +1,7 @@
 # =============================================================================
 # 06a_doplnky.R
 # Doplňky k hlavním výsledkům (tržní model z 05, GARCH z 06):
-#  1) ekonomická velikost: abnormální změna tržní kapitalizace v mld. Kč
+#  1) ekonomická velikost: odhadovaná abnormální změna tržní kapitalizace v mld. Kč
 #  2) měnová citlivost: STOXX 600 je v EUR, akcie v CZK
 #  3) síla testu: jak velkou reakci by testy vůbec dokázaly odhalit
 # Výstupy: output/tables/{ekonomicka_velikost,robustnost_mena,sila_testu}.csv
@@ -19,13 +19,15 @@ ceny       <- read_csv(file.path(cesta_clean, "ceny.csv"), show_col_types = FALS
 car        <- read_csv(file.path(cesta_tabulky, "car_okna.csv"), show_col_types = FALSE)
 testy05    <- read_csv(file.path(cesta_tabulky, "testy_car.csv"), show_col_types = FALSE)
 
-# --- 1) Abnormální změna tržní kapitalizace ---------------------------------------------------------
+# --- 1) Odhadovaná abnormální změna tržní kapitalizace ----------------------------------------------
 #   ΔMV = MV₋₁ · exp(R̂_normal) · (exp(AR) − 1)
 #   MV₋₁            tržní kapitalizace na závěru dne před oknem (NEupravená cena × počet akcií)
 #   exp(R̂_normal)  růst, který by podle tržního modelu nastal i bez události
 #   exp(AR) − 1     abnormální výnos převedený z logaritmu na procentní změnu ceny
 # AR je z OLS (plánovaná specifikace). ΔMV je bodový odhad, o významnosti rozhoduje GARCH-t.
 # Počítá se s celým počtem vydaných akcií (včetně vlastních akcií firmy).
+# Pro srovnání i skutečná změna: (cena na konci okna − cena před oknem) × počet akcií. Od ΔMV se liší
+# o růst, který by podle modelu nastal i bez události (R̂_normal).
 velikost <- car |>
   filter(udalost %in% udalosti_hlavni, rada %in% pocty_akcii$rada,
          okno %in% okna_rodin | (udalost == "E1" & okno %in% c("[-1,0]", "[-1,+1]"))) |>
@@ -37,16 +39,18 @@ velikost <- car |>
   mutate(R_normal   = R_soucet - CAR,
          MV_pred    = cena_pred * pocet_akcii / 1e9,
          zmena_pct  = 100 * (exp(CAR) - 1),
-         dMV        = MV_pred * exp(R_normal) * (exp(CAR) - 1))
+         dMV        = MV_pred * exp(R_normal) * (exp(CAR) - 1),
+         dMV_skutecna = (cena_po - cena_pred) * pocet_akcii / 1e9)
 # Kontrola: v těchto oknech není ex-dividend den, takže neupravená cena musí odpovídat výnosu
 stopifnot(!anyNA(velikost$cena_pred),
           max(abs(velikost$cena_pred * exp(velikost$R_soucet) / velikost$cena_po - 1)) < 1e-4)
 velikost <- velikost |>
   transmute(udalost, t0, okno, rada, pocet_akcii, datum_ceny, cena_pred, MV_pred_mld = MV_pred,
-            R_normal, CAR_OLS = CAR, zmena_pct, dMV_mld = dMV, zkresleno, zdroj_poctu_akcii = zdroj)
+            R_normal, CAR_OLS = CAR, zmena_pct, dMV_mld = dMV, dMV_skutecna_mld = dMV_skutecna, zkresleno, zdroj_poctu_akcii = zdroj)
 soucet_bank <- velikost |>
   filter(rada %in% c("KOMB", "MONET")) |>
-  summarise(rada = "KOMB + MONET", MV_pred_mld = sum(MV_pred_mld), dMV_mld = sum(dMV_mld), zkresleno = any(zkresleno),
+  summarise(rada = "KOMB + MONET", MV_pred_mld = sum(MV_pred_mld), dMV_mld = sum(dMV_mld),
+            dMV_skutecna_mld = sum(dMV_skutecna_mld), zkresleno = any(zkresleno),
             .by = c(udalost, t0, okno, datum_ceny))
 velikost <- bind_rows(velikost, soucet_bank) |>
   arrange(match(udalost, udalosti$id), match(okno, okna_car$okno), match(rada, c(pocty_akcii$rada, "KOMB + MONET")))
@@ -108,7 +112,8 @@ sila <- function(model, udalost, rada, okno, se, kvantil, pst_nad) {
 }
 sila_ols <- expand_grid(rada = c("CEZ", banky_vse, "LS"), okno = okna_rodin) |>
   pmap_dfr(function(rada, okno) {
-    N <- if (okno == "[0]") 1 else 2
+    i <- match(okno, okna_car$okno)
+    N <- okna_car$do[i] - okna_car$od[i] + 1            # počet dní okna podle 00_nastaveni.R
     sila("OLS (tržní model)", "všechny", rada, okno, summary(modely[[rada]])$sigma * sqrt(N + N^2 / L),
          kvantil = \(p) qt(1 - p / 2, L - 2),
          # posunuté t-rozdělení (necentrální)
@@ -129,8 +134,8 @@ write_csv(sila_testu, file.path(cesta_tabulky, "sila_testu.csv"))
 # --- Výpis do konzole -------------------------------------------------------------------------------------
 options(width = 200)
 tisk <- function(d) d |> mutate(across(where(is.numeric), \(x) round(x, 3))) |> as.data.frame() |> print(row.names = FALSE)
-cat("\n=== Abnormální změna tržní kapitalizace (mld. Kč) ===\n")
-tisk(velikost |> select(udalost, okno, rada, datum_ceny, cena_pred, MV_pred_mld, CAR_OLS, zmena_pct, dMV_mld, zkresleno) |>
+cat("\n=== Odhadovaná abnormální změna tržní kapitalizace (dMV_mld) a skutečná změna (mld. Kč) ===\n")
+tisk(velikost |> select(udalost, okno, rada, datum_ceny, cena_pred, MV_pred_mld, CAR_OLS, zmena_pct, dMV_mld, dMV_skutecna_mld, zkresleno) |>
        mutate(CAR_OLS = 100 * CAR_OLS))
 cat("\n=== Měnová citlivost: ČEZ [0] (CAR v %) ===\n"); tisk(mena |> mutate(CAR_OLS = 100 * CAR_OLS))
 cat("\n=== Síla testu (prahy a efekty v %) ===\n")

@@ -2,7 +2,7 @@
 # 05_testy.R
 # Testy významnosti AR a CAR (pro každou firmu / portfolio zvlášť) a testy H1–H3.
 #  1) t-test s korekcí na chybu predikce (MacKinlay 1997) – ruční výpočet
-#  2) ekvivalentní regrese s umělými proměnnými (Karafiath 1988), CAR = součet
+#  2) ekvivalentní regrese s umělými proměnnými (Gelbach a kol. 2013), CAR = součet
 #     dummy -> F-test (car::linearHypothesis); kontrola výpočtu 1) a základ H2, H3
 #  3) SQ test (Gelbach, Helland & Klick 2013) – empirické kvantily reziduí
 #  4) pořadový test podle Corrada (1989) s Wilcoxonovou kalibrací – samostatně se
@@ -78,7 +78,7 @@ nasobek_rozptylu <- function(dny) {
   N <- length(dny)
   N + N^2 / L + sum(Rm_udalost - mean(Rm_odhad))^2 / sum((Rm_odhad - mean(Rm_odhad))^2)
 }
-# --- 2) Regrese s umělými proměnnými (Karafiath 1988) ----------------------------------
+# --- 2) Regrese s umělými proměnnými (Gelbach, Helland & Klick 2013) -------------------
 # Vzorek = odhadovací okno + všechny dny v oknech [−5,+5]; každý den události má
 # vlastní dummy (D = 1 jen v ten den). Koeficient dummy = AR toho dne a jeho
 # t-statistika = test z bodu 1. Alfa, beta a sigma zůstávají určené odhadovacím oknem.

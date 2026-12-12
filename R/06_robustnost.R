@@ -360,9 +360,9 @@ garch_car <- bind_rows(
   map_dfr(gm_norm, garch_test_rada, varianta = "GARCH-normální, do dne před oknem"),
   map_dfr(gm_norm, garch_test_rada, varianta = "GARCH-normální, do t = −6", info_posun = garch_info_daleko)
 ) |>
-  pridej_holm() |>
-  # Monte Carlo chyba p-hodnoty po Holmovi: násobitel p_holm/p krát chyba p
-  mutate(p_holm_mc_se = if_else(p_holm < 1, p_holm / p * p_mc_se, NA_real_))
+  pridej_holm()
+# Monte Carlo chyba (p_mc_se) patří jen k původní p-hodnotě. Pro p po Holmovi ji neuvádíme:
+# Holmova p je kumulativní maximum, takže její nejistota může pocházet z jiného testu v rodině.
 
 # Kontrola: průběžný odhad bere α a β z OLS, takže (kromě LS s AR(1)) musí mít stejný CAR
 kontrola_prub <- garch_car |> filter(varianta == "GARCH-t, průběžný odhad", rada != "LS") |>
@@ -385,10 +385,13 @@ write_csv(garch_car |> rename(CAR_GARCH = CAR), file.path(cesta_tabulky, "robust
 # --- E1: dvě výzkumné otázky ------------------------------------------------------------------------
 # Den před oznámením (6. 10.) unikla informace o podobě daně. Proto rozlišujeme:
 #   1) reakci na OZNÁMENÍ vzhledem k tomu, co trh věděl při předchozím závěru (informace do
-#      t = −1, okna [0] a [0,+1]) – to je plánovaný test z rodiny H1, resp. H2;
+#      t = −1, okna [0] a [0,+1]) – kombinace firem, události a oken z plánu (rodiny H1 a H2);
 #   2) reakci na CELOU SEKVENCI únik + oznámení (informace do t = −2, tj. 5. 10., okna od
 #      úniku [−1,0] a [−1,+1]). Doplňkově i [0] a [0,+1] s volatilitou známou před únikem.
-# Otázka 2 byla formulovaná až po výsledcích -> exploratorní, bez Holmovy korekce.
+# Co bylo v plánu (commit 0712943): okna [0], [0,+1], [−1,+1] a [−5,+5].
+# Co přibylo až po výsledcích: výklad okna [−1,+1] jako sekvence únik + oznámení, okno [−1,0],
+# informace do t = −2, Holmova korekce a povýšení GARCH na rozhodující inferenci.
+# Otázka 2 je proto exploratorní, bez Holmovy korekce.
 e1_unik <- map_dfr(gm_hlavni, garch_test_rada, varianta = "GARCH-t, do t = −2", info_posun = garch_info_unik,
                    u = ulohy |> filter(udalost == "E1") |> mutate(rodina = "exploratorní")) |>
   pridej_holm()
@@ -439,11 +442,20 @@ ex_ante <- testy05 |>
   # jako v 05: volatilita odhadnutá z méně než 20 dní (E0a) se jako podpora H1 nepočítá
   mutate(podporuje_H1 = podporuje_H1 & ex_ante_spolehlive)
 vse <- bind_rows(rob_car, ex_ante, garch_car, ls_testy, priloha) |>
-  # CAR se mezi modely liší: GARCH má vlastní α a β (odhad metodou maximální věrohodnosti)
-  mutate(model_CAR = case_when(str_detect(varianta, "konstantní rozptyl") ~ "AR(1)",
-                               varianta == "GARCH-t, průběžný odhad"      ~ "OLS (rozptyl GARCH)",
-                               str_detect(varianta, "GARCH")              ~ "GARCH", TRUE ~ "OLS"),
+  # CAR se mezi modely liší: GARCH má vlastní α a β (odhad metodou maximální věrohodnosti).
+  # LS má ve všech variantách GARCH i AR(1) složku (ma_ar1), kromě varianty „bez AR(1)“;
+  # průběžný odhad bere α a β z OLS a přeodhaduje jen rozptyl (u LS i AR(1)).
+  mutate(s_ar1 = ma_ar1(rada) & !str_detect(varianta, "bez AR\\(1\\)"),
+         model_CAR = case_when(
+           str_detect(varianta, "tržně očištěný")      ~ "tržně očištěný (α = 0, β = 1)",
+           str_detect(varianta, "konstantní rozptyl")  ~ "AR(1), konstantní rozptyl",
+           varianta == "GARCH-t, průběžný odhad" & s_ar1 ~ "OLS + AR(1) (rozptyl GARCH)",
+           varianta == "GARCH-t, průběžný odhad"       ~ "OLS (rozptyl GARCH)",
+           str_detect(varianta, "GARCH") & s_ar1       ~ "AR(1)-GARCH",
+           str_detect(varianta, "GARCH")               ~ "GARCH",
+           TRUE                                        ~ "OLS"),
          varianta = fct_inorder(varianta)) |>
+  select(-s_ar1) |>
   relocate(varianta, model_CAR, rada, udalost, t0, okno)
 write_csv(vse, file.path(cesta_tabulky, "robustnost_car.csv"))
 
@@ -452,7 +464,7 @@ nazev_rozhodujici <- "GARCH-t, do dne před oknem"
 zavery <- garch_car |>
   filter(varianta == nazev_rozhodujici, rodina %in% c("H1", "H2")) |>
   select(rodina, udalost, t0, rada, okno, smer, CAR_GARCH = CAR, sigma_predpoved, p_GARCH = p, p_metoda, p_mc_se,
-         p_GARCH_holm = p_holm, p_GARCH_holm_mc_se = p_holm_mc_se, zkresleno) |>
+         p_GARCH_holm = p_holm, zkresleno) |>
   left_join(testy05 |> select(rada, udalost, okno, CAR_OLS = CAR, p_OLS = p_t, p_OLS_holm = p_t_holm, p_SQ,
                               p_ex_ante = p_t_vol_ex_ante, p_ex_ante_holm = p_t_vol_ex_ante_holm, ex_ante_spolehlive,
                               p_ex_post = p_t_vol, p_ex_post_holm = p_t_vol_holm, zpravy_v_okne),
@@ -596,11 +608,17 @@ graf_varianty <- c(
   "GARCH-t, do dne před oknem" = "GARCH-t, informace do t = −1 (rozhodující)",
   "GARCH-t, do t = −6"         = "GARCH-t, informace do t = −6")
 stopifnot(all(names(graf_varianty) %in% vse$varianta))
+# Nespolehlivý odhad volatility ex ante (málo dní před událostí): počet dní se bere z testů 05
+malo_dni <- testy05 |>
+  filter(rada == "CEZ", udalost %in% c("E0a", "E0b", "E1", "E2"), !ex_ante_spolehlive) |>
+  distinct(udalost, n_dni_ex_ante)
+stopifnot(nrow(malo_dni) == 1)
+popis_malo_dni <- paste("odhad volatility jen z", malo_dni$n_dni_ex_ante, "dní")
 graf_data <- vse |>
   filter(rada == "CEZ", rodina == "H1", udalost %in% c("E0a", "E0b", "E1", "E2"), varianta %in% names(graf_varianty)) |>
-  mutate(zaver = case_when(str_detect(varianta, "ex ante") & udalost == "E0a" ~ "odhad volatility jen z 13 dní",
+  mutate(zaver = case_when(str_detect(varianta, "ex ante") & udalost %in% malo_dni$udalost ~ popis_malo_dni,
                            p_holm < alfa ~ "ano", TRUE ~ "ne"),
-         zaver = factor(zaver, levels = c("ano", "ne", "odhad volatility jen z 13 dní")),
+         zaver = factor(zaver, levels = c("ano", "ne", popis_malo_dni)),
          varianta = factor(varianta, levels = rev(names(graf_varianty)), labels = rev(graf_varianty)),
          okno  = factor(okno, levels = okna_rodin))
 graf <- graf_data |>

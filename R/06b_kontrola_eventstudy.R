@@ -39,7 +39,8 @@ udalosti_k <- udalosti |> filter(id %in% udalosti_hlavni) |> select(udalost = id
 
 # --- Vstupy pro balíček ---------------------------------------------------------------------------
 # Balíček počítá výnosy z cen, proto z našich vyčištěných log výnosů složíme index (start 100).
-# Stejně se zpracují i portfolia: výnos portfolia je u nás průměr (u LS rozdíl) log výnosů.
+# Stejně se zpracují i portfolia (02_cisteni.R): BANKY = log výnosu denně rovnoměrně váženého
+# portfolia, log((exp(KOMB) + exp(MONET)) / 2), tedy ne průměr log výnosů; LS = CEZ − BANKY.
 den_pred  <- min(kalendar) - 1
 na_index  <- \(r) 100 * exp(c(0, cumsum(r)))
 firmy_tbl <- map_dfr(rady_k, \(r) tibble(symbol = r, date = c(den_pred, kalendar), adjusted = na_index(vynosy[[r]])))
