@@ -3,7 +3,8 @@
 % Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com a pse.cz
 % Návrh poznámky: CAR v %, v závorce p po Holmovi (v každé variantě zvlášť). Konstantní rozptyl. Bankovní ETF
 %   (STOXX Europe 600 Banks) má rodinu H1 jen o 30 testech, p po Holmovi proto nejsou s ostatními variantami
-%   přímo srovnatelné. Rozdíl ČEZ - banky se u E3 netestuje (výsledky bank za 3. čtvrtletí).
+%   přímo srovnatelné. Při tržním očištění obou stran portfolia se tržní výnos vyruší. Rozdíl ČEZ - banky se u
+%   E3 netestuje (výsledky bank za 3. čtvrtletí).
 \providecommand{\titulektabulky}{}
 \begingroup\footnotesize%
 \begin{longtable}{lrrr}
@@ -30,7 +31,7 @@ Varianta & E1 & E2 & E3\\
 \hspace{1em}Okno 120 dní & \makecell[r]{$0{,}87$\\($1{,}000$)} & \makecell[r]{$-2{,}54$\\($1{,}000$)} & \makecell[r]{$0{,}22$\\($1{,}000$)}\\
 \hspace{1em}Okno rok 2021 & \makecell[r]{$0{,}32$\\($1{,}000$)} & \makecell[r]{$-2{,}83$\\($0{,}080$)} & \makecell[r]{$0{,}82$\\($1{,}000$)}\\
 \hspace{1em}Okno 2021, opravený STOXX & \makecell[r]{$0{,}32$\\($1{,}000$)} & \makecell[r]{$-2{,}83$\\($0{,}080$)} & \makecell[r]{$0{,}83$\\($1{,}000$)}\\
-\hspace{1em}Dimsonova úprava & \makecell[r]{$0{,}82$\\($1{,}000$)} & \makecell[r]{$-2{,}66$\\($0{,}499$)} & \makecell[r]{$0{,}39$\\($1{,}000$)}\\
+\hspace{1em}Trh v $t$ a $t-1$ & \makecell[r]{$0{,}82$\\($1{,}000$)} & \makecell[r]{$-2{,}66$\\($0{,}499$)} & \makecell[r]{$0{,}39$\\($1{,}000$)}\\
 \hspace{1em}Tržně očištěný ($\beta=1$) & \makecell[r]{$1{,}27$\\($1{,}000$)} & \makecell[r]{$-2{,}34$\\($1{,}000$)} & \makecell[r]{$-0{,}30$\\($1{,}000$)}\\
 \addlinespace[0.3em]
 \multicolumn{4}{l}{\textbf{Portfolio bank, okno $[0,+1]$}}\\
@@ -41,7 +42,7 @@ Varianta & E1 & E2 & E3\\
 \hspace{1em}Okno 120 dní & \makecell[r]{$0{,}14$\\($1{,}000$)} & \makecell[r]{$-0{,}65$\\($1{,}000$)} & \makecell[r]{$1{,}42$\\($1{,}000$)}\\
 \hspace{1em}Okno rok 2021 & \makecell[r]{$-0{,}64$\\($1{,}000$)} & \makecell[r]{$-0{,}93$\\($1{,}000$)} & \makecell[r]{$2{,}07$\\($1{,}000$)}\\
 \hspace{1em}Okno 2021, opravený STOXX & \makecell[r]{$-0{,}65$\\($1{,}000$)} & \makecell[r]{$-0{,}93$\\($1{,}000$)} & \makecell[r]{$2{,}07$\\($1{,}000$)}\\
-\hspace{1em}Dimsonova úprava & \makecell[r]{$0{,}16$\\($1{,}000$)} & \makecell[r]{$-0{,}75$\\($1{,}000$)} & \makecell[r]{$1{,}35$\\($1{,}000$)}\\
+\hspace{1em}Trh v $t$ a $t-1$ & \makecell[r]{$0{,}16$\\($1{,}000$)} & \makecell[r]{$-0{,}75$\\($1{,}000$)} & \makecell[r]{$1{,}35$\\($1{,}000$)}\\
 \hspace{1em}Tržně očištěný ($\beta=1$) & \makecell[r]{$0{,}70$\\($1{,}000$)} & \makecell[r]{$-0{,}50$\\($1{,}000$)} & \makecell[r]{$0{,}85$\\($1{,}000$)}\\
 \addlinespace[0.3em]
 \multicolumn{4}{l}{\textbf{ČEZ $-$ banky, okno $[0]$}}\\
@@ -51,7 +52,7 @@ Varianta & E1 & E2 & E3\\
 \hspace{1em}Okno 120 dní & \makecell[r]{$-6{,}95$\\($<0{,}001$)} & \makecell[r]{$-1{,}79$\\($0{,}432$)} & –\\
 \hspace{1em}Okno rok 2021 & \makecell[r]{$-6{,}43$\\($<0{,}001$)} & \makecell[r]{$-1{,}46$\\($0{,}459$)} & –\\
 \hspace{1em}Okno 2021, opravený STOXX & \makecell[r]{$-6{,}43$\\($<0{,}001$)} & \makecell[r]{$-1{,}46$\\($0{,}459$)} & –\\
-\hspace{1em}Dimsonova úprava & \makecell[r]{$-6{,}88$\\($<0{,}001$)} & \makecell[r]{$-1{,}65$\\($0{,}386$)} & –\\
+\hspace{1em}Trh v $t$ a $t-1$ & \makecell[r]{$-6{,}88$\\($<0{,}001$)} & \makecell[r]{$-1{,}65$\\($0{,}386$)} & –\\
 \hspace{1em}Tržně očištěný ($\beta=1$) & \makecell[r]{$-6{,}45$\\($<0{,}001$)} & \makecell[r]{$-1{,}43$\\($0{,}489$)} & –\\
 \hspace{1em}AR(1), konstantní rozptyl & \makecell[r]{$-7{,}95$\\($<0{,}001$)} & \makecell[r]{$-1{,}39$\\($0{,}527$)} & –\\
 \addlinespace[0.3em]
@@ -62,7 +63,7 @@ Varianta & E1 & E2 & E3\\
 \hspace{1em}Okno 120 dní & \makecell[r]{$-10{,}87$\\($<0{,}001$)} & \makecell[r]{$1{,}59$\\($0{,}437$)} & –\\
 \hspace{1em}Okno rok 2021 & \makecell[r]{$-10{,}06$\\($<0{,}001$)} & \makecell[r]{$2{,}00$\\($0{,}459$)} & –\\
 \hspace{1em}Okno 2021, opravený STOXX & \makecell[r]{$-10{,}06$\\($<0{,}001$)} & \makecell[r]{$2{,}00$\\($0{,}459$)} & –\\
-\hspace{1em}Dimsonova úprava & \makecell[r]{$-10{,}80$\\($<0{,}001$)} & \makecell[r]{$1{,}76$\\($0{,}386$)} & –\\
+\hspace{1em}Trh v $t$ a $t-1$ & \makecell[r]{$-10{,}80$\\($<0{,}001$)} & \makecell[r]{$1{,}76$\\($0{,}386$)} & –\\
 \hspace{1em}Tržně očištěný ($\beta=1$) & \makecell[r]{$-10{,}04$\\($<0{,}001$)} & \makecell[r]{$2{,}11$\\($0{,}489$)} & –\\
 \hspace{1em}AR(1), konstantní rozptyl & \makecell[r]{$-11{,}97$\\($<0{,}001$)} & \makecell[r]{$2{,}11$\\($0{,}527$)} & –\\*
 \end{longtable}%

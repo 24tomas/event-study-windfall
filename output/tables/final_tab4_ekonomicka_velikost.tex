@@ -1,13 +1,16 @@
 % Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
 % Návrh titulku: Odhadovaná abnormální změna tržní kapitalizace (v mld. Kč)
 % Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com a výročních finančních zpráv ČEZ, KB a Monety za rok 2022
-% Návrh poznámky: Bodové odhady z tržního modelu (OLS), o statistické významnosti nevypovídají. Hodnoty za
-%   jednotlivé události nelze sčítat. Křížek označuje zkreslené okno. Skutečná změna kapitalizace ČEZ u E0a [0]
-%   byla -68,9 mld. Kč.
-\begingroup\small%
+% Návrh poznámky: Odhady z tržního modelu (OLS). U bank sčítáme částky za KB a Monetu v Kč. V portfoliu bank v
+%   tabulce hlavních výsledků mají obě akcie stejnou váhu. Tabulka neuvádí statistickou významnost. Částky za
+%   různé události nelze sčítat. Křížek označuje zkreslené okno. Skutečná změna kapitalizace ČEZ u E0a [0] byla
+%   -68,9 mld. Kč.
+\begingroup\small\setlength{\tabcolsep}{11pt}\catcode`\-=12\relax%
 \begin{tabular}{lrrrr}
 \toprule
-Událost & \makecell[c]{ČEZ\\$[0]$} & \makecell[c]{ČEZ\\$[0,+1]$} & \makecell[c]{KB + Moneta\\$[0]$} & \makecell[c]{KB + Moneta\\$[0,+1]$}\\
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{ČEZ} & \multicolumn{2}{c}{KB + Moneta} \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+Událost & $[0]$ & $[0,+1]$ & $[0]$ & $[0,+1]$\\
 \midrule
 E0a & $-71{,}7$ & $-49{,}2$\rlap{$^{\dagger}$} & $1{,}0$ & $4{,}4$\\
 E0b & $-42{,}3$ & $-42{,}9$ & $-1{,}6$ & $-0{,}5$\\

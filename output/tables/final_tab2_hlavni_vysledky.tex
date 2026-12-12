@@ -1,46 +1,45 @@
 % Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
-% Návrh titulku: Abnormální výnosy kolem hlavních událostí a testy hypotéz H1 a H2
+% Návrh titulku: Abnormální výnosy kolem hlavních událostí a testy H1 a H2
 % Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
-% Návrh poznámky: O závěru rozhoduje p GARCH-t po Holmovi (informace do dne před oknem, u rozdílu ČEZ - banky s
-%   AR(1) složkou). p po Holmovi: korekce v rámci rodiny testů (H1 40 testů, H2 4 testy), zvlášť pro každý
-%   model. V okně [0] je CAR roven AR. CAR jsou logaritmické. Zkreslená okna: E0a [0, +1] valná hromada ČEZ, E2
-%   obrat stanoviska vlády 19. 10. 2022, E3 u bank výsledky KB a Erste. KB a Moneta u E2 a E3 a události E0c
-%   jsou v příloze.
-\begingroup\footnotesize\setlength{\tabcolsep}{4pt}%
-\begin{tabular}{lllrrrrrc}
+% Návrh poznámky: Výnosy jsou logaritmické. Data jsou z roku 2022. Holmovu korekci provádíme zvlášť pro každý
+%   model a rodinu (H1 má 40 testů, H2 má 4). Tučně značíme p < 0,05. Pro závěry používáme GARCH-t s
+%   informacemi do dne před oknem, u H2 se složkou AR(1). Křížek označuje souběžnou zprávu (E0a valná hromada
+%   ČEZ, E2 obrat vlády, E3 výsledky bank).
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}\catcode`\-=12\relax%
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Událost & Řada & Okno & \makecell[c]{CAR\\OLS\\(\%)} & \makecell[c]{CAR\\GARCH-t\\(\%)} & \makecell[c]{$p$\\OLS\\Holm} & \makecell[c]{$p$\\GARCH-t\\bez korekce} & \makecell[c]{$p$\\GARCH-t\\Holm} & \makecell[c]{Zkres.\\okno}\\
+\multicolumn{2}{c}{ } & \multicolumn{4}{c}{Den události $[0]$} & \multicolumn{4}{c}{Dva obchodní dny $[0,+1]$} \\
+\cmidrule(l{3pt}r{3pt}){3-6} \cmidrule(l{3pt}r{3pt}){7-10}
+\multicolumn{2}{c}{ } & \multicolumn{2}{c}{OLS} & \multicolumn{2}{c}{GARCH-t} & \multicolumn{2}{c}{OLS} & \multicolumn{2}{c}{GARCH-t} \\
+\cmidrule(l{3pt}r{3pt}){3-4} \cmidrule(l{3pt}r{3pt}){5-6} \cmidrule(l{3pt}r{3pt}){7-8} \cmidrule(l{3pt}r{3pt}){9-10}
+ID & $t=0$ & AR (\%) & $p$ Holm & AR (\%) & $p$ Holm & CAR (\%) & $p$ Holm & CAR (\%) & $p$ Holm\\
 \midrule
 \addlinespace[0.3em]
-\multicolumn{9}{l}{\textbf{ČEZ (H1)}}\\
-\hspace{1em}E0a & ČEZ & $[0]$ & $-12{,}01$ & $-11{,}90$ & $<0{,}001$ & $<0{,}001$ & $0{,}001$ & ne\\
-\hspace{1em}E0a & ČEZ & $[0,+1]$ & $-8{,}05$ & $-7{,}85$ & $<0{,}001$ & $0{,}002$ & $0{,}080$ & ano\\
-\hspace{1em}E0b & ČEZ & $[0]$ & $-7{,}46$ & $-7{,}38$ & $<0{,}001$ & $0{,}007$ & $0{,}275$ & ne\\
-\hspace{1em}E0b & ČEZ & $[0,+1]$ & $-7{,}55$ & $-7{,}41$ & $<0{,}001$ & $0{,}028$ & $0{,}999$ & ne\\
-\hspace{1em}E1 & ČEZ & $[0]$ & $-6{,}08$ & $-6{,}06$ & $<0{,}001$ & $0{,}103$ & $1{,}000$ & ne\\
-\hspace{1em}E1 & ČEZ & $[0,+1]$ & $-10{,}70$ & $-10{,}62$ & $<0{,}001$ & $0{,}051$ & $1{,}000$ & ne\\
-\hspace{1em}E2 & ČEZ & $[0]$ & $-4{,}30$ & $-4{,}25$ & $0{,}018$ & $0{,}025$ & $0{,}936$ & ano\\
-\hspace{1em}E2 & ČEZ & $[0,+1]$ & $1{,}00$ & $1{,}15$ & $1{,}000$ & $0{,}543$ & $1{,}000$ & ano\\
-\hspace{1em}E3 & ČEZ & $[0]$ & $-0{,}45$ & $-0{,}28$ & $1{,}000$ & $0{,}715$ & $1{,}000$ & ne\\
-\hspace{1em}E3 & ČEZ & $[0,+1]$ & $-1{,}94$ & $-1{,}67$ & $1{,}000$ & $0{,}173$ & $1{,}000$ & ne\\
+\multicolumn{10}{l}{\textbf{ČEZ (H1)}}\\
+\hspace{1em}E0a & 27. 6. & $-12{,}01$ & {\boldmath $<0{,}001$} & $-11{,}90$ & {\boldmath $0{,}001$} & $-8{,}05$\rlap{$^{\dagger}$} & {\boldmath $<0{,}001$} & $-7{,}85$\rlap{$^{\dagger}$} & $0{,}080$\\
+\hspace{1em}E0b & 1. 8. & $-7{,}46$ & {\boldmath $<0{,}001$} & $-7{,}38$ & $0{,}275$ & $-7{,}55$ & {\boldmath $<0{,}001$} & $-7{,}41$ & $0{,}999$\\
+\hspace{1em}E1 & 7. 10. & $-6{,}08$ & {\boldmath $<0{,}001$} & $-6{,}06$ & $1{,}000$ & $-10{,}70$ & {\boldmath $<0{,}001$} & $-10{,}62$ & $1{,}000$\\
+\hspace{1em}E2 & 19. 10. & $-4{,}30$\rlap{$^{\dagger}$} & {\boldmath $0{,}018$} & $-4{,}25$\rlap{$^{\dagger}$} & $0{,}936$ & $1{,}00$\rlap{$^{\dagger}$} & $1{,}000$ & $1{,}15$\rlap{$^{\dagger}$} & $1{,}000$\\
+\hspace{1em}E3 & 4. 11. & $-0{,}45$ & $1{,}000$ & $-0{,}28$ & $1{,}000$ & $-1{,}94$ & $1{,}000$ & $-1{,}67$ & $1{,}000$\\
 \addlinespace[0.3em]
-\multicolumn{9}{l}{\textbf{Banky (H1)}}\\
-\hspace{1em}E1 & Portfolio bank & $[0]$ & $0{,}73$ & $0{,}41$ & $1{,}000$ & $0{,}632$ & $1{,}000$ & ne\\
-\hspace{1em}E1 & Portfolio bank & $[0,+1]$ & $-0{,}07$ & $-0{,}52$ & $1{,}000$ & $0{,}638$ & $1{,}000$ & ne\\
-\hspace{1em}E2 & Portfolio bank & $[0]$ & $-2{,}63$ & $-2{,}78$ & $0{,}547$ & $0{,}203$ & $1{,}000$ & ano\\
-\hspace{1em}E2 & Portfolio bank & $[0,+1]$ & $-0{,}78$ & $-0{,}89$ & $1{,}000$ & $0{,}637$ & $1{,}000$ & ano\\
-\hspace{1em}E3 & Portfolio bank & $[0]$ & $0{,}29$ & $0{,}72$ & $1{,}000$ & $0{,}279$ & $1{,}000$ & ano\\
-\hspace{1em}E3 & Portfolio bank & $[0,+1]$ & $1{,}47$ & $1{,}95$ & $1{,}000$ & $0{,}090$ & $1{,}000$ & ano\\
-\hspace{1em}E1 & KB & $[0]$ & $1{,}55$ & $1{,}09$ & $1{,}000$ & $0{,}251$ & $1{,}000$ & ne\\
-\hspace{1em}E1 & KB & $[0,+1]$ & $2{,}15$ & $1{,}53$ & $1{,}000$ & $0{,}291$ & $1{,}000$ & ne\\
-\hspace{1em}E1 & Moneta & $[0]$ & $-0{,}07$ & $-0{,}09$ & $1{,}000$ & $0{,}920$ & $1{,}000$ & ne\\
-\hspace{1em}E1 & Moneta & $[0,+1]$ & $-2{,}29$ & $-2{,}29$ & $1{,}000$ & $0{,}121$ & $1{,}000$ & ne\\
+\multicolumn{10}{l}{\textbf{Portfolio bank (H1)}}\\
+\hspace{1em}E1 & 7. 10. & $0{,}73$ & $1{,}000$ & $0{,}41$ & $1{,}000$ & $-0{,}07$ & $1{,}000$ & $-0{,}52$ & $1{,}000$\\
+\hspace{1em}E2 & 19. 10. & $-2{,}63$\rlap{$^{\dagger}$} & $0{,}547$ & $-2{,}78$\rlap{$^{\dagger}$} & $1{,}000$ & $-0{,}78$\rlap{$^{\dagger}$} & $1{,}000$ & $-0{,}89$\rlap{$^{\dagger}$} & $1{,}000$\\
+\hspace{1em}E3 & 4. 11. & $0{,}29$\rlap{$^{\dagger}$} & $1{,}000$ & $0{,}72$\rlap{$^{\dagger}$} & $1{,}000$ & $1{,}47$\rlap{$^{\dagger}$} & $1{,}000$ & $1{,}95$\rlap{$^{\dagger}$} & $1{,}000$\\
 \addlinespace[0.3em]
-\multicolumn{9}{l}{\textbf{Rozdíl ČEZ $-$ banky (H2)}}\\
-\hspace{1em}E1 & ČEZ $-$ banky & $[0]$ & $-6{,}82$ & $-7{,}24$ & $<0{,}001$ & $0{,}123$ & $0{,}370$ & ne\\
-\hspace{1em}E1 & ČEZ $-$ banky & $[0,+1]$ & $-10{,}63$ & $-10{,}99$ & $<0{,}001$ & $0{,}085$ & $0{,}339$ & ne\\
-\hspace{1em}E2 & ČEZ $-$ banky & $[0]$ & $-1{,}68$ & $-1{,}37$ & $0{,}373$ & $0{,}280$ & $0{,}459$ & ano\\
-\hspace{1em}E2 & ČEZ $-$ banky & $[0,+1]$ & $1{,}78$ & $2{,}13$ & $0{,}373$ & $0{,}229$ & $0{,}459$ & ano\\
+\multicolumn{10}{l}{\textbf{Komerční banka (H1)}}\\
+\hspace{1em}E1 & 7. 10. & $1{,}55$ & $1{,}000$ & $1{,}09$ & $1{,}000$ & $2{,}15$ & $1{,}000$ & $1{,}53$ & $1{,}000$\\
+\hspace{1em}E2 & 19. 10. & $-2{,}83$\rlap{$^{\dagger}$} & $1{,}000$ & $-3{,}04$\rlap{$^{\dagger}$} & $1{,}000$ & $0{,}45$\rlap{$^{\dagger}$} & $1{,}000$ & $0{,}33$\rlap{$^{\dagger}$} & $1{,}000$\\
+\hspace{1em}E3 & 4. 11. & $-1{,}28$\rlap{$^{\dagger}$} & $1{,}000$ & $-0{,}60$\rlap{$^{\dagger}$} & $1{,}000$ & $-0{,}27$\rlap{$^{\dagger}$} & $1{,}000$ & $0{,}53$\rlap{$^{\dagger}$} & $1{,}000$\\
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{Moneta (H1)}}\\
+\hspace{1em}E1 & 7. 10. & $-0{,}07$ & $1{,}000$ & $-0{,}09$ & $1{,}000$ & $-2{,}29$ & $1{,}000$ & $-2{,}29$ & $1{,}000$\\
+\hspace{1em}E2 & 19. 10. & $-2{,}42$\rlap{$^{\dagger}$} & $0{,}528$ & $-2{,}40$\rlap{$^{\dagger}$} & $1{,}000$ & $-2{,}01$\rlap{$^{\dagger}$} & $1{,}000$ & $-1{,}95$\rlap{$^{\dagger}$} & $1{,}000$\\
+\hspace{1em}E3 & 4. 11. & $1{,}86$\rlap{$^{\dagger}$} & $1{,}000$ & $1{,}98$\rlap{$^{\dagger}$} & $1{,}000$ & $3{,}20$\rlap{$^{\dagger}$} & $0{,}760$ & $3{,}38$\rlap{$^{\dagger}$} & $1{,}000$\\
+\addlinespace[0.3em]
+\multicolumn{10}{l}{\textbf{ČEZ $-$ portfolio bank (H2)}}\\
+\hspace{1em}E1 & 7. 10. & $-6{,}82$ & {\boldmath $<0{,}001$} & $-7{,}24$ & $0{,}370$ & $-10{,}63$ & {\boldmath $<0{,}001$} & $-10{,}99$ & $0{,}339$\\
+\hspace{1em}E2 & 19. 10. & $-1{,}68$\rlap{$^{\dagger}$} & $0{,}373$ & $-1{,}37$\rlap{$^{\dagger}$} & $0{,}459$ & $1{,}78$\rlap{$^{\dagger}$} & $0{,}373$ & $2{,}13$\rlap{$^{\dagger}$} & $0{,}459$\\
 \bottomrule
 \end{tabular}%
 \endgroup

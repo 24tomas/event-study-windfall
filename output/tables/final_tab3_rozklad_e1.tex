@@ -1,13 +1,15 @@
 % Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
-% Návrh titulku: Rozklad reakce na oznámení daně (E1) po dnech (v \%)
+% Návrh titulku: Denní a kumulované abnormální výnosy kolem oznámení daně (E1)
 % Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
-% Návrh poznámky: Tržní model (OLS). Dne 6. 10. 2022 unikla informace o podobě daně; 7. 10. je první obchodní
-%   den po oznámení MF (6. 10. v 17:47, po uzávěrce). Okna od úniku obsahují i nařízení EU 2022/1854 a jsou
-%   exploratorní.
-\begingroup\small%
+% Návrh poznámky: Tržní model (OLS). Dne 6. 10. 2022 unikly parametry daně a Rada EU přijala nařízení EU
+%   2022/1854. První obchodní den po oficiálním oznámení byl 7. 10. Pro 10. 10. nemáme doloženou novou zprávu o
+%   dani. Okna od úniku jsou exploratorní. Součty vycházejí z nezaokrouhlených výnosů.
+\begingroup\small\catcode`\-=12\relax%
 \begin{tabular}{lrrrrrr}
 \toprule
-Řada & \makecell[c]{AR 6. 10.\\$t=-1$\\(únik)} & \makecell[c]{AR 7. 10.\\$t=0$\\(po oznámení)} & \makecell[c]{AR 10. 10.\\$t=+1$} & \makecell[c]{CAR\\$[-1,0]$} & \makecell[c]{CAR\\$[0,+1]$} & \makecell[c]{CAR\\$[-1,+1]$}\\
+\multicolumn{1}{c}{ } & \multicolumn{3}{c}{Denní AR (\%)} & \multicolumn{3}{c}{Kumulované CAR (\%)} \\
+\cmidrule(l{3pt}r{3pt}){2-4} \cmidrule(l{3pt}r{3pt}){5-7}
+Řada & \makecell[c]{6. 10.\\$t=-1$} & \makecell[c]{7. 10.\\$t=0$} & \makecell[c]{10. 10.\\$t=+1$} & $[-1,0]$ & $[0,+1]$ & $[-1,+1]$\\
 \midrule
 ČEZ & $5{,}50$ & $-6{,}08$ & $-4{,}62$ & $-0{,}58$ & $-10{,}70$ & $-5{,}20$\\
 KB & $-0{,}03$ & $1{,}55$ & $0{,}60$ & $1{,}52$ & $2{,}15$ & $2{,}12$\\

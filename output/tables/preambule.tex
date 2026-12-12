@@ -6,13 +6,14 @@
 \usepackage{longtable}   % dlouhé tabulky v příloze
 \usepackage{graphicx}    % grafy final_*.pdf
 % Nepovinné: \usepackage{threeparttable} pro poznámky pod tabulkou. Tabulky samy nepoužívají multirow, xcolor ani tabularx.
+% Čísla jsou zarovnaná vpravo. Tabulka 2 zvýrazňuje významné p-hodnoty tučně.
 
 % Titulek dlouhých tabulek (longtable) musí být uvnitř prostředí, proto se předává tímto makrem.
 \newcommand{\titulektabulky}{}
 
 % --- Příklad: běžná tabulka ---
 % \begin{table}[htbp]\centering
-%   \caption{Rozklad reakce na oznámení daně (E1) po dnech (v \%)}\label{tab:rozklad}
+%   \caption{Denní a kumulované abnormální výnosy kolem oznámení daně (E1)}\label{tab:rozklad}
 %   \input{tables/final_tab3_rozklad_e1.tex}
 %   \par\smallskip\footnotesize Zdroj: ...
 % \end{table}

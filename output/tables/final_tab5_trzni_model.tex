@@ -1,0 +1,23 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Odhady tržního modelu a diagnostika reziduí
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Odhadovací okno 4. 5. 2021 – 29. 4. 2022 (250 dní), trh STOXX Europe 600. Alfa je denní,
+%   sigma je směrodatná odchylka reziduí. U beta testujeme nulovou hodnotu s klasickou chybou OLS.
+%   Durbin-Watson a Ljung-Box testují autokorelaci (1. řád, resp. až 10. řád). Breusch-Pagan testuje
+%   homoskedasticitu, ARCH LM absenci ARCH efektů (5 zpoždění) a Jarque-Bera normalitu. Na hladině 5 % zamítáme
+%   normalitu u všech řad. Nepřítomnost ARCH efektů zamítáme pro řady ČEZ, KB, Portfolio bank, ČEZ $-$ banky.
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\catcode`\-=12\relax%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{5}{c}{Tržní model} & \multicolumn{5}{c}{Testy reziduí ($p$-hodnoty)} \\
+\cmidrule(l{3pt}r{3pt}){2-6} \cmidrule(l{3pt}r{3pt}){7-11}
+Řada & $\alpha$ (\%) & $\beta$ & $t(\beta)$ & $R^2$ & $\sigma$ (\%) & \makecell[c]{Durbin-\\Watson} & \makecell[c]{Ljung-\\Box} & \makecell[c]{Breusch-\\Pagan} & \makecell[c]{ARCH\\LM} & \makecell[c]{Jarque-\\Bera}\\
+\midrule
+ČEZ & $0{,}232$ & $0{,}43$ & $5{,}75$ & $0{,}12$ & $1{,}22$ & $0{,}270$ & $0{,}426$ & $0{,}023$ & $<0{,}001$ & $<0{,}001$\\
+KB & $0{,}089$ & $1{,}01$ & $9{,}97$ & $0{,}29$ & $1{,}65$ & $0{,}458$ & $0{,}083$ & $0{,}012$ & $<0{,}001$ & $<0{,}001$\\
+Moneta & $0{,}082$ & $0{,}24$ & $3{,}99$ & $0{,}06$ & $0{,}99$ & $0{,}753$ & $0{,}542$ & $0{,}042$ & $0{,}716$ & $<0{,}001$\\
+Portfolio bank & $0{,}090$ & $0{,}62$ & $9{,}33$ & $0{,}26$ & $1{,}09$ & $0{,}265$ & $0{,}053$ & $0{,}006$ & $0{,}005$ & $<0{,}001$\\
+ČEZ $-$ banky & $0{,}142$ & $-0{,}19$ & $-2{,}49$ & $0{,}02$ & $1{,}26$ & $0{,}004$ & $0{,}197$ & $0{,}323$ & $<0{,}001$ & $<0{,}001$\\
+\bottomrule
+\end{tabular}%
+\endgroup
