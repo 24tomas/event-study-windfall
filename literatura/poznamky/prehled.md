@@ -1,14 +1,14 @@
 # Literatura k české windfall tax 2022
 
-Kontrola k 13. 12. 2026 pro verzi e1c8459. Zpracováno 93 poznámek a 339 dílčích položek. Všech 21 souborů z místní složky představuje 20 pramenů. Obě verze studie Chronopoulose jsou v jedné poznámce. [Bibliografie](../../prace/literatura.bib) má 88 aktivních položek. Dalších 5 odkazů zatím nelze zařadit.
+Kontrola k 13. 12. 2026 pro verzi e1c8459. Zpracováno 94 poznámek a 342 dílčích položek. Všech 21 souborů z místní složky představuje 20 pramenů. Obě verze studie Chronopoulose jsou v jedné poznámce. [Bibliografie](../../prace/literatura.bib) má 89 aktivních položek. Dalších 5 odkazů zatím nelze zařadit.
 
 **Jak číst tabulky** · O a C označují řádky v [OSNOVA.md](../../OSNOVA.md) a [CLAUDE.md](../../CLAUDE.md). Opakovaná tvrzení jsou sloučená. Klíče odkazují na poznámky se zdrojem, konkrétním využitím a případným srovnáním. Rok v klíči je pracovní identifikátor. Písmena v citacích při shodě autora a roku určí Biber podle skutečně citovaných položek.
 
 | Stav | Počet | Význam |
 |---|---:|---|
-| ověřeno | 291 | Doloženo na označené straně, v tabulce, v rovnici nebo v konkrétní části webu či abstraktu. |
-| v PDF není | 34 | Ověřený pramen takový závěr nepodporuje nebo jde o vlastní rozšíření. U webů platí pro dostupné znění. |
-| zdroj chybí | 14 | Chybí plný text, konkrétní verze nebo doklad k detailu. Lze citovat pouze ověřenou část. |
+| ověřeno | 294 | Doloženo na označené straně, v tabulce, v rovnici nebo v konkrétní části webu či abstraktu. |
+| v PDF není | 35 | Ověřený pramen takový závěr nepodporuje nebo jde o vlastní rozšíření. U webů platí pro dostupné znění. |
+| zdroj chybí | 13 | Chybí plný text, konkrétní verze nebo doklad k detailu. Lze citovat pouze ověřenou část. |
 
 Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od první stránky daného souboru. U nepaginovaného webu odkazuj na oddíl nebo odstavec. Údaje z abstraktu neoznačuj číslem první strany časopisu. Výsledky vlastní analýzy dokládej odkazem na její tabulky a data. Literaturu cituj jen u toho, co obsahuje.
 
@@ -20,14 +20,14 @@ Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od prvn
 | 3 | [Harmonogram PSE](pse_2020.md), [změna od roku 2020](tomanek_2021.md), [anketa](ct_2022a.md), [rozhovor](ct_2022b.md), [MF v 18:15](mf_2022.md), [říjnové parametry](mf_2022b.md), [koalice](ctk_2022b.md), [obrat](patria_2022.md), [hlasování](psp_2022b.md). |
 | 4 | [Kalendář](pse_2026.md), [Yahoo](yahoo_bez_roku.md), [STOXX](investing_bez_roku.md), [PX](pse_bez_roku.md), [KB](kb_2021.md) a [ex-den](fio_bez_roku.md). |
 | 5 | [MacKinlay](mackinlay_1997.md), [Gelbach et al.](gelbach_2013.md), [Bollerslev 1986](bollerslev_1986.md), [Bollerslev 1987](bollerslev_1987.md), [Holm](holm_1979.md). |
-| 6 | [Ráno](hadrousek_2022.md) a [večer](raska_2022.md) 6. 10. a [10. 10.](fio_2022.md). Počty vydaných akcií ve zprávách za 2022 [ČEZ](cez_2023.md), [KB](kb_2023.md) a [Moneta](moneta_2023.md). |
+| 6 | [Ráno](hadrousek_2022.md) a [večer](raska_2022.md) 6. 10. a [ranní přehled](fio_2022f.md) a [večerní report](fio_2022.md) z 10. 10. Počty vydaných akcií ve zprávách za 2022 [ČEZ](cez_2023.md), [KB](kb_2023.md) a [Moneta](moneta_2023.md). |
 | 7 | [Brown a Warner](brown_1985.md), [Boehmer et al.](boehmer_1991.md), [Dimson](dimson_1979.md). Zářijové zprávy jsou uvedené níže. |
 | 8–9 | [Uvírová](uvirova_2024.md) a H3, [Seeuws](seeuws_2025.md) a E3, [De Vito et al.](devito_2023.md) a E1. U [Allee et al.](allee_2024.md) opatrně s agregací. [Martins](martins_2025.md) jen z abstraktu. |
 
 ## Co při psaní nepřevzít bez upřesnění
 
 - **E2b a E4a.** [Stenozáznam PSP](psp_2022c.md) odděluje jednání 25. 10. od seance a rozeslání návrhů 26. 10. [Těsnopisecká zpráva Senátu](senat_2022.md) dokládá hlasování na konci prvního dne schůze. Čas 17:48 označuje přerušení. Datum 25. 11. v [historii PSP](psp_2022.md) nepoužívej jako okamžik hlasování v Senátu.
-- **Příčina pohybu.** [Report k 10. 10.](fio_2022.md) a [pozdější komentář](sustr_2022b.md) dokládají vývoj a interpretaci. Samostatnou novou daňovou informaci a její vliv na výnos v tento den nelze doložit. U Monety lze citovat [report z 28. 6.](fio_2022e.md), neprokazuje však příčinu růstu.
+- **Příčina pohybu.** [Ranní přehled z 10. 10.](fio_2022f.md), s. 2, vykládá páteční obrat jako nepotvrzení spekulace o vynechání ČEZ. [Večerní report k 10. 10.](fio_2022.md) a [pozdější komentář](sustr_2022b.md) dokládají vývoj a interpretaci. Samostatnou novou daňovou informaci a její vliv na výnos v tento den nelze doložit. U Monety lze citovat [report z 28. 6.](fio_2022e.md), neprokazuje však příčinu růstu.
 - **České srovnání.** Týdenní ceny KB u Uvírové nejsou AR. U Seeuwse citovat tab. 5.5 panel A, odlišit t-test od Wilcoxona a vlastní průměr CAR od portfolia. Délku české daně doložit z MF. [Vedoucí](slintakova_2024.md) a [oponent](havlik_2024.md) formulují metodickou připomínku každý jinak.
 - **Mezinárodní srovnání.** U Allee et al. je před časovým součtem faktor 1/T a denní výnos není přesně definován. Britské číslo není prokázaný protějšek českého součtu. V Itálii brát přibližné CAR ze s. 6 rukopisu, nikoli průměr prostého sloupce Returns. V Austrálii má přednost dvojice tabulek před rozpornou větou pod nimi.
 - **Vlastní odvození.** Rozvinutý konečný rozptyl CAR, přesná implementace více dní u SQ, rozhodnutí o rodinách a způsob české simulace mají vlastní popis v metodice. V literatuře je doložen princip. Doporučených 25 událostí z dánského vzorku není univerzální mez.
@@ -50,7 +50,7 @@ Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od prvn
 
 **Nepřiložené práce a omezeně dostupné prameny** · [martins2025](martins_2025.md), [trojak2024](trojak_2024.md), [bednarikova2026](bednarikova_2026.md), [karafiath1988](karafiath_1988.md), [arlt_bez_roku](arlt_bez_roku.md), [prednasky_bez_roku](prednasky_bez_roku.md), [bloombergtax_2022](bloombergtax_2022.md), [fio_2022d](fio_2022d.md), [ctk_2022e](ctk_2022e.md).
 
-**Daň, legislativa a dobové zprávy** · [mf2022](mf_2022.md), [mf2022b](mf_2022b.md), [raska2022](raska_2022.md), [hadrousek2022](hadrousek_2022.md), [fio2022](fio_2022.md), [ct2022a](ct_2022a.md), [ct2022b](ct_2022b.md), [vesely2022](vesely_2022.md), [ctk2022a](ctk_2022a.md), [ct2022c](ct_2022c.md), [ctk2022b](ctk_2022b.md), [patria2022](patria_2022.md), [psp2022](psp_2022.md), [fio2022b](fio_2022b.md), [psp2022b](psp_2022b.md), [senat2022](senat_2022.md), [ctk2022c](ctk_2022c.md), [fiala2022](fiala_2022.md), [rada2022](rada_2022.md), [rada2022b](rada_2022b.md), [psp2022c](psp_2022c.md).
+**Daň, legislativa a dobové zprávy** · [mf2022](mf_2022.md), [mf2022b](mf_2022b.md), [raska2022](raska_2022.md), [hadrousek2022](hadrousek_2022.md), [fio2022](fio_2022.md), [fio2022f](fio_2022f.md), [ct2022a](ct_2022a.md), [ct2022b](ct_2022b.md), [vesely2022](vesely_2022.md), [ctk2022a](ctk_2022a.md), [ct2022c](ct_2022c.md), [ctk2022b](ctk_2022b.md), [patria2022](patria_2022.md), [psp2022](psp_2022.md), [fio2022b](fio_2022b.md), [psp2022b](psp_2022b.md), [senat2022](senat_2022.md), [ctk2022c](ctk_2022c.md), [fiala2022](fiala_2022.md), [rada2022](rada_2022.md), [rada2022b](rada_2022b.md), [psp2022c](psp_2022c.md).
 
 **Data a kontext** · [pse2020](pse_2020.md), [tomanek2021](tomanek_2021.md), [pse2026](pse_2026.md), [pse_bez_roku](pse_bez_roku.md), [yahoo_bez_roku](yahoo_bez_roku.md), [investing_bez_roku](investing_bez_roku.md), [cez2023](cez_2023.md), [kb2023](kb_2023.md), [moneta2023](moneta_2023.md), [kb2021](kb_2021.md), [fio_bez_roku](fio_bez_roku.md), [cnb2022a](cnb_2022a.md), [cnb2022b](cnb_2022b.md), [cnb2023](cnb_2023.md), [mueller2026](mueller_2026.md).
 
@@ -93,7 +93,7 @@ Zde jsou soustředěny všechny výhrady včetně hranic interpretace. Některé
 | Večerní výrok o ochotě debatovat o dani se nepodařilo dohledat ve zdroji. V textu stačí doložená valná hromada. | [Bloomberg Tax 2022](bloombergtax_2022.md) | 28. 6. 2022 | zdroj chybí | [C 124](../../CLAUDE.md#L124)–125 |
 | Nedoložen konkrétní článek o prodeji podílu Petrus Advisers. Ověřená pozdější zpráva je až z 30. 6. | [Fio banka 2022](fio_2022d.md) | 24. 6. | zdroj chybí | [C 404](../../CLAUDE.md#L404)–406, 643 |
 | Uvedený ranní přehled chybí. Popis pohybu je v [reportu z 28. 6.](fio_2022e.md), jeho příčina zůstává otevřená. | [Fio banka 2022](fio_2022d.md) | 29. 6. | zdroj chybí | [C 404](../../CLAUDE.md#L404)–406, 643 |
-| Ranní komentář o víkendu bez zpráv nebyl dohledán. Absenci všech zpráv nelze prokázat ani jediným přehledem. | [Fio banka 2022](fio_2022d.md) | 10. 10. ráno | zdroj chybí | [C 404](../../CLAUDE.md#L404)–406, 643 |
+| Přehled nedokládá novou daňovou zprávu 10. října ani absenci všech českých zpráv o ČEZ či dani o víkendu 8.–9. října. | [Fio banka 2022](fio_2022f.md) | PDF s. 1–3 | v PDF není | [O 181](../../OSNOVA.md#L181) · [C 104](../../CLAUDE.md#L104)–105, 643 |
 | Konkrétní agenturní článek o dalším poklesu o více než čtyři procenta se nepodařilo doložit. Výnos lze spočítat z vlastních cen 836 a 800 Kč. | [Česká tisková kancelář 2022](ctk_2022e.md) | 11. 10. 2022 | zdroj chybí | [C 646](../../CLAUDE.md#L646)–649 |
 | Čas 17:47 a přesné znění původní říjnové verze nelze z aktualizovaného exportu zjistit. Sektorové dělení 50 a 33 mld. citovat z prezentace. | [Ministerstvo financí České republiky 2022](mf_2022.md) | PDF s. 1–7 | v PDF není | [O 90](../../OSNOVA.md#L90), 94 · [C 69](../../CLAUDE.md#L69), 783 |
 | Částka za energetiku není prognózou za samotný ČEZ ani očekávaným procentním propadem akcie. | [Ministerstvo financí České republiky 2022](mf_2022b.md) | snímek 5 | v PDF není | [O 55](../../OSNOVA.md#L55), 81, 94 · [C 15](../../CLAUDE.md#L15)–19, 69, 783 |
@@ -258,6 +258,9 @@ Zde jsou soustředěny všechny výhrady včetně hranic interpretace. Některé
 | Ranní výhled Fio nese čas 8:58. | [Hadroušek 2022](hadrousek_2022.md) | web, čas zprávy | ověřeno | [O 90](../../OSNOVA.md#L90), 181 · [C 95](../../CLAUDE.md#L95)–102 |
 | Zmiňuje předběžnou variantu zdanění šesti největších bank sazbou 60 % z mimořádného zisku. | [Hadroušek 2022](hadrousek_2022.md) | web, pasáž o dani | ověřeno | [O 90](../../OSNOVA.md#L90), 181 · [C 95](../../CLAUDE.md#L95)–102 |
 | Vynechání ČEZ z národního řešení připouští jako nejistou možnost. | [Hadroušek 2022](hadrousek_2022.md) | web, pasáž o ČEZ | ověřeno | [O 90](../../OSNOVA.md#L90), 181 · [C 95](../../CLAUDE.md#L95)–102 |
+| Fio v pondělí 10. října očekávalo pro ČEZ nižší cenové úrovně v souvislosti s chystanou daní. | [Fio banka 2022](fio_2022f.md) | PDF s. 1, Akciový výhled | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 104](../../CLAUDE.md#L104)–105, 643 |
+| Fio spojuje páteční smazání čtvrtečních zisků ČEZ s tím, že se nepotvrdila spekulace o vynechání firmy z české daně. Pasáž popisuje seanci 7. října. | [Fio banka 2022](fio_2022f.md) | PDF s. 2, Česká republika | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 104](../../CLAUDE.md#L104)–105, 643 |
+| Za pátek 7. října uvádí Fio pokles ceny ČEZ o 6,17 % na 875 Kč. Jde o změnu ceny, zatímco abnormální výnos v práci je počítán vůči tržnímu modelu. | [Fio banka 2022](fio_2022f.md) | PDF s. 2, Česká republika | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 104](../../CLAUDE.md#L104)–105, 643 |
 | Report zachycuje závěr 10. 10. a vyšel až večer ve 22:16. | [Fio banka 2022](fio_2022.md) | web, záhlaví | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |
 | U akcie ČEZ uvádí pokles tržní ceny o 4,46 %. To je jiná veličina než náš AR −4,62 %. | [Fio banka 2022](fio_2022.md) | web, ČR | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |
 | PKO BP Securities snížila cílovou cenu z 1 057 na 886 Kč při zachování doporučení. | [Fio banka 2022](fio_2022.md) | web, zprávy o ČEZ | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |

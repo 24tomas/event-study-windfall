@@ -23,3 +23,16 @@ Thumbs.db
 
 # Literatura
 literatura/pdf/
+
+# Pomocné soubory LaTeXu a místní náhled
+nahled.*
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.run.xml
+*.synctex.gz
+*.out
+*.toc
