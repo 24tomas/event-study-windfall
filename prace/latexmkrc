@@ -1,0 +1,6 @@
+# Volba jen pro tento projekt. Mimo macOS lze použít libovolný TeX Live.
+my $tiny = "$ENV{HOME}/Library/TinyTeX/bin/universal-darwin";
+if (-x "$tiny/pdflatex" && -x "$tiny/biber") {
+    $ENV{'PATH'} = "$tiny:$ENV{PATH}";
+}
+$pdf_mode = 1;

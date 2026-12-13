@@ -1,0 +1,116 @@
+% Překlad ze složky prace příkazem latexmk -pdf main.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[czech]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={\,}}
+\input{../output/tables/preambule.tex} % včetně graphicx a longtable
+\usepackage[backend=biber,style=apa,sortlocale=cs_CZ]{biblatex}
+\DeclareLanguageMapping{czech}{czech-apa}
+\DefineBibliographyStrings{czech}{andothers={et\addnbspace al\adddot}}
+\addbibresource{literatura.bib}
+% Datum kontroly zůstává v .bib. U datovaných publikací APA
+% zpravidla uvádí pouze datum vydání, u živých dat i den přístupu.
+\AtEveryBibitem{%
+  \iffieldundef{year}{}{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdfauthor={Tomáš Gabriel},pdftitle={Reakce akcií ČEZ a českých bank na daň z neočekávaných zisků v roce 2022}}
+\setlength{\emergencystretch}{2em}
+\addto\captionsczech{\renewcommand{\figurename}{Graf}\renewcommand{\listfigurename}{Seznam grafů}}
+
+% Dočasně jen nadpisy. Při psaní lze zapnout výstupy společně nebo
+% u konkrétního volání odstranit obal \ifvystupy ... \fi.
+\newif\ifvystupy
+\ifdefined\NahledVystupu\vystupytrue\else\vystupyfalse\fi
+\newif\ifcitovano
+\AtEveryCitekey{\global\citovanotrue}
+% Příklady pro konkrétní údaj z rukopisu (s. 6)
+% \textcite[s.~6]{devito2023} uvádějí ...
+% ... \parencite[s.~6]{devito2023}.
+% \textcite{devito2023} pro obecný odkaz na práci.
+
+% Běžná tabulka, dlouhá tabulka a graf. Čtvrtý argument je zdroj a poznámka.
+\newcommand{\tabulka}[4]{%
+  \begin{table}[htbp]\centering\singlespacing
+  \caption{#2}\label{tab:#1}
+  \input{../output/tables/#3.tex}
+  \par\smallskip\begin{minipage}{\linewidth}\footnotesize #4\end{minipage}
+  \end{table}}
+\newcommand{\dlouhatabulka}[4]{%
+  \par\begingroup\singlespacing
+  \renewcommand{\titulektabulky}{\caption{#2}\label{tab:#1}\\}%
+  \input{../output/tables/#3.tex}
+  \par\noindent{\footnotesize #4\par}\endgroup}
+\newcommand{\graf}[4]{%
+  \begin{figure}[htbp]\centering\singlespacing
+  \caption{#2}\label{graf:#1}
+  \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{../output/figures/#3.pdf}
+  \par\smallskip\begin{minipage}{\linewidth}\footnotesize #4\end{minipage}
+  \end{figure}}
+
+\begin{document}
+\ifdefined\KontrolaCitaci
+  \section*{Kontrola citací a bibliografie}
+  \noindent\textcite{devito2023} uvádějí výsledky pro italské banky.
+  Závorkový odkaz \parencite{devito2023}.
+  Odkaz na konkrétní stranu \parencite[s.~5]{devito2023}.
+  Další příklad uvádějí \textcite[s.~508--509]{gelbach2013}.
+  \par\noindent V tomto náhledu jsou všechny dostupné záznamy.
+  Do práce se zařadí jen citované zdroje.
+  \nocite{*}
+  \par\bigskip\raggedright
+  \printbibliography[title={Seznam literatury}]
+\else
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\large Vysoká škola ekonomická v Praze (VŠE)\par}
+Empirické finance\par
+\vfill
+{\LARGE\bfseries Reakce akcií ČEZ a~českých bank na daň z~neočekávaných zisků v~roce 2022\par}
+\bigskip
+{\large Semestrální práce\par}
+\vfill
+{\large Tomáš Gabriel\par}
+ZS 2026/27
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\input{kapitoly/01_uvod}
+\input{kapitoly/02_dosavadni_poznatky}
+\input{kapitoly/03_dan_a_casova_osa}
+\input{kapitoly/04_data}
+% Samotné nadpisy bez odstavců se v article jinak drží pohromadě.
+\ifvystupy\else\clearpage\fi
+\input{kapitoly/05_metodika}
+\input{kapitoly/06_vysledky}
+\ifvystupy\else\clearpage\fi
+\input{kapitoly/07_citlivost}
+\input{kapitoly/08_diskuse}
+\input{kapitoly/09_zaver}
+
+\clearpage
+\ifcitovano
+  \begingroup\raggedright
+  \printbibliography[title={Seznam literatury}]
+  \endgroup
+\else
+  \section*{Seznam literatury}
+\fi
+\ifvystupy
+  \clearpage
+  \listoftables
+  \listoffigures
+\fi
+\ifvystupy\clearpage\fi
+\appendix
+\input{prilohy}
+\fi
+\end{document}
