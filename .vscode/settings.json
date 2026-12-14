@@ -1,0 +1,7 @@
+{
+  "latex-workshop.latex.search.rootFiles.exclude": [
+    "**/renv/**",
+    "**/data/**",
+    "**/.git/**"
+  ]
+}

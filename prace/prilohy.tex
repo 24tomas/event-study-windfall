@@ -1,142 +1,178 @@
 
-\section{Úplné výsledky testů H1 až H3}
-\ifvystupy
-\dlouhatabulka{h1}{Kompletní výsledky testů hypotézy H1 (40 testů)}
+\clearpage
+\setlength{\LTcapwidth}{\linewidth}
+\section{Úplné výsledky testů H1 až H3}\label{sec:pril-testy}
+\begingroup
+\setlength{\LTpost}{4pt}
+\renewcommand{\arraystretch}{0.94}
+\dlouhatabulka{h1}{Abnormální výnosy a testy H1 (40 testů)}
   {final_priloha_h1}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{h2}{Kompletní výsledky testů hypotézy H2 (rozdíl ČEZ $-$ portfolio bank)}
+  {E0c1 a~E0c2 označují zprávy z~10. a~19.~srpna. Pouze sloupce označené Holm obsahují upravené $p$-hodnoty. U~E0a vychází odhad \textit{ex ante} jen ze 13~dnů.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\endgroup
+\tabulka{h2}{Testy H2 pro rozdíl ČEZ $-$ portfolio bank (4 testy)}
   {final_priloha_h2}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{h3}{Testy hypotézy H3: shoda reakcí na neoficiální (E2) a oficiální události (E1, E3)}
+  {Rozdíly jsou v~procentních bodech. Jednostranný test zkoumá záporný rozdíl, ostatní jsou oboustranné.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\tabulka{h3}{Testy H3 pro neoficiální a oficiální zprávy (F-testy OLS)}
   {final_priloha_h3}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
+  {Rozdíl v~p.~b. se počítá jako E2 minus E1 či E3. Všech 16~srovnání zahrnuje obrat vlády při E2.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
-\section{Rozklad říjnové události}
-\ifvystupy
-\tabulka{tab3}{Denní a kumulované abnormální výnosy kolem oznámení daně (E1)}
+\clearpage
+\section{Rozklad říjnové události}\label{sec:pril-e1}
+\begingroup
+\renewcommand{\arraystretch}{0.83}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1.2pt}
+\setlength{\intextsep}{3pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{3pt}
+\tabulka{tab3}{Denní a kumulované abnormální výnosy při E1 (OLS)}
   {final_tab3_rozklad_e1}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\dlouhatabulka{e1}{Výnosy kolem E1 podle okna a informací pro předpověď volatility}
+  {Rozdíl ČEZ~$-$~banky je v~procentních bodech. Součty vycházejí z~nezaokrouhlených výnosů.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\dlouhatabulka{e1}{E1 podle okna a dostupných informací ($p$ bez korekce)}
   {final_priloha_e1}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
+  {$t=-1$ zahrnuje čtvrteční únik, $t=-2$ končí středou. Rozdíly jsou v~p.~b.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\endgroup
 
-\section{Volatilita, placebo a síla testu}
-\ifvystupy
-\dlouhatabulka{garch-varianty}{P-hodnoty podle modelu volatility a informační sady}
+\clearpage
+\section{Volatilita, placebo a síla testu}\label{sec:pril-volatilita}
+\dlouhatabulka{garch-varianty}{$p$-hodnoty podle modelu volatility a dostupných informací}
   {final_priloha_garch_varianty}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
+  {Nahoře je $p$ bez korekce, v~závorce po Holmově korekci pro danou rodinu a~model.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\clearpage
+\begingroup
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1.2pt}
+\setlength{\abovecaptionskip}{0pt}
+\renewcommand{\arraystretch}{0.90}
+% Menší šířka ponechává prostor pro tabulku síly testů na téže straně.
+\begin{figure}[p]
+  \centering\singlespacing\small
+  \caption{Denní volatilita ČEZ a portfolia bank v roce 2022}\label{graf:graf5}
+  \includegraphics[width=.82\linewidth]{../output/figures/final_graf5_volatilita_cas.pdf}
+  \par\begin{minipage}{\linewidth}\footnotesize
+  Plné body označují E1 u~ČEZ a~E2 u~bank.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.
+  \end{minipage}
+\end{figure}
+\begin{table}[p]
+  \centering\singlespacing\small
+  \caption{Prahy zamítnutí a síla testů abnormálních výnosů}\label{tab:sila-testu}
+  \input{../output/tables/final_priloha_sila_testu.tex}
+  \par\begin{minipage}{\linewidth}\footnotesize
+  Práh po korekci, síla a~velikost efektu platí pro první krok Holmovy korekce. Rozdíly v~p.~b.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.
+  \end{minipage}
+\end{table}
+\clearpage
+\endgroup
+\begingroup
+\renewcommand{\arraystretch}{0.88}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\intextsep}{5pt}
+\tabulka[H]{garch}{Parametry modelů GARCH v odhadovacím okně}
+  {final_priloha_garch}
+  {$\rho$ je koeficient AR(1), $a$ váha čtverce poslední inovace, $b$ váha minulého rozptylu a~$\nu$ počet stupňů volnosti.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\tabulka[H]{placebo-mesice}{Počty zamítnutí v jednodenních placebo testech podle měsíců}
+  {final_priloha_placebo_mesice}
+  {Testy na hladině $5\,\%$ bez korekce. V~říjnu žádný den mimo vybraná okna nezbyl.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\clearpage
+\endgroup
+\section{Data a citlivost odhadů}\label{sec:pril-data}
 \ifvystupy
-\graf{graf5}{Vývoj předpovědi volatility v čase}
-  {final_graf5_volatilita_cas}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\graf{graf3}{Zamítnutí ve dnech mimo sledovaná okna}
-  {final_graf3_placebo}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{sila-testu}{Jak velkou reakci by testy dokázaly odhalit}
-  {final_priloha_sila_testu}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-
-\section{Data a citlivost odhadů}
-\ifvystupy
-\tabulka{popisna-statistika}{Popisná statistika denních logaritmických výnosů a likvidity (2021–2022)}
+\tabulka{popisna-statistika}{Denní logaritmické výnosy a likvidita v letech 2021–2022}
   {final_priloha_popisna_statistika}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance, Investing.com a pse.cz.}
+  {Obrat je medián denního objemu obchodů, nulové výnosy jsou vyjádřeny jako podíl dnů.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~pse.cz.}
 \fi
-\ifvystupy
-\dlouhatabulka{kontrolni}{Kontrolní testy: banky u zpráv o energetice a placebo firmy (40 testů)}
+\begingroup
+\renewcommand{\arraystretch}{0.94}
+\setlength{\LTpost}{4pt}
+\dlouhatabulka{kontrolni}{Banky u zpráv o energetice a kontrolní firmy (40 testů)}
   {final_priloha_kontrolni}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{robustnost-cez}{Citlivost výsledků ČEZ na specifikaci tržního modelu}
+  {Holmova korekce se vztahuje pouze na kontrolní rodinu, zvlášť pro každý model.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\endgroup
+\tabulka{robustnost-cez}{Abnormální výnosy ČEZ podle tržního modelu (v~\%)}
   {final_priloha_robustnost_cez}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com a pse.cz.}
-\fi
-\ifvystupy
-\dlouhatabulka{robustnost-banky}{Citlivost výsledků portfolia bank a rozdílu ČEZ $-$ banky na specifikaci tržního modelu}
+  {V~závorce je $p$ po Holmově korekci pro danou variantu při stálém rozptylu.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~pse.cz.}
+\tabulka{mena}{Jednodenní abnormální výnosy ČEZ podle měny indexu (OLS, v~\%)}
+  {final_priloha_mena}
+  {$\delta$ značí koeficient u~změny logaritmu kurzu EUR/CZK, $p$ je bez korekce.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+\clearpage
+\dlouhatabulka{robustnost-banky}{Výnosy portfolia bank a rozdíl ČEZ $-$ banky podle modelu}
   {final_priloha_robustnost_banky}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com a pse.cz.}
-\fi
-\ifvystupy
-\tabulka{diagnostika}{Diagnostika tržního modelu (p-hodnoty)}
+  {Výnosy jsou v~\%, rozdíl ČEZ~$-$~banky v~procentních bodech, v~závorce $p$ po Holmově korekci. U~ETF zahrnuje H1 jen 30~testů.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~pse.cz.}
+\tabulka{diagnostika}{Diagnostické testy ($p$-hodnoty bez korekce)}
   {final_priloha_diagnostika}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
+  {ADF se týká cen a~výnosů, ostatní testy reziduí tržního modelu.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.
 \iffalse
 \ifvystupy
 \tabulka{dimson}{Dimsonova úprava pro nesynchronní obchodování}
   {final_priloha_dimson}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {Součet zahrnuje koeficienty u~zpožděného, současného i~budoucího výnosu trhu.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\dlouhatabulka{doplnkove}{Doplňkové události a Erste (bez korekce na počet testů)}
+\dlouhatabulka{doplnkove}{Doplňkové události a Erste ($p$ bez korekce)}
   {final_priloha_doplnkove}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com; zprávy MF ČR, ČT24, ČTK, CNN Prima a Fio banky.}
+  {U~schválení Senátem a~podpisu prezidenta nebyl odhadován \garcht{}.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~ze zpráv MF ČR, ČT24, ČTK, CNN Prima a Fio banky.}
 \fi
 \ifvystupy
-\tabulka{eventstudy}{Kontrola ručních výpočtů balíčkem EventStudy}
+\tabulka{eventstudy}{Největší absolutní rozdíly oproti balíčku EventStudy}
   {final_priloha_eventstudy}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {U~GARCH se liší způsob odhadu volatility, a~proto nelze přímo srovnávat $p$-hodnoty.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\tabulka{garch}{Odhadnuté parametry modelů GARCH}
-  {final_priloha_garch}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{hlavni-vysledky-uplne}{Hlavní výsledky testů H1 a H2: odhady z OLS i GARCH-t}
+\tabulka{hlavni-vysledky-uplne}{Abnormální výnosy a testy H1 a H2 v OLS a \garcht{}}
   {final_priloha_hlavni_vysledky_uplne}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {Rozdíl ČEZ~$-$~banky je v~procentních bodech. Sloupce označené Holm uvádějí upravené $p$-hodnoty.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\tabulka{mena}{Citlivost abnormálních výnosů ČEZ na měnu tržního indexu (okno $[0]$, v \%)}
-  {final_priloha_mena}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{okna}{Kumulované abnormální výnosy v různých oknech události (v \%)}
+\tabulka{okna}{Kumulované abnormální výnosy podle délky okna (OLS, v~\%)}
   {final_priloha_okna}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\dlouhatabulka{placebo}{Četnost zamítnutí ve dnech mimo vybraná okna událostí (v \%)}
+\dlouhatabulka{placebo}{Podíl zamítnutí v placebo dnech podle délky okna (v~\%)}
   {final_priloha_placebo}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {V~závorkách jsou orientační 95\% binomické intervaly spolehlivosti.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\tabulka{placebo-mesice}{Počet zamítnutí ve dnech mimo okna událostí podle měsíců (jednodenní okno)}
-  {final_priloha_placebo_mesice}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
-\fi
-\ifvystupy
-\tabulka{placebo-stejne-dny}{Srovnání metod na stejných placebo dnech (červen–prosinec 2022, v \%)}
+\tabulka{placebo-stejne-dny}{Podíl zamítnutí ve společných placebo dnech (v~\%)}
   {final_priloha_placebo_stejne_dny}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {Zahrnuty jsou pouze dny s~odhadem volatility ex ante. V~závorkách jsou orientační 95\% binomické intervaly.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \ifvystupy
-\tabulka{placebo-zpravy}{Zprávy o dani a cenách energií v placebo dnech (září 2022)}
+\tabulka{placebo-zpravy}{Zprávy o dani a cenách energií v placebo dnech v září 2022}
   {final_priloha_placebo_zpravy}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com; Zastoupení Evropské komise v ČR, tiskové prohlášení 7. 9. 2022; E15, 8. 9. 2022, 10:48; ČTK / oEnergetice.cz, 13. 9. 2022, 12:58; ČTK / oEnergetice.cz, 14. 9. 2022, 12:38.}
+  {Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~ze zpráv Evropské komise, E15 a~ČTK na oEnergetice.cz.}
 \fi
 \ifvystupy
-\tabulka{trzni-model}{Odhady tržního modelu}
+\tabulka{trzni-model}{Odhady tržního modelu s indexem STOXX Europe~600 (OLS)}
   {final_priloha_trzni_model}
-  {Zdroj: Vlastní zpracování na základě dat Yahoo Finance a Investing.com.}
+  {Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \fi
 \fi
