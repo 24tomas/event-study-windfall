@@ -1,5 +1,8 @@
 % APA 7 • biblatex-apa • biber. Doložení údajů viz ../literatura/poznamky/prehled.md.
 % Data přístupu patří k ověření webu. Datum vydání článku se řídí číslem časopisu.
+% U tržních dat je datem přístupu den stažení (commit 0712943 z 11. 12. 2026).
+% Pole shortauthor mají jen instituce, jejichž zkratku práce dál používá. První
+% citace pak vytiskne celé jméno se zkratkou v hranatých závorkách (APA 7, 8.21).
 
 % mackinlay_1997.md
 % NEOVĚŘENO – DOI článku. Použit stálý odkaz na JSTOR.
@@ -114,8 +117,10 @@
 }
 
 % schwert_1981.md
+% Pole sortname obchází české řazení ch, které by Schwerta zařadilo až za Senát.
 @article{schwert1981,
   author = {Schwert, G. William},
+  sortname = {Scwert, G. William},
   title = {Using financial data to measure effects of regulation},
   year = {1981},
   journaltitle = {The Journal of Law and Economics},
@@ -353,8 +358,9 @@
 % mf_2022.md
 @online{mf2022,
   author = {{Ministerstvo financí České republiky}},
-  shortauthor = {{MF ČR}},
+  shortauthor = {{MF~ČR}},
   title = {Mimořádná daň z neočekávaných zisků bude platit od 1. ledna 2023},
+  titleaddon = {Tisková zpráva, text aktualizován 13. prosince 2022},
   date = {2022-10-06},
   url = {https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2022/mimoradna-dan-z-neocekavanych-zisku-bude-48951},
   urldate = {2026-12-13}
@@ -363,7 +369,7 @@
 % mf_2022b.md
 @online{mf2022b,
   author = {{Ministerstvo financí České republiky}},
-  shortauthor = {{MF ČR}},
+  shortauthor = {{MF~ČR}},
   title = {Zavedení windfall tax v {ČR}},
   date = {2022-10-06},
   url = {https://www.mfcr.cz/assets/cs/media/2022-10-06_Prezentace-Zavedeni-Windfall-Tax-v-CR.pdf},
@@ -392,7 +398,7 @@
 
 % fio_2022.md
 @online{fio2022,
-  author = {{Fio banka}},
+  author = {Chudoba, Marek},
   title = {Denní report – pondělí 10.10.2022},
   date = {2022-10-10},
   url = {https://www.akcie.cz/komentare-a-doporuceni/192108-denni-report-pondeli-10-10-2022/},
@@ -463,8 +469,7 @@
 
 % patria_2022.md
 @online{patria2022,
-  author = {{Redakce Patria.cz}},
-  shortauthor = {{Patria.cz}},
+  author = {{Patria.cz}},
   title = {Odvolávám, co jsem odvolal, slibuji, co jsem slíbil... Vláda chce daň z neočekávaných zisků od roku 2023},
   date = {2022-10-19},
   url = {https://www.patria.cz/zpravodajstvi/5191671/odvolavam-co-jsem-odvolal-slibuji-co-jsem-slibil-vlada-chce-dan-z-neocekavanych-zisku-od-roku-2023.html},
@@ -474,7 +479,7 @@
 % psp_2022.md
 @online{psp2022,
   author = {{Poslanecká sněmovna Parlamentu České republiky}},
-  shortauthor = {{PSP ČR}},
+  shortauthor = {{PSP~ČR}},
   title = {Sněmovní tisk 254},
   date = {2022},
   url = {https://public.psp.cz/sqw/historie.sqw?o=9&t=254},
@@ -493,7 +498,7 @@
 % psp_2022b.md
 @online{psp2022b,
   author = {{Poslanecká sněmovna Parlamentu České republiky}},
-  shortauthor = {{PSP ČR}},
+  shortauthor = {{PSP~ČR}},
   title = {44. schůze, 27. hlasování, 4. listopadu 2022},
   date = {2022-11-04},
   url = {https://www.psp.cz/cgi-bin/win/sqw/hlasy.sqw?G=79097},
@@ -503,7 +508,6 @@
 % senat_2022.md
 @online{senat2022,
   author = {{Senát Parlamentu České republiky}},
-  shortauthor = {{Senát PČR}},
   title = {Těsnopisecká zpráva {Senátu Parlamentu České republiky}, 14. funkční období, 3. schůze},
   date = {2022-11-24},
   url = {https://www.senat.cz/dokumenty/stenozaznamy/brozury/14_funkcni_obdobi/brozura_3_schuze.pdf},
@@ -534,7 +538,6 @@
 % rada_2022.md
 @online{rada2022,
   author = {{Rada Evropské unie}},
-  shortauthor = {{Rada EU}},
   title = {Rada formálně přijala mimořádná opatření ke snížení cen energie},
   date = {2022-10-06},
   url = {https://www.consilium.europa.eu/cs/press/press-releases/2022/10/06/council-formally-adopts-emergency-measures-to-reduce-energy-prices/},
@@ -544,18 +547,17 @@
 % rada_2022b.md
 @online{rada2022b,
   author = {{Rada Evropské unie}},
-  shortauthor = {{Rada EU}},
   title = {Nařízení {Rady (EU) 2022/1854} ze dne 6. října 2022 o intervenci v mimořádné situaci s cílem řešit vysoké ceny energie},
   date = {2022-10-06},
   url = {https://eur-lex.europa.eu/legal-content/CS/ALL/?uri=CELEX%3A32022R1854},
   urldate = {2026-12-13},
-  organization = {EUR-Lex}
+  organization = {Úřední věstník Evropské unie, L 261 I, 1--21}
 }
 
 % psp_2022c.md
 @online{psp2022c,
   author = {{Poslanecká sněmovna Parlamentu České republiky}},
-  shortauthor = {{PSP ČR}},
+  shortauthor = {{PSP~ČR}},
   title = {Stenografický zápis 41. schůze, část 181},
   date = {2022-10-25},
   url = {https://www.psp.cz/eknih/2021ps/stenprot/041schuz/s041181.htm},
@@ -565,7 +567,6 @@
 % pse_2020.md
 @online{pse2020,
   author = {{Burza cenných papírů Praha}},
-  shortauthor = {{BCPP}},
   title = {Čas zahájení obchod. procedur pro cenné papíry – {Xetra Praha}},
   date = {2020},
   url = {https://ftp.pse.cz/Semiannual.rep/2021/HBD_30_11_2020.pdf},
@@ -585,7 +586,6 @@
 % pse_2026.md
 @online{pse2026,
   author = {{Burza cenných papírů Praha}},
-  shortauthor = {{BCPP}},
   title = {Harmonogram burzovního dne},
   date = {2026-12-10},
   url = {https://www.pse.cz/obchodovani/informace-o-obchodovani/kalendar-burzovnich-dni},
@@ -596,28 +596,65 @@
 % NEOVĚŘENO – Samostatné datum vydání dynamické stránky. V bibliografii je datum kontroly, nikoli datum původního stažení dat.
 @online{pse_bez_roku,
   author = {{Burza cenných papírů Praha}},
-  shortauthor = {{BCPP}},
   title = {Popis indexů},
   url = {https://www.pse.cz/indexy/popis-indexu},
   urldate = {2026-12-13}
 }
 
+% pse_bez_roku.md, denní hodnoty indexu PX
+@online{pse_px,
+  author = {{Burza cenných papírů Praha}},
+  title = {Hodnoty indexů: {PX}},
+  titleaddon = {Datová sada},
+  url = {https://www.pse.cz/indexy/hodnoty-indexu},
+  urldate = {2026-12-11}
+}
+
 % yahoo_bez_roku.md
-% NEOVĚŘENO – Samostatné datum vydání dynamické stránky. V bibliografii je datum kontroly, nikoli datum původního stažení dat.
+% Dynamická stránka bez data vydání. Datum přístupu je den stažení dat.
 @online{yahoo_bez_roku,
   author = {{Yahoo Finance}},
-  title = {{CEZ.PR}: Historical data},
-  url = {https://finance.yahoo.com/quote/CEZ.PR/history/},
-  urldate = {2026-12-13}
+  title = {Historical data},
+  titleaddon = {Datová sada},
+  url = {https://finance.yahoo.com/},
+  urldate = {2026-12-11}
+}
+
+% yahoo_bez_roku.md, sektorový ETF v tabulce citlivosti bank
+@online{yahoo_exv1,
+  author = {{Yahoo Finance}},
+  title = {{iShares STOXX Europe 600 Banks UCITS ETF (EXV1.DE)}: Historical data},
+  titleaddon = {Datová sada},
+  url = {https://finance.yahoo.com/quote/EXV1.DE/history/},
+  urldate = {2026-12-11}
+}
+
+% yahoo_bez_roku.md, náhrada dvou zastaralých hodnot indexu v roce 2021
+@online{yahoo_exsa,
+  author = {{Yahoo Finance}},
+  title = {{iShares STOXX Europe 600 UCITS ETF (EXSA.DE)}: Historical data},
+  titleaddon = {Datová sada},
+  url = {https://finance.yahoo.com/quote/EXSA.DE/history/},
+  urldate = {2026-12-11}
+}
+
+% yahoo_bez_roku.md, přepočet eurových dividend a indexu
+@online{yahoo_eurczk,
+  author = {{Yahoo Finance}},
+  title = {{EUR/CZK (EURCZK=X)}: Historical data},
+  titleaddon = {Datová sada},
+  url = {https://finance.yahoo.com/quote/EURCZK=X/history/},
+  urldate = {2026-12-11}
 }
 
 % investing_bez_roku.md
-% NEOVĚŘENO – Samostatné datum vydání dynamické stránky. V bibliografii je datum kontroly, nikoli datum původního stažení dat.
+% Dynamická stránka bez data vydání. Datum přístupu je den stažení dat.
 @online{investing_bez_roku,
   author = {{Investing.com}},
   title = {{STOXX 600} historical data},
+  titleaddon = {Datová sada},
   url = {https://www.investing.com/indices/stoxx-600-historical-data},
-  urldate = {2026-12-13}
+  urldate = {2026-12-11}
 }
 
 % cez_2023.md
@@ -645,7 +682,7 @@
   shortauthor = {{Moneta}},
   title = {Konsolidovaná výroční finanční zpráva 2022},
   year = {2023},
-  url = {https://static.dluhopisomat.cz/files/mmb_vyrocni_zprava_2022_a1f4f5f07c.pdf},
+  url = {https://investors.moneta.cz/financni-vysledky},
   urldate = {2026-12-13}
 }
 
@@ -838,7 +875,6 @@
 % erste_2022a.md
 @online{erste2022a,
   author = {{Erste Group Bank}},
-  shortauthor = {{Erste Group}},
   title = {{Erste Group}: {H1} 2022 results},
   date = {2022-08-01},
   url = {https://www.erstegroup.com/en/investors/news/investorinformation/2022/08/01/irnews-H12022-results},
@@ -907,7 +943,6 @@
 % erste_2022b.md
 @online{erste2022b,
   author = {{Erste Group Bank}},
-  shortauthor = {{Erste Group}},
   title = {{Erste Group}: {Q3} 2022 results},
   date = {2022-11-04},
   url = {https://www.erstegroup.com/en/investors/news/investorinformation/2022/11/04/irnews-Q32022-results},
@@ -940,10 +975,19 @@
 
 % fio_2022e.md
 @online{fio2022e,
-  author = {{Fio banka}},
+  author = {Král, Libor},
   title = {Denní report – úterý 28.06.2022},
   date = {2022-06-28},
   url = {https://www.akcie.cz/komentare-a-doporuceni/190025-denni-report-utery-28-06-2022/},
   urldate = {2026-12-13},
   organization = {Akcie.cz}
+}
+
+% fio_2022g.md
+@online{fio2022g,
+  author = {{Fio banka}},
+  title = {Ranní přehled},
+  date = {2022-05-19},
+  url = {https://www.fio.cz/docs/zpravodajstvi/1-komentare/cz/267894_newsletter_220519.pdf},
+  urldate = {2026-12-14}
 }

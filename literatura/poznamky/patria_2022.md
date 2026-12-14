@@ -1,6 +1,6 @@
 # Odvolávám, co jsem odvolal, slibuji, co jsem slíbil... Vláda chce daň z neočekávaných zisků od roku 2023
 
-**Redakce Patria.cz**
+**Patria.cz**
 
 2022-10-19 · Online. Ověřeno 13. 12. 2026.
 
@@ -11,6 +11,8 @@
 **Odkaz do plánu** · O 91 · C 70, 109–111
 
 **Klíč** · `patria2022`
+
+Pod článkem stojí „Redakce, Patria.cz“. Autorem v bibliografii je portál Patria.cz, aby se záznam neřadil pod slovo Redakce.
 
 ## Opora pro text
 

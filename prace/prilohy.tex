@@ -123,16 +123,18 @@ Pro následující den se $p$ v~\garcht{} počítá přímo ze standardizovanéh
   {Obrat je medián denního objemu obchodů, nulové výnosy jsou vyjádřeny jako podíl dnů. Normálnímu rozdělení odpovídá špičatost 3.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~pse.cz.}
 
-\paragraph{Ceny a dividendy.}
-Pražské kotace ČEZ, KB a~Monety mají na Yahoo Finance označení CEZ.PR, KOMB.PR a~MONET.PR. Rozdíl mezi závěrečnou cenou a~cenou upravenou o~dividendy ilustruje datová stránka ČEZ \parencite{yahoo_bez_roku}. U~KB byla doplněna hrubá dividenda 23,86~Kč na akcii \parencite[s.~1]{kb2021}. Bez nároku na ni se akcie poprvé obchodovala 10.~listopadu 2021 \parencite{fio_bez_roku}. Eurové dividendy Erste a~VIG byly převedeny do korun posledním dostupným kurzem před příslušným dnem obchodování bez nároku na dividendu.
+\paragraph{Ceny, dividendy a indexy.}
+Ceny pražských titulů i~jejich dividendy uvádí \textcite{yahoo_bez_roku} pod označením CEZ.PR, KOMB.PR, MONET.PR, ERBAG.PR, VIG.PR a~TABAK.PR. U~KB byla doplněna hrubá dividenda 23,86~Kč na akcii \parencite{kb2021}, na kterou nárok zanikl 10.~listopadu 2021 \parencite{fio_bez_roku}. Eurové dividendy Erste a~VIG byly převedeny posledním kurzem EUR/CZK před zánikem nároku \parencite{yahoo_eurczk}.
+
+Index PX zveřejňuje pražská burza \parencite{pse_px}, evropské banky zastupuje fond EXV1.DE \parencite{yahoo_exv1}. Pro 5.~únor a~15.~březen 2021 uvádí řada STOXX Europe~600 stejnou hodnotu jako den předtím. Varianta opraveného indexu (tabulky~\ref{tab:robustnost-cez} a~\ref{tab:robustnost-banky}) proto chybějící změny doplňuje z~fondu EXSA.DE \parencite{yahoo_exsa}.
 
 \paragraph{Přepočet do korun.}
-Odhadovaná abnormální změna tržní kapitalizace se počítá pro každou společnost zvlášť jako
+Abnormální změna tržní kapitalizace se odhaduje zvlášť pro každou firmu.
 \begin{equation}\label{eq:kapitalizace}
   \Delta MV_{\mathrm{abn}}=MV_{\text{před}}\,\exp(\widehat R_{\mathrm{norm}})
   \bigl[\exp(CAR_{\mathrm{OLS}})-1\bigr].
 \end{equation}
-Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné ceny před oknem a~počtu vydaných akcií ke konci roku 2022 včetně vlastních akcií \parencites[s.~20]{cez2023}[s.~46]{kb2023}[s.~100]{moneta2023}. Součet očekávaných logaritmických výnosů za okno značí $\widehat R_{\mathrm{norm}}$ a~součet abnormálních výnosů $CAR_{\mathrm{OLS}}$. Oba vstupují do rovnice v~desetinném tvaru. Skutečná změna se získá vynásobením rozdílu cen počtem akcií.
+Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné ceny před oknem a~počtu vydaných akcií ke konci roku 2022 včetně vlastních akcií \parencites[s.~16]{cez2023}[s.~46]{kb2023}[s.~100]{moneta2023}. Součty očekávaných ($\widehat R_{\mathrm{norm}}$) a~abnormálních ($CAR_{\mathrm{OLS}}$) logaritmických výnosů za okno se dosazují v~desetinném tvaru. Skutečná změna je rozdíl cen vynásobený počtem akcií.
 \clearpage
 \begingroup
 \renewcommand{\arraystretch}{0.94}
@@ -167,7 +169,7 @@ Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné 
 \dlouhatabulka{doplnkove}{Doplňkové události a Erste Group ($p$ bez korekce)}
   {final_priloha_doplnkove}
   {Výnosy v~\%. U~schválení Senátem (E4a) a~podpisu prezidenta (E4b) nebyl odhadován \garcht{}.\\
-  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~ze zpráv MF ČR, ČT24, ČTK, CNN Prima NEWS a~Fio banky.}
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com a~ze zpráv citovaných v~kapitole~\ref{sec:dan-a-casova-osa}.}
 \endgroup
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.

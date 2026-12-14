@@ -17,9 +17,9 @@
 \DeclareLanguageMapping{czech}{czech-apa}
 \DefineBibliographyStrings{czech}{andothers={et\addnbspace al\adddot}}
 \addbibresource{literatura.bib}
-% Zkratky institucí zavádí text. Biber už z pole shortauthor sestavil
-% labelname, takže APA nemusí při první citaci opakovat obě jména.
-\AtEveryCitekey{\clearname{shortauthor}}
+% Zkratky institucí zavádí první citace podle APA 7 sama z pole shortauthor.
+% Číslo článku uvnitř věty malým písmenem (čl. 111670).
+\DeclareFieldFormat[article]{eid}{\bibstring{jourarticle}~#1}
 % Datum kontroly zůstává v .bib. U datovaných publikací APA
 % zpravidla uvádí pouze datum vydání, u živých dat i den přístupu.
 \AtEveryBibitem{%
@@ -50,10 +50,9 @@
 \ifdefined\NahledVystupu\vystupytrue\else\vystupyfalse\fi
 \newif\ifcitovano
 \AtEveryCitekey{\global\citovanotrue}
-% Příklady pro konkrétní údaj z rukopisu (s. 6)
-% \textcite[s.~6]{devito2023} uvádějí ...
-% ... \parencite[s.~6]{devito2023}.
-% \textcite{devito2023} pro obecný odkaz na práci.
+% Strana jen u převzatého čísla nebo konkrétního údaje (STYL.md, pravidlo 7).
+% ... \parencite[s.~46]{kb2023}.
+% \textcite{devito2023} pro zjištění, závěr nebo metodu.
 
 % V názvech testů sázet pomlčku i přes zalomení v záhlaví.
 % Úprava je omezena na dva vstupy. Číselné hodnoty i soubory R zůstávají beze změny.
@@ -98,8 +97,8 @@
   \section*{Kontrola citací a bibliografie}
   \noindent\textcite{devito2023} uvádějí výsledky pro italské banky.
   Závorkový odkaz \parencite{devito2023}.
-  Odkaz na konkrétní stranu \parencite[s.~5]{devito2023}.
-  Další příklad uvádějí \textcite[s.~508--509]{gelbach2013}.
+  Odkaz na konkrétní stranu \parencite[s.~46]{kb2023}.
+  Další příklad uvádějí \textcite{gelbach2013}.
   \par\noindent V tomto náhledu jsou všechny dostupné záznamy.
   Do práce se zařadí jen citované zdroje.
   \nocite{*}
@@ -124,8 +123,6 @@ ZS 2026/27
 \input{kapitoly/01_uvod}
 \input{kapitoly/02_dosavadni_poznatky}
 \input{kapitoly/03_dan_a_casova_osa}
-% Dočasně oddělit prázdné nadpisy kapitol 1 až 3 od souvislého textu.
-\ifvystupy\else\clearpage\fi
 \input{kapitoly/04_data_a_metodika}
 \input{kapitoly/05_vysledky}
 \input{kapitoly/06_diskuse_a_zaver}

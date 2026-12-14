@@ -8,7 +8,7 @@ DOI [10.1016/j.econlet.2023.111407](https://doi.org/10.1016/j.econlet.2023.11140
 
 [Místní PDF (5)](../pdf/De-Vito-etal-EL-2023-Market-reaction-to-an-unexpected-windfall-tax-on-banks.pdf)
 
-Přijatý rukopis z 19. 10. 2023. Titulní list píše „Liva“, ale [záznam vydavatele v Crossrefu](https://api.crossref.org/works/10.1016/j.econlet.2023.111407) uvádí **Livia Pancotto**. Článek má číslo 111407. Strany odkazují na přiloženou verzi.
+Přijatý rukopis z 19. 10. 2023. Titulní list píše „Liva“, ale [záznam vydavatele v Crossrefu](https://api.crossref.org/works/10.1016/j.econlet.2023.111407) uvádí **Livia Pancotto**. Článek má číslo 111407. Strany v této poznámce odkazují na přiložený rukopis, ne na publikovaný článek. V práci se proto cituje jen obecné zjištění bez strany. Pro číslo −3 % (kapitola 6) je potřeba publikovaná verze, nebo samostatný záznam pro rukopis podle APA 7.
 
 **Využití v práci** · 2, 5.1 a 8.3, italské banky a srovnání s E1.
 

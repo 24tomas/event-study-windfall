@@ -19,6 +19,6 @@ Bez data · Online. Ověřeno 13. 12. 2026.
 - **web, přehled hodnot** · Portál rozlišuje závěrečnou hodnotu od otevření, maxima a minima.
 - **web, historická řada** · **v PDF není** · Konkrétní původní hodnoty a kalendář práce vycházejí z archivovaného exportu data/raw/stoxx600_investing.csv. Dnešní web jeho obsah nezaručuje.
 
-**Meze ověření** · Samostatné datum vydání dynamické stránky. V bibliografii je datum kontroly, nikoli datum původního stažení dat.
+**Meze ověření** · Samostatné datum vydání dynamické stránky. V bibliografii je datum stažení exportu (11. 12. 2026).
 
 [Zpět na přehled](prehled.md)

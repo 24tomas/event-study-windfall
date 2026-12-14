@@ -6,11 +6,11 @@
 
 DOI [10.1093/rof/rfw069](https://doi.org/10.1093/rof/rfw069)
 
-[Místní PDF (20)](../pdf/wp2013-21.pdf)
+[Místní PDF, publikovaná verze (24)](../pdf/capelle-blancard2017.pdf)
 
-Obálka HAL na s. 1 uvádí konečnou citaci a DOI. Vnitřek je pracovní verze CEPII 2013–21. Strany jsou pořadím v PDF včetně obálky.
+Strany jsou tištěné strany publikovaného článku v Review of Finance. Pracovní verze CEPII 2013–21 (`wp2013-21.pdf`) se už necituje, její znění závěru je obecnější.
 
-**Využití v práci** · 2 a 8.3, možný přenos zátěže na zákazníky.
+**Využití v práci** · 2.2, možný přenos zátěže na zákazníky. Bez strany, jde o obecné zjištění.
 
 **Odkaz do plánu** · C 775–777 · O 245
 
@@ -18,13 +18,13 @@ Obálka HAL na s. 1 uvádí konečnou citaci a DOI. Vnitřek je pracovní verze 
 
 ## Opora pro text
 
-- **PDF s. 4, Highlights** · Autoři studují maďarskou daň z aktiv bank zavedenou v roce 2010.
-- **PDF s. 4, abstrakt** · Metodou rozdílů v rozdílech se snaží oddělit účinek daně od souběžných změn.
-- **PDF s. 4 a 7** · Přenos nákladů je podle jejich výsledků větší u méně elastické poptávky. Příkladem jsou domácnosti.
-- **PDF s. 4** · **v PDF není** · Přenos na klienty českých bank v roce 2022 ani očekávání českých akcionářů studie neprokazuje.
+- **s. 1023, abstrakt** · Autoři studují maďarskou daň z aktiv bank zavedenou v roce 2010.
+- **s. 1023, abstrakt** · Metodou rozdílů v rozdílech porovnávají velké banky s vyšší sazbou s malými bankami.
+- **s. 1026, 1039 a 1041** · Velké banky přenesly daň na domácnosti s již běžícími hypotékami. U nových úvěrů a u úvěrů firmám zdražení nedoložili.
+- **celý článek** · **v PDF není** · Přenos na klienty českých bank v roce 2022 ani očekávání českých akcionářů studie neprokazuje.
 
 ## Jak výsledek číst v této práci
 
-Jde o mechanismus dopadu, bez akciových CAR a bez srovnatelného okna. Při citaci strany upřesnit verzi.
+Jde o mechanismus dopadu, bez akciových CAR a bez srovnatelného okna. Závěr neplatí pro všechny klienty, vždy uvést omezení na běžící hypotéky domácností. Maďarský odvod se počítal z aktiv, česká daň ze zisku.
 
 [Zpět na přehled](prehled.md)
