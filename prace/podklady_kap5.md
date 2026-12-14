@@ -39,7 +39,7 @@ Pracovní poznámky k oddílům v [osnově](../OSNOVA.md). Název souboru pochá
 - Plán `0712943` před výpočtem AR uváděl hypotézy, kombinace firem a událostí, čtyři okna [0], [0, +1], [−1, +1] a [−5, +5], jednostrannou H2 a GARCH jako kontrolu. Propady z léta již byly známé z médií. Po prvních výsledcích se rodiny zúžily na první dvě okna, byl přidán Holm, hlavní oboustranná H2 a rozhodující role GARCH-t po diagnostice a placebo testech. Korekce nepokrývá výběr modelu. Vyhnout se označení „předregistrace“.
 - Dodatečné byly i E2b, posun E4a na 25. 11., okno [−1, 0], informační sada do středy a výklad třídenního okna jako sekvence od úniku. Samotné třídenní okno bylo plánované.
 
-## Kontrola k oddílu 5.7.3
+## Kontrola k oddílu 5.6.3
 
 - Placebo dny od června do prosince 2022 leží mimo vybraná okna [−5, +5]. U jednodenního srovnání v odhadovacím okně je 249 dnů. OLS a SQ vynechávají testovaný den, parametry GARCH-t byly odhadnuty z celého okna. Binomické intervaly jsou orientační. Podíly zamítnutí mohou zahrnovat skutečné zprávy.
 - U portfolia bank je $b$ blízké nule, ale $a+b$ je přibližně 0,563. Po malé inovaci se denní volatilita blíží $\sqrt{\omega}$, tedy 0,75 %. Spojení `robustnost_placebo_dny_detail.csv` s `garch_volatilita_denni.csv` podle řady BANKY a dne pro jednodenní testy mimo okna ukazuje čtyři zamítnutí jen v GARCH-t (8. 6., 8., 16. a 29. 9.) a dvě jen v OLS (13. a 22. 9.). Ve všech šesti případech zamítl test s nižší předpovědí volatility. Do rozdílů mohou vstupovat i odlišné střední hodnoty.

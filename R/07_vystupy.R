@@ -171,7 +171,7 @@ uloz_tabulku <- function(d, nazev, titulek, zdroj, poznamka = NULL, panel = NULL
 }
 
 zdroj_data  <- "vlastní zpracování na základě dat Yahoo Finance a Investing.com"
-zdroj_zprav <- "vlastní zpracování na základě zpráv MF ČR, ČT24, ČTK, Patria.cz a Fio banky"
+zdroj_zprav <- "vlastní zpracování na základě zpráv MF ČR, ČT24, ČTK, Patria.cz a Fio banky a záznamů PSP ČR"
 poznamka_holm <- paste("p po Holmovi: korekce v rámci rodiny testů (H1 40 testů, H2 4 testy), zvlášť pro každý model.",
                        "V okně [0] je CAR roven AR. CAR jsou logaritmické.")
 
@@ -188,25 +188,26 @@ text_udalosti <- tribble(
   "E0a", "26. 6. 2022 (neděle)",
     "Anketa ČT: čtyři z pěti koaličních stran připustily sektorovou daň pro energetické společnosti; návrh Pirátů se sazbou až 25 \\%",
     "ČEZ (energetika)",
-    "23. 6. možné rozdělení ČEZ; 28. 6. valná hromada ČEZ (dividenda 48 Kč)", "ČT",
+    "23. 6. možné rozdělení ČEZ; 28. 6. valná hromada ČEZ (dividenda 48 Kč)", "ČT24",
   "E0b", "30. 7. 2022 (sobota)",
     "Premiér Fiala pro ČT: energetické firmy se musí o mimořádné zisky podělit (speciální daň, nebo dobrovolná platba)",
     "ČEZ (energetika)",
-    "Výsledky: 28. 7. Moneta, 1. 8. Erste, 3. 8. KB; 4. 8. rozhodnutí ČNB", "ČT",
+    "Výsledky: 28. 7. Moneta, 1. 8. Erste, 3. 8. KB; 4. 8. rozhodnutí ČNB", "ČT24",
   "E1",  "6. 10. 2022, 18:15",
     "MF oznámilo návrh a parametry daně: přirážka 60 \\% v letech 2023–2025",
     "ČEZ, KB, Moneta",
-    "4. 10. návrh dividendy KB; 6. 10. únik podoby daně a nařízení EU 2022/1854", "MF",
+    "4. 10. návrh dividendy KB; 6. 10. únik podoby daně a nařízení EU 2022/1854", "MF ČR",
   "E2",  "18. 10. 2022 večer",
     "Lídři koalice: daň i za rok 2022",
     "ČEZ, KB, Moneta",
-    "19. 10. v 16:07 obrat stanoviska vlády; 26. 10. Sněmovna se nepřiklonila k dani za rok 2022", "ČTK, ČT24",
+    "19. 10. v 16:07 obrat stanoviska vlády; 26. 10. Sněmovna se nepřiklonila k dani za rok 2022", "ČTK, Patria.cz",
   "E3",  "4. 11. 2022, během obchodování",
     "Návrh schválila Poslanecká sněmovna",
     "ČEZ, KB, Moneta",
-    "Výsledky: 27. 10. Moneta, 4. 11. KB a Erste, 10. 11. ČEZ; 3. 11. rozhodnutí ČNB", "ČTK")
+    "Výsledky: 27. 10. Moneta, 4. 11. KB a Erste, 10. 11. ČEZ; 3. 11. rozhodnutí ČNB", "PSP ČR")
 # Doložení zdrojů: E2 ČTK na webu ČT24 19. 10. 2022 (dohoda lídrů „v úterý večer“), obrat vlády Patria.cz 19. 10. 2022
-# v 16:07; E3 ČTK (České noviny) 4. 11. 2022, 13:17; E1 tisková zpráva MF č. 48951 ze 6. 10. 2022 v 18:15
+# v 16:07; E3 PSP ČR, 44. schůze, hlasování č. 27 dne 4. 11. 2022 ve 13:05 (zprávu ČTK vydaly České noviny ve 13:17);
+# E1 tisková zpráva MF č. 48951 ze 6. 10. 2022 v 18:15
 # (prezentace MF z 6. 10. 2022 a večerní komentář Fio ve 22:43); E0a a E0b viz CLAUDE.md.
 tab1 <- text_udalosti |> inner_join(udalosti, by = "id")
 stopifnot(identical(tab1$id, udalosti_hlavni))
@@ -764,7 +765,7 @@ pata <- 80
 strop <- 225
 stopifnot(min(ceny_g$index) > pata, max(ceny_g$index) < strop)
 kontext <- tibble(datum = as.Date(c("2022-05-19", "2022-07-01")), strana = c(1, 0),
-                  text = c("Zprávy o zestátnění ČEZ (18.–20. 5.)  ", "  Ex-dividenda ČEZ (1. 7.)"))
+                  text = c("Úvahy o rozdělení ČEZ (18.–20. 5.)  ", "  Ex-dividenda ČEZ (1. 7.)"))
 popisky0 <- c(CEZ = "ČEZ", BANKY = "Portfolio bank", STOXX = "STOXX Europe 600")
 graf0 <- ggplot(ceny_g, aes(datum, index)) +
   annotate("rect", xmin = min(okno_dny), xmax = max(okno_dny), ymin = pata, ymax = strop, fill = podklad) +
