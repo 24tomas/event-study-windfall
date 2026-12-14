@@ -171,7 +171,7 @@ uloz_tabulku <- function(d, nazev, titulek, zdroj, poznamka = NULL, panel = NULL
 }
 
 zdroj_data  <- "vlastní zpracování na základě dat Yahoo Finance a Investing.com"
-zdroj_zprav <- "vlastní zpracování na základě zpráv MF ČR, ČT24, ČTK, Patria.cz a Fio banky a záznamů PSP ČR"
+zdroj_zprav <- "vlastní zpracování na základě zpráv MF ČR, ČT24, ČTK, iDNES.cz a Fio banky a záznamů PSP ČR"
 poznamka_holm <- paste("p po Holmovi: korekce v rámci rodiny testů (H1 40 testů, H2 4 testy), zvlášť pro každý model.",
                        "V okně [0] je CAR roven AR. CAR jsou logaritmické.")
 
@@ -194,19 +194,19 @@ text_udalosti <- tribble(
     "ČEZ (energetika)",
     "Výsledky: 28. 7. Moneta, 1. 8. Erste, 3. 8. KB; 4. 8. rozhodnutí ČNB", "ČT24",
   "E1",  "6. 10. 2022, 18:15",
-    "MF oznámilo návrh a parametry daně: přirážka 60 \\% v letech 2023–2025",
+    "MF oznámilo návrh a parametry daně: dodatečná daň 60 \\% v letech 2023–2025",
     "ČEZ, KB, Moneta",
-    "4. 10. návrh dividendy KB; 6. 10. únik podoby daně a nařízení EU 2022/1854", "MF ČR",
+    "4. 10. návrh dividendy KB; 6. 10. spekulace o výjimce pro ČEZ a nařízení EU 2022/1854", "MF ČR",
   "E2",  "18. 10. 2022 večer",
     "Lídři koalice: daň i za rok 2022",
     "ČEZ, KB, Moneta",
-    "19. 10. v 16:07 obrat stanoviska vlády; 26. 10. Sněmovna se nepřiklonila k dani za rok 2022", "ČTK, Patria.cz",
+    "19. 10. před aukcí stanovisko MF pro začátek 2023; 26. 10. Sněmovna se nepřiklonila k dani za rok 2022", "ČTK, iDNES.cz",
   "E3",  "4. 11. 2022, během obchodování",
     "Návrh schválila Poslanecká sněmovna",
     "ČEZ, KB, Moneta",
     "Výsledky: 27. 10. Moneta, 4. 11. KB a Erste, 10. 11. ČEZ; 3. 11. rozhodnutí ČNB", "PSP ČR")
-# Doložení zdrojů: E2 ČTK na webu ČT24 19. 10. 2022 (dohoda lídrů „v úterý večer“), obrat vlády Patria.cz 19. 10. 2022
-# v 16:07; E3 PSP ČR, 44. schůze, hlasování č. 27 dne 4. 11. 2022 ve 13:05 (zprávu ČTK vydaly České noviny ve 13:17);
+# Doložení zdrojů: E2 ČTK na webu ČT24 19. 10. 2022 (dohoda lídrů „v úterý večer“ a příspěvek O. Richterové),
+# stanovisko MF iDNES.cz 19. 10. 2022 (vydáno 13:06, akt. 15:59); E3 PSP ČR, 44. schůze, hlasování č. 27 dne 4. 11. 2022 ve 13:05;
 # E1 tisková zpráva MF č. 48951 ze 6. 10. 2022 v 18:15
 # (prezentace MF z 6. 10. 2022 a večerní komentář Fio ve 22:43); E0a a E0b viz CLAUDE.md.
 tab1 <- text_udalosti |> inner_join(udalosti, by = "id")
@@ -221,8 +221,8 @@ sloupec_textu <- \(cm) paste0(">{\\raggedright\\arraybackslash}p{", cm, "cm}")
 # V sazbě stačí kratší popis. Přesná data, souběžné zprávy a plné znění zůstávají v CSV.
 kratce <- c(E0a = "Čtyři z pěti koaličních stran připustily sektorovou daň pro energetiku.",
             E0b = "Premiér Fiala zmínil zvláštní daň nebo dobrovolnou platbu energetických firem.",
-            E1 = "Ministerstvo financí představilo 60\\% přirážku na roky 2023–2025.",
-            E2 = "Koalice se dohodla na zdanění už za rok 2022. Následující den vláda změnila stanovisko.",
+            E1 = "Ministerstvo financí představilo dodatečnou 60\\% daň na roky 2023–2025.",
+            E2 = "Koalice se dohodla na zdanění už za rok 2022. Ministr financí 19. 10. podpořil začátek v roce 2023.",
             E3 = "Poslanecká sněmovna schválila návrh daně.")
 # Datum t = 0 je vždy odvozeno z kalendáře událostí, v tabulce uvádíme rok jednou.
 uloz_tabulku(
@@ -282,7 +282,7 @@ uloz_tabulku(
   paste("Výnosy jsou logaritmické. Data jsou z roku 2022.",
         "Holmovu korekci provádíme zvlášť pro každý model a rodinu (H1 má 40 testů, H2 má 4). Tučně značíme p < 0,05.",
         "Pro závěry používáme GARCH-t s informacemi do dne před oknem, u H2 se složkou AR(1).",
-        "Křížek označuje souběžnou zprávu (E0a valná hromada ČEZ, E2 obrat vlády, E3 výsledky bank)."),
+        "Křížek označuje souběžnou zprávu (E0a valná hromada ČEZ, E2 protichůdné stanovisko MF, E3 výsledky bank)."),
   panel = unname(panel_tab2[matice$rada]), mezera = 4.5,
   nadhlavicka = list(modely, hl_okna),
   csv_d = tab2, csv_panel = hlavni$panel)
@@ -300,7 +300,7 @@ stopifnot(identical(sort(unique(ar_e1$datum)), as.Date(c("2022-10-06", "2022-10-
           max(abs(rozklad$AR0 + rozklad$AR1 - rozklad$`[0,+1]`)) < 1e-12,
           max(abs(rozklad$`AR-1` + rozklad$AR0 + rozklad$AR1 - rozklad$`[-1,+1]`)) < 1e-12)
 tab3 <- rozklad |> transmute(`Řada` = nazvy[rada],
-                             !!radky("AR 6. 10.", "$t=-1$", "(únik)")       := procento(`AR-1`),
+                             !!radky("AR 6. 10.", "$t=-1$", "(spekulace)")  := procento(`AR-1`),
                              !!radky("AR 7. 10.", "$t=0$", "(po oznámení)") := procento(AR0),
                              !!radky("AR 10. 10.", "$t=+1$")                := procento(AR1),
                              !!radky("CAR", "$[-1,0]$")                     := procento(`[-1,0]`),
@@ -310,9 +310,9 @@ uloz_tabulku(
   tab3 |> set_names(c("Řada", radky("6. 10.", "$t=-1$"), radky("7. 10.", "$t=0$"), radky("10. 10.", "$t=+1$"),
                       "$[-1,0]$", "$[0,+1]$", "$[-1,+1]$")),
   "tab3_rozklad_e1", "Denní a kumulované abnormální výnosy kolem oznámení daně (E1)", zdroj_data,
-  paste("Tržní model (OLS). Dne 6. 10. 2022 unikly parametry daně a Rada EU přijala nařízení EU 2022/1854.",
+  paste("Tržní model (OLS). Dne 6. 10. 2022 se objevila spekulace o výjimce pro ČEZ a Rada EU formálně přijala nařízení EU 2022/1854.",
         "První obchodní den po oficiálním oznámení byl 7. 10. Pro 10. 10. nemáme doloženou novou zprávu o dani.",
-        "Okna od úniku jsou exploratorní. Součty vycházejí z nezaokrouhlených výnosů."),
+        "Okna od čtvrtečního komentáře jsou exploratorní. Součty vycházejí z nezaokrouhlených výnosů."),
   nadhlavicka = c(" " = 1, "Denní AR (\\%)" = 3, "Kumulované CAR (\\%)" = 3),
   velikost = "\\small", csv_d = tab3)
 
@@ -369,7 +369,7 @@ uloz_tabulku(
 uloz_tabulku(
   tab2, "priloha_hlavni_vysledky_uplne", "Hlavní výsledky testů H1 a H2: odhady z OLS i GARCH-t", zdroj_data,
   paste("O závěru rozhoduje p GARCH-t po Holmovi (informace do dne před oknem, u rozdílu ČEZ - banky s AR(1) složkou).",
-        poznamka_holm, "Zkreslená okna: E0a [0, +1] valná hromada ČEZ, E2 obrat stanoviska vlády 19. 10. 2022,",
+        poznamka_holm, "Zkreslená okna: E0a [0, +1] valná hromada ČEZ, E2 protichůdné stanovisko MF 19. 10. 2022,",
         "E3 u bank výsledky KB a Erste."),
   panel = hlavni$panel, zarovnani = c("l", "l", "l", rep("r", 5), "c"), mezera = 4)
 
@@ -606,8 +606,8 @@ uloz_tabulku(
                   !!radky("předpověď", "$\\sigma$ (\\%)") := procento(sigma_predpoved), !!radky("$p$", "GARCH-t") := p_hodnota(p_GARCH),
                   `Otázka` = if_else(info == -1, "původní", "doplňková")),
   "priloha_e1", "Výnosy kolem E1 podle okna a informací pro předpověď volatility", zdroj_data,
-  paste("Původní otázka se týká oznámení. GARCH-t jsme doplnili po výsledcích stejně jako otázku zahrnující únik.",
-        "Pro předpověď volatility v GARCH-t zahrnují informace do t = -1 i únik 6. 10. 2022.",
+  paste("Původní otázka se týká oznámení. GARCH-t jsme doplnili po výsledcích stejně jako otázku zahrnující čtvrteční spekulaci.",
+        "Pro předpověď volatility v GARCH-t zahrnují informace do t = -1 i den spekulace 6. 10. 2022.",
         "Informace do t = -2 končí 5. 10. Odhady OLS se tím nemění. P-hodnoty uvádíme bez korekce."),
   panel = nazvy[e1$rada], zarovnani = c("l", "l", rep("r", 5), "l"), dlouha = TRUE)
 
@@ -803,10 +803,10 @@ uloz_graf(graf0, "graf0_casova_osa", 9.0)
 # Návrh titulku: Kumulované abnormální výnosy ČEZ a portfolia bank kolem hlavních událostí
 # Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
 # Poznámka: CAR z tržního modelu (OLS) zahrnuje i den t = −5. Hodnota k t = 0 tak obsahuje
-# i pět předchozích dní. Přerušovaná svislice označuje den události, tečkovaná únik u E1.
+# i pět předchozích dní. Přerušovaná svislice označuje den události, tečkovaná spekulaci u E1.
 popisky <- c(CEZ = "ČEZ", BANKY = "Portfolio bank")
 kratky_nazev <- c(E0a = "Anketa ČT", E0b = "Fiala pro ČT", E1 = "Oznámení MF",
-                  E2 = "Daň za rok 2022 a obrat", E3 = "Schválení Sněmovnou")
+                  E2 = "Spor o daň za 2022", E3 = "Schválení Sněmovnou")
 panely <- udalosti |> filter(id %in% udalosti_hlavni) |>
   mutate(panel = paste0(id, "  ·  ", kratky_nazev[id], "\n", datum_tex(t0), "  (", typ_zkratka[typ], ")"))
 car_graf <- cti("ar_udalosti") |> filter(udalost %in% udalosti_hlavni, rada %in% names(popisky)) |>
@@ -816,7 +816,7 @@ graf1 <- ggplot(car_graf, aes(t, 100 * CAR_od_zacatku, colour = rada, shape = ra
   geom_hline(yintercept = 0, colour = "#84939F", linewidth = 0.38) +
   geom_vline(xintercept = 0, colour = seda, linewidth = 0.36, linetype = "42") +
   geom_vline(data = unik, aes(xintercept = t), colour = seda, linewidth = 0.36, linetype = "13") +
-  geom_text(data = unik, aes(x = t, label = "únik"), y = -18, hjust = 1.18, size = 2.9, colour = seda, inherit.aes = FALSE) +
+  geom_text(data = unik, aes(x = t, label = "spekulace"), y = -18, hjust = 1.12, size = 2.8, colour = seda, inherit.aes = FALSE) +
   geom_line(linewidth = 0.56) +
   geom_point(size = 1.65, fill = "white", stroke = 0.65) +
   facet_wrap(~ panel, ncol = 3, axes = "all_x") +
@@ -839,7 +839,7 @@ uloz_graf(graf1, "graf1_car", 11.6)
 # od odhadu. Pro GARCH-t nejsou 95% intervalem z prediktivního rozdělení. O významnosti
 # rozhoduje p-hodnota po Holmovi v rodině H1 (40 testů pro každý model zvlášť).
 # Obě varianty GARCH používají informace do t = −1. Křížek † označuje okna se souběžnou zprávou
-# (E0a [0,+1] valná hromada ČEZ, E2 obrat stanoviska vlády 19. 10. 2022).
+# (E0a [0,+1] valná hromada ČEZ, E2 protichůdné stanovisko MF 19. 10. 2022).
 varianty_graf <- c("Hlavní (STOXX, 250 dní)"           = "OLS (plán)",
                    "Volatilita ex ante (05)"           = "Volatilita ex ante",
                    "GARCH-t, do dne před oknem"        = "GARCH-t (hlavní)",
@@ -920,10 +920,10 @@ uloz_graf(graf3, "graf3_placebo", 6.8)
 # --- Graf 4: grafická alternativa tabulky 3 ------------------------------------------------
 # Návrh titulku: Abnormální výnosy v jednotlivých dnech kolem E1 a za celé třídenní okno
 # Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
-# Poznámka: OLS. Dne 6. 10. vedle úniku informací přijala Rada EU nařízení 2022/1854.
+# Poznámka: OLS. Dne 6. 10. se vedle spekulace o výjimce pro ČEZ konalo formální přijetí nařízení EU 2022/1854.
 # První obchodní den po oznámení MF byl 7. 10. Pro 10. 10. chybí doložená nová zpráva
 # o dani. Třídenní okno je exploratorní. Jde o stejné odhady jako v tabulce 3.
-dny_e1 <- c("AR-1" = "6. 10.  ·  t = −1\nÚnik a nařízení EU", "AR0" = "7. 10.  ·  t = 0\nPo oznámení",
+dny_e1 <- c("AR-1" = "6. 10.  ·  t = −1\nSpekulace a EU", "AR0" = "7. 10.  ·  t = 0\nPo oznámení",
             "AR1" = "10. 10.  ·  t = +1\nDalší obchodní den", "[-1,+1]" = "CAR [−1, +1]\nTři dny celkem")
 rady_e1 <- c(CEZ = "ČEZ", KOMB = "KB", MONET = "Moneta", BANKY = "Portfolio bank", LS = "ČEZ − banky")
 graf4_data <- rozklad |> select(rada, all_of(names(dny_e1))) |>

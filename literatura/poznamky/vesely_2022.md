@@ -17,5 +17,6 @@
 - **web, záhlaví** · Článek vyšel 10. 8. v 10:59.
 - **web, první odstavec** · Stanjura potvrdil, že vláda zvažuje daň z neočekávaného zisku.
 - **web, druhý odstavec** · Ministr ji odlišil od obecného zvýšení daně pro celé odvětví. Zprávu lze popsat jako konkretizaci záměru.
+- **web, závěr rozhovoru** · Stanjura ve vysílání odmítl jmenovat konkrétní odvětví či firmy; redakční věta o energetickém či bankovním sektoru odkazuje pouze na jeho dřívější náznaky.
 
 [Zpět na přehled](prehled.md)

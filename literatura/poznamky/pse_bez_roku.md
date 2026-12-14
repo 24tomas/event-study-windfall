@@ -4,13 +4,13 @@
 
 Bez data · Online. Ověřeno 13. 12. 2026.
 
-[Online zdroj](https://www.pse.cz/indexy/popis-indexu)
+[Online zdroj – popis indexů](https://www.pse.cz/indexy/popis-indexu) · [Online zdroj – denní hodnoty PX](https://www.pse.cz/indexy/hodnoty-indexu)
 
-**Využití v práci** · 4.1 a 4.4, PX.
+**Využití v práci** · 4.1, 4.4 a příloha D, PX.
 
 **Odkaz do plánu** · O 100, 106 · C 740–745
 
-**Klíč** · `pse_bez_roku`
+**Klíč** · `pse_bez_roku`, `pse_px`
 
 ## Opora pro text
 

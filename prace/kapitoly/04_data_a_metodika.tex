@@ -1,14 +1,14 @@
 \section{Data a metodika}\label{sec:data-a-metodika}
 
-Zprávy o~dani i~jiné šoky zasahovaly ČEZ, Komerční banku (KB) a~Monetu ve stejné dny. Už slabá korelace abnormálních výnosů může vést k~příliš častému zamítání v~průřezovém testu \parencite{kolari2010}, proto se každá akcie i~portfolio bank posuzují vůči vlastní historii.
+Pokud se obě bankovní akcie v~den oznámení pohnou stejně, může jít o~reakci na jedinou společnou zprávu. Při společném datu události může i~slabá kladná korelace abnormálních výnosů vést v~průřezovém testu k~příliš častému zamítání nulové hypotézy \parencite{kolari2010}. Velikost odchylky se proto u~každé akcie i~u~portfolia bank posuzuje podle toho, jak tyto výnosy kolísaly v~minulosti.
 
 \subsection{Data a konstrukce řad}\label{sec:rady}
 
-Korunové ceny akcií \parencite{yahoo_bez_roku} byly po doplnění chybějící dividendy KB (příloha~\ref{sec:pril-data}) zarovnány na pražské obchodní dny. Podíl nulových výnosů (do $7\,\%$) na řídké obchodování neukazuje (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:popisna-statistika}). Trh zastupuje index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}, protože v~indexu PX mají sledované tituly velkou váhu a~část jejich pohybu by se připsala trhu.
+Za roky 2021--2022 je pro každou akcii k~dispozici 503~denních výnosů z~korunových cen \parencite{yahoo_bez_roku}, po doplnění chybějící dividendy KB (příloha~\ref{sec:pril-data}) zarovnaných na pražské obchodní dny. Podíl nulových výnosů u~hlavních titulů dosahuje nejvýše $7\,\%$ (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:popisna-statistika}); možné zpoždění pražských cen vůči evropskému trhu proto prověřuje i~model se zpožděným výnosem indexu. Akciové výnosy zohledňují dividendy, trh zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}, protože v~indexu PX mají sledované tituly velkou váhu a~část jejich pohybu by se připsala trhu.
 
-Logaritmické výnosy z~cen upravených o~dividendy lze sčítat v~čase, ne však průměrovat mezi akciemi. U~stejně váženého portfolia bank se proto logaritmuje až průměr prostých výnosů KB a~Monety. H2 testuje rozdíl výnosů ČEZ a~portfolia (LS), v~němž se společné pohyby zčásti odečtou a~jehož rozptyl zohledňuje závislost obou řad.
+Denní logaritmické výnosy z~cen upravených o~dividendy lze sčítat v~čase. U~portfolia bank se na začátku každé seance předpokládají stejné váhy; prosté výnosy obou bank se nejprve zprůměrují a~k~výsledku se před logaritmováním přičte jedna. Pro H2 se od logaritmického výnosu ČEZ odečte výnos portfolia bank, přičemž rozptyl této rozdílové řady (LS) zohledňuje i~souběžný pohyb obou stran.
 
-Zvlášť se sleduje Erste Group, zasažená jen přes Českou spořitelnu, a~pro kontrolu Vienna Insurance Group (VIG) a~Philip Morris ČR, na něž návrh nemířil \parencite[s.~4]{mf2022b}.
+Zvlášť se sleduje Erste Group kvůli expozici přes Českou spořitelnu \parencite[s.~56]{uvirova2024}, a~pro kontrolu Vienna Insurance Group (VIG) a~Philip Morris ČR, na něž návrh nemířil \parencite[s.~4]{mf2022b}.
 
 \subsection{Tržní model a abnormální výnosy}\label{sec:trzni-model}
 
@@ -16,7 +16,7 @@ Výnos očekávaný bez zprávy o~dani odhaduje tržní model metodou nejmenší
 \begin{equation}\label{eq:trzni-model}
   R_{it}=\alpha_i+\beta_i R_{mt}+\varepsilon_{it}.
 \end{equation}
-V~den $t$ značí $R_{it}$ výnos řady $i$, $R_{mt}$ výnos indexu, $\beta_i$ citlivost na trh a~$\varepsilon_{it}$ náhodnou odchylku. Od regrese CAPM se model liší jen tím, že neodečítá bezrizikovou sazbu, v~denních datech zanedbatelnou. Konstanta $\alpha_i$ proto není Jensenovou alfou, ale průměrným výnosem nad rámec trhu v~období odhadu.
+V~den $t$ značí $R_{it}$ výnos řady $i$, $R_{mt}$ výnos indexu, $\beta_i$ citlivost na trh a~$\varepsilon_{it}$ náhodnou odchylku. Stejně jako v~regresní podobě CAPM vyjadřuje $\beta_i$ citlivost výnosu akcie na pohyb trhu. Zde se pracuje přímo s~výnosy akcie a~indexu bez odečtení bezrizikové sazby; konstanta $\alpha_i$ udává výnos, který model předpovídá při nulovém výnosu indexu.
 
 Odhad z~250~seancí od 4.~5.~2021 do 29.~4.~2022 končí před květnovými úvahami o~rozdělení ČEZ \parencite{ct2022d}, předpokládá však, že parametry platily i~o~půl roku později. Abnormální výnos (AR) je rozdíl skutečného výnosu a~předpovědi modelu při daném pohybu trhu, tedy chyba předpovědi \parencite{mackinlay1997}.
 \begin{equation}\label{eq:ar-car}
@@ -32,37 +32,37 @@ Oboustranný $t$-test poměřuje CAR se směrodatnou chybou. K~denním šokům v
   \widehat{\mathrm{Var}}(CAR)=N\hat\sigma^2+
   \widehat{\mathrm{Var}}\!\left(N\hat\alpha+\hat\beta\sum_{t\in W}R_{mt}\right).
 \end{equation}
-Zde $N$ značí počet dnů a~$\hat\sigma^2$ odhad rozptylu chyb. Jsou-li chyby nezávislé, normální a~se stálým rozptylem, má statistika za nulové hypotézy Studentovo rozdělení s~248~stupni volnosti.
+Zde $N$ značí počet dnů a~$\hat\sigma^2$ odhad rozptylu chyb. Je-li očekávaná abnormální reakce nulová a~platí předpoklady nezávislých, normálních chyb se stálým rozptylem, má podíl CAR a~jeho směrodatné chyby Studentovo rozdělení s~248~stupni volnosti.
 
-AR lze odhadnout i~jako koeficient umělé proměnné pro den události \parencite{gelbach2013}. Nulové reziduum tohoto dne odhad rozptylu neovlivní a~dovoluje porovnat zprávy v~jediné regresi. U~H3 $F$-test ověřuje, zda se součet koeficientů při debatě o~zpětném zdanění (E2) rovná součtu při oznámení (E1) či hlasování (E3), a~znaménko rozdílu ukáže, která reakce byla zápornější.
+Každý den porovnávaných oken může mít v~regresi vlastní umělou proměnnou, jejíž koeficient zachytí AR při zachování odhadu tržního modelu z~předchozích seancí \parencite{gelbach2013}. U~H3 pak klasický $F$-test v~OLS (bez GARCH) ověřuje, zda se součet koeficientů při debatě o~zpětném zdanění (E2) rovná součtu při oznámení (E1) či hlasování (E3), a~znaménko rozdílu ukáže, která reakce byla zápornější.
 
 \subsection{Diagnostika a proměnlivá volatilita}\label{sec:volatilita}
 
-Regrese vyžaduje stacionární řady, proto pracuje s~výnosy. Jednotkový kořen u~nich test ADF zamítá, u~logaritmů cen nikoli (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:diagnostika}).
+U~akcií a~indexu test ADF v~hladinách logaritmů cen jednotkový kořen nezamítá, u~výnosů jej zamítá (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:diagnostika}).
 
 \tabulka{tab5}{Tržní model s~indexem STOXX Europe~600 (OLS) a~testy reziduí}
   {final_tab5_trzni_model}
   {Odhad za 250 obchodních dnů od 4.~5.~2021 do 29.~4.~2022. $\alpha$ je denní konstanta, $\sigma$ směrodatná odchylka reziduí. $t(\beta)$ testuje nulovou betu. Diagnostické $p$-hodnoty se posuzují na hladině $5\,\%$ bez korekce. Ljungův--Boxův test má 10~zpoždění, ARCH~LM pět.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
-Na trh reagovala nejcitlivěji KB s~betou blízkou jedné, nejméně Moneta s~$0{,}24$ (tabulka~\ref{tab:tab5}). KB přitom více kolísala i~po očištění o~trh, takže stejná odchylka je u~Monety ($\sigma=0{,}99\,\%$) překvapivější než u~KB ($1{,}65\,\%$). ČEZ rostl i~nad rámec trhu a~konstanta mu denně přičítá $0{,}23$~procentního bodu (p.~b.). Pokud růst nepokračoval, model ztráty po zprávách nadhodnocuje, za jedenáct seancí o~$2{,}55$~p.~b.
+Na trh reagovala nejcitlivěji KB s~betou blízkou jedné (index vysvětluje $29\,\%$ kolísání jejích výnosů), nejméně Moneta s~betou $0{,}24$ a~$R^2=6\,\%$ (tabulka~\ref{tab:tab5}). KB přitom více kolísala i~po očištění o~trh, takže stejná odchylka je u~Monety ($\sigma=0{,}99\,\%$) překvapivější než u~KB ($1{,}65\,\%$). Při nezměněné betě zvyšuje kladná konstanta ČEZ ($0{,}23$~procentního bodu, p.~b., denně) očekávaný výnos za jedenáct seancí o~$2{,}55$~p.~b. Pokud se dřívější růst vyčerpal, mohl proto model v~delších oknech ztráty nadhodnocovat (oddíl~\ref{sec:citlivost-vynos}).
 
-Jarqueův--Berův test zamítá normalitu u~všech pěti řad. Test výběrových kvantilů (SQ) ji nepotřebuje, protože v~něm rozhoduje pořadí AR mezi historickými rezidui \parencite{gelbach2013}. Dvoudenní CAR se zde obdobně řadí mezi součty sousedních dvojic. Test však předpokládá stejné kolísání jako v~období odhadu.
+Jarqueův--Berův test zamítá normalitu u~všech pěti řad. Test výběrových kvantilů (SQ) ji nepotřebuje, protože v~něm rozhoduje pořadí AR mezi historickými rezidui \parencite{gelbach2013}. Jako vlastní rozšíření se zde dvoudenní CAR řadí mezi součty překrývajících se sousedních dvojic. Test však předpokládá srovnatelné rozdělení odchylek jako v~období odhadu.
 
 Breuschův--Paganův test a~ARCH~LM u~většiny řad zjišťují proměnlivý rozptyl a~shlukování velkých odchylek. Denní rozptyl proto předpovídá model GARCH(1,1) \parencite{bollerslev1986}.
 \begin{equation}\label{eq:garch}
   h_{t+1}=\omega+a\varepsilon_t^2+b h_t.
 \end{equation}
-Vedle konstanty $\omega$ určují rozptyl váhy $a$ a~$b$, tedy jak silně vzroste po velké odchylce $\varepsilon_t$ a~jak pomalu její vliv doznívá. Varianta se Studentovým rozdělením (\garcht{}) připouští častější extrémy než normální \parencite{bollerslev1987} a~konstantu i~betu odhaduje znovu. U~LS přidává autoregresní člen AR(1) kvůli autokorelaci (Durbinův--Watsonův test, $p=0{,}004$).
+Veličina $h_{t+1}$ značí podmíněný rozptyl inovace; parametr $a$ určuje bezprostřední reakci na novou odchylku $\varepsilon_t$, $b$ váhu minulého rozptylu a~součet $a+b$ rychlost návratu předpovědi k~dlouhodobé úrovni. Varianta se Studentovým rozdělením (\garcht{}) připouští častější extrémy než normální \parencite{bollerslev1987} a~konstantu i~betu odhaduje znovu. U~LS přidává autoregresní člen AR(1) na základě Durbinova--Watsonova testu ($p=0{,}004$), ačkoli Ljungův--Boxův test na deseti zpožděních nezamítá.
 
 Parametry se odhadnou jednou, rozptyl se však přepočítává až do dne před oknem, takže test zohlední i~neklid těsně před zprávou. Rozptyl druhého dne už závisí na neznámém šoku z~prvního, a~$p$ se proto získává simulací (\hyperref[sec:predpoved]{příloha~\ref*{sec:pril-volatilita}}). Kontrolní odhad \textit{ex ante} využívá volatilitu dřívějších dnů mimo okna událostí.
 
 \subsection{Vyhodnocení hypotéz}\label{sec:rozhodovani}
 
-Protože s~počtem testů roste riziko chybného zamítnutí, omezuje Holmova korekce v~každé rodině testů pravděpodobnost alespoň jedné takové chyby na $5\,\%$ \parencite{holm1979}. Od nejnižšího $p$ postupuje do prvního nezamítnutí, s~hladinou vždy dělenou počtem zbývajících testů.
+Protože s~počtem testů roste riziko chybného zamítnutí, omezuje Holmova korekce při platných dílčích $p$-hodnotách v~každé rodině testů pravděpodobnost alespoň jedné takové chyby na $5\,\%$ \parencite{holm1979}. Od nejnižšího $p$ postupuje do prvního nezamítnutí, s~hladinou vždy dělenou počtem zbývajících testů.
 
 H1 zahrnuje 40~testů, H2 čtyři (E1 a~E2), H3 pak 16~exploratorních $F$-testů (příloha~\ref{sec:pril-testy}, tabulky~\ref{tab:h1} až~\ref{tab:h3}) a~kontrolní rodina 40~testů. Koriguje se zvlášť pro každý model a~včetně oken se souběžnou zprávou ($\dagger$). SQ se uvádí bez korekce, s~níž by v~H1 nemohl zamítnout (příloha~\ref{sec:pril-testy}).
 
 Hypotézy i~výběr firem předcházely výpočtu AR, letní propady ČEZ však již byly známé. Až po prvních výsledcích byl výběr zúžen na dvě krátká okna a~doplněny byly Holmova korekce i~oboustranný test H2. Po diagnostice a~placebo testech se původně kontrolní \garcht{} stal rozhodujícím, což korekce nezohledňuje.
 
-Velikost reakcí v~procentech i~korunách vyjadřují odhady OLS (příloha~\ref{sec:pril-data}, rovnice~\eqref{eq:kapitalizace}). H1 či H2 však podporuje jen záporný odhad v~\garcht{} bez souběhu, po korekci statisticky významný (oboustranné $p<0{,}05$). Nevýznamný výsledek nulovou reakci nedokazuje (oddíl~\ref{sec:sila}).
+Velikost reakcí v~procentech i~korunách vyjadřují odhady OLS (příloha~\ref{sec:pril-data}, rovnice~\eqref{eq:kapitalizace}). V~H1 a~H2 rozhoduje \garcht{}: hypotézu podporuje jen záporný odhad bez souběhu, po korekci statisticky významný (oboustranné $p<0{,}05$). H3 se hodnotí samostatně pomocí $F$-testů OLS. Nevýznamný výsledek nulovou reakci nedokazuje (oddíl~\ref{sec:sila}).

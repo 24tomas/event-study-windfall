@@ -21,7 +21,7 @@
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \tabulka[H]{h3}{Testy H3 pro neoficiální a oficiální zprávy (F-testy OLS)}
   {final_priloha_h3}
-  {Rozdíl v~p.~b. se počítá jako E2 minus E1 či E3. Všech 16~srovnání zahrnuje obrat vlády při E2.\\
+  {Rozdíl v~p.~b. se počítá jako E2 minus E1 či E3. Všech 16~srovnání zahrnuje protichůdné stanovisko ministra financí při E2. Při orientačním přepočtu s~volatilitou z~druhé části roku (\textit{ex post}, včetně pozdějších dnů) není po korekci statisticky významný žádný rozdíl.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 \small\singlespacing
@@ -48,7 +48,7 @@ V~použitém testu SQ se do každého chvostu započítává i~samotná událost
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \dlouhatabulka{e1}{E1 podle okna a dostupných informací ($p$ bez korekce)}
   {final_priloha_e1}
-  {$t=-1$ zahrnuje čtvrteční únik, $t=-2$ končí středou. Rozdíly jsou v~p.~b.\\
+  {$t=-1$ zahrnuje čtvrteční spekulaci o~výjimce pro ČEZ, $t=-2$ končí středou. $\sigma$ značí denní volatilitu, u~vícedenního okna odmocninu z~průměrného denního rozptylu. Rozdíly jsou v~p.~b.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
 
@@ -64,7 +64,7 @@ V~použitém testu SQ se do každého chvostu započítává i~samotná událost
 \setlength{\LTpost}{4pt}
 \dlouhatabulka{garch-varianty}{$p$-hodnoty podle modelu volatility a dostupných informací}
   {final_priloha_garch_varianty}
-  {Nahoře je $p$ bez korekce, v~závorce po Holmově korekci pro danou rodinu a~model.\\
+  {Nahoře je $p$ bez korekce, v~závorce po Holmově korekci pro danou rodinu a~model. Průběžný odhad ponechává konstantu a~betu z~OLS, parametry volatility a~u~LS i~AR(1) se znovu odhadují do dne před oknem.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
 
@@ -168,13 +168,13 @@ Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné 
 \setlength{\LTpost}{4pt}
 \dlouhatabulka{doplnkove}{Doplňkové události a Erste Group ($p$ bez korekce)}
   {final_priloha_doplnkove}
-  {Výnosy v~\%. U~schválení Senátem (E4a) a~podpisu prezidenta (E4b) nebyl odhadován \garcht{}.\\
+  {Výnosy v~\%. U~E2b (první seance po druhém čtení), schválení Senátem (E4a) a~podpisu prezidenta (E4b) vychází datování ze záznamů parlamentu \parencites{psp2022,psp2022c}[s.~33]{senat2022}; u~E4b byl použit den podpisu, přesný čas zveřejnění nebyl ověřen. Pro E4a a~E4b nebyl odhadován \garcht{}.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com a~ze zpráv citovaných v~kapitole~\ref{sec:dan-a-casova-osa}.}
 \endgroup
 
 \tabulka{okna}{Kumulované abnormální výnosy podle délky okna (OLS, v~\%)}
   {final_priloha_okna}
-  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí výnos ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
+  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech. U~portfolia bank při E3 v~okně $[-1,+1]$ ($\dagger$) činí $p$ v~OLS před korekcí $0{,}450$. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí výnos ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.

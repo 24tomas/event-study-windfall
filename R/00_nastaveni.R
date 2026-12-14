@@ -123,7 +123,7 @@ udalosti <- tribble(
   "E0c1", "neoficialni", as.Date("2022-08-10"),   FALSE,   "vse",        "10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ (doplňkově)",
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
   "E1",   "oficialni",   as.Date("2022-10-07"),   TRUE,    "vse",        "6. 10. 2022 (tisková zpráva MF v 18:15, po uzávěrce PSE): MF/Stanjura oznámil návrh a parametry daně",
-  "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. v 16:07 obrat stanoviska vlády",
+  "E2",   "neoficialni", as.Date("2022-10-19"),   TRUE,    "vse",        "18. 10. večer: koalice/Richterová – daň i za rok 2022; 19. 10. před aukcí Stanjura podpořil začátek 2023",
   "E2b",  "neoficialni", as.Date("2022-10-26"),   FALSE,   "vse",        "26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022 – změna očekávání ohledně konečné podoby a časové působnosti daně (pozitivní, doplňkově; Fio 27. 10. 2022)",
   "E3",   "oficialni",   as.Date("2022-11-04"),   TRUE,    "vse",        "4. 11. 2022: schválení Poslaneckou sněmovnou",
   "E4a",  "oficialni",   as.Date("2022-11-25"),   FALSE,   "vse",        "24. 11. 2022 večer: schválení Senátem po uzávěrce (poslední hlasování před přerušením v 17:48) -> t = 0 je 25. 11. (příloha)",
@@ -155,10 +155,10 @@ soubezne_zpravy <- tribble(
   as.Date("2022-08-09"), "firemni", c("CEZ", "LS"),                  "výsledky ČEZ za 2Q 2022",
   as.Date("2022-08-18"), "firemni", "VIG",                           "výsledky VIG",
   as.Date("2022-10-04"), "firemni", c("KOMB", "BANKY", "LS"),        "návrh dividendy KB 55,50 Kč",
-  as.Date("2022-10-06"), "danova",  rady_zdanene,                    "únik: daň 60 % pro 6 největších bank, ČEZ se „národnímu“ řešení zatím vyhne",
+  as.Date("2022-10-06"), "danova",  rady_zdanene,                    "spekulace v komentáři Fio: daň 60 % pro 6 největších bank, ČEZ by se mohl vyhnout",
   # politická dohoda Rady byla známá už 30. 9., 6. 10. šlo o formální přijetí
   as.Date("2022-10-06"), "makro",   rady_vse,                        "Rada EU formálně přijala nouzová opatření k cenám energií (nařízení 2022/1854)",
-  as.Date("2022-10-19"), "danova",  rady_zdanene,                    "obrat stanoviska vlády k dani za rok 2022 (Patria 16:07, před závěrečnou aukcí)",
+  as.Date("2022-10-19"), "danova",  rady_zdanene,                    "stanovisko ministra financí pro začátek daně v roce 2023 (iDNES, akt. 15:59, před závěrečnou aukcí)",
   as.Date("2022-10-27"), "firemni", c("MONET", "BANKY", "LS"),       "výsledky Monety za 3Q 2022",
   as.Date("2022-11-03"), "makro",   rady_vse,                        "rozhodnutí ČNB o sazbách",
   # Moneta 4. 11. výsledky nezveřejnila, ale výsledky dvou bank najednou jsou zprávou
