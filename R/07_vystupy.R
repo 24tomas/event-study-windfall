@@ -874,12 +874,10 @@ graf2 <- ggplot(graf2_data, aes(100 * CAR, varianta, shape = stav)) +
   scale_shape_manual(values = c(16, 21, 4), drop = FALSE, name = "Po Holmově korekci") +
   scale_y_discrete(expand = expansion(add = c(0.55, 0.90))) +
   scale_x_continuous(breaks = c(-20, -10, 0), labels = osa_cislo, expand = expansion(mult = 0.065)) +
-  labs(x = "CAR ČEZ (%)", y = NULL,
-       caption = "Úsečky ukazují CAR ± 1,96 SE bez korekce. Výplň bodu vychází z testu po Holmovi. † značí souběžnou zprávu.") +
+  labs(x = "CAR ČEZ (%)", y = NULL) +
   vzhled + theme(panel.grid.major.y = element_blank(), legend.position = "top", legend.location = "plot",
                  legend.title = element_text(face = "bold"), legend.justification = "center",
-                 plot.caption = element_text(hjust = 0.5, colour = seda, size = 8.5, margin = margin(t = 5)),
-                 plot.caption.position = "plot", panel.spacing = unit(3.2, "mm"))
+                 panel.spacing = unit(3.2, "mm"))
 uloz_graf(graf2, "graf2_volatilita", 9.1)
 
 # --- Graf 3: placebo dny ------------------------------------------------------------------

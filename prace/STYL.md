@@ -1,0 +1,32 @@
+# Stylový manuál pro celou práci
+
+Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z [druhého posudku, oddílu 7](feedback_2.md#7-stylový-manuál-pro-celou-práci).
+
+1. **Jedna věta = jeden logický vztah, ne jeden izolovaný údaj.**
+   Cílte na průměrnou délku věty **15–19 slov** se střídáním delších vysvětlujících souvětí (20–26 slov se spojkami *zatímco, přestože, neboť, takže, čímž*) a krátkých úderných point (8–11 slov). Pokud má více než polovina vět v podkapitole pod 12 slov, slučujte související věty k sobě.
+2. **Nejdřív *proč*, potom *jak* (zvlášť v metodice a datech).**
+   Každý oddíl i odstavec otevírejte otázkou, problémem nebo hlavní tezí (*proč potřebujeme portfolio / GARCH / krátká okna*), a teprve pak popište vzorec či technický postup. Nikdy nevkládejte technickou poznámku (např. *„reziduum je nulové“*) bez toho, aby čtenář ihned věděl, co z ní plyne.
+3. **Čistá dělba práce mezi kapitolami (nulové předbíhání a nulová duplicita).**
+   - *Kapitola 3* = jediný domov pro chronologii zpráv, datování a souběžné události (`†`).
+   - *Kapitola 4* = definice, rovnice, pravidla testování a diagnostika, která zdůvodňuje volbu testů. Výsledky reakcí na události patří až do kapitoly 5.
+   - *Kapitola 5* = výsledky, interpretace a citlivost (neopakovat definice z kap. 4 ani zpravodajské souhrny z kap. 3).
+   - *Kapitola 6* = číselné srovnání s literaturou, souhrnná omezení a závěr.
+4. **Hlídejte si slovní tiky a jednotnou terminologii.**
+   - *Statisticky významný / nevýznamný* pro výsledky testů ($p < 0{,}05$); *podporuje hypotézu* pro splnění celého rozhodovacího pravidla (směr + významnost + bez souběhu).
+   - Omezte sloveso **`vychází`** (max. 1× na stranu) a úplně vypusťte hovorové **`vychází na`**. Střídejte: *činí, dosahuje ztráty, představuje, vykazuje, odpovídá, klesá o, zůstává na úrovni*.
+   - Vyhýbejte se hovorovému *přibyla* (→ *byla doplněna*), hodnoticímu *díky* u poklesů (→ *na základě / v důsledku*) a neosobnímu trpnému patosu (*bylo zjištěno, že…* → věcný podmět *diagnostika ukazuje…*, *akcie reagovaly…*).
+5. **Pravidlo „tabulka na straně vs. tabulka v příloze“.**
+   Je-li tabulka přímo v kapitole (T1, T2, T4, T5), text **neopisuje řádky** – zdůrazní jen hlavní kontrast, extrém a ekonomický výklad a na zbytek odkáže. Je-li tabulka v příloze, klíčové číslo uveďte v textu a vždy odkažte přesně dvojicí *(příloha X, tabulka Y)*. U každé $p$-hodnoty v textu musí být zřejmý **model** (OLS / GARCH-t / SQ) a **stav korekce** (bez korekce / po Holmově korekci).
+6. **Zkratky zavést jednou a dál dodržovat.**
+   `Komerční banka (KB)`, `procentní bod (p. b.)`, `abnormální výnos (AR)`, `kumulovaný abnormální výnos (CAR)` zaveďte při prvním výskytu v práci (kap. 1 nebo 4) a už je znovu nerozepisujte. U kódů událostí (`E0a`, `E1`, `E2`, `E3`) připojujte při novém odstavci krátkou slovní oporu (*červnová anketa (E0a)*, *říjnové oznámení (E1)*), aby čtenář nemusel listovat zpět do tabulky T1.
+7. **Přirozené citování v APA 7.**
+   - Vědecké práce a diplomové práce (Schwert, MacKinlay, Bollerslev, Uvírová, Seeuws, De Vito et al., Allee et al.) střídavě začleňujte do věty pomocí `\textcite` i do závorky `\parencite`, u konkrétních čísel a tvrzení vždy se stranou (`s. 20–21`).
+   - Zpravodajské články a makléřské komentáře dávejte spíše do `\parencite` bez umělých lokátorů typu `perex` či `úvod`; v `.bib` zkraťte korporátní autory bez právních forem (`ČEZ`, `KB`, `Moneta`, `ČTK`, `MF ČR`, `Rada EU`, `Evropská komise`), aby závorky nenarušovaly tok vět.
+8. **Ekonomická interpretace má přednost před defenzivní brzdou.**
+   Každý empirický odstavec v kapitole 5 a 6 stavte v pořadí *hlavní zjištění → číselná opora → ekonomický význam → stručná hranice výkladu*. Opatrnost patří do jasného vymezení mezí, ne jako náhrada vlastní ekonomické úvahy.
+9. **Typografie, čeština a LaTeXová hygiena.**
+   - Hlídání vokalizace českých předložek před číslovkami (`ve 14,5 %`, `ve 30 %`, `se 40 testy`).
+   - Dvojice jmen vždy s pomlčkou (`--`: *Durbin–Watson*, *Jarqueův–Berův*, *Ljungův–Boxův*), `p-hodnota` se spojovníkem (`-`).
+   - Nepoužívat tvrdé `[H]` u plovoucích tabulek v hlavním textu ani lokální hacky `\interlinepenalty` a `trim` u grafů; grafy i tabulky mají mít jednotně sázené poznámky v LaTeXu a čistý grafický soubor bez duplicitní poznámky z R.
+10. **Průběžná kontrola rozpočtu 16 normostran (28 800 znaků).**
+    Před odevzdáním každé nové kapitoly si změřte její čistý text bez nadpisů, samostatných rovnic, tabulek, grafů a poznámek proti cílům v [osnově](../OSNOVA.md#rozpočet-čistého-textu) (2 000 + 3 000 + 2 200 + 5 400 + 13 500 + 2 700 znaků = 16 NS). Samostatné rovnice rozpočet nečerpají – neodsouvejte proto do přílohy klíčový vzorec, který zlepší srozumitelnost metodiky.

@@ -7,7 +7,7 @@ cd prace
 latexmk -pdf main.tex
 ```
 
-[Hlavní PDF](main.pdf) zatím obsahuje titulní stranu a nadpisy. Prázdný seznam literatury je záměrný. Po vložení první citace vybere Biber citované položky a přestane upozorňovat na prázdnou bibliografii. Při psaní můžeš odstranit dva dočasné řádky `\ifvystupy\else\clearpage\fi` v hlavním souboru, které oddělují bloky prázdných nadpisů.
+[Hlavní PDF](main.pdf) obsahuje [kapitolu 4](kapitoly/04_data_a_metodika.tex), [výsledky včetně citlivosti](kapitoly/05_vysledky.tex), citovanou literaturu a přílohy. Kapitoly 1–3 a 6 mají zatím jen nadpisy. Až budou první kapitoly napsané, odstraň z hlavního souboru dočasné oddělení prázdných nadpisů příkazem `\ifvystupy\else\clearpage\fi`. [Osnova](../OSNOVA.md) uvádí rozpočty znaků i návaznost kapitol.
 
 ## Citování
 
@@ -23,7 +23,7 @@ Italský případ zkoumá i další studie \parencite{devito2023}.
 Odhadovací okno má 260 obchodních dnů \parencite[s.~4]{devito2023}.
 ```
 
-U čísel, konkrétních tvrzení i doslovných citací přidej stranu. Když web nemá stránky, uveď dohledatelné místo, například `\parencite[část~181]{psp2022c}`. U abstraktu výslovně uveď, že je podkladem pouze abstrakt. Písmena za rokem určuje Biber podle citovaných prací. Koncovky klíčů v [literatura.bib](literatura.bib) nemusí odpovídat písmenům ve výsledném PDF.
+U parafráze se uvádí autor a rok. U doslovné citace nebo konkrétního údaje či tvrzení z delšího textu přidej příslušnou stranu. Webové zprávy bez stránek parafrázuj bez lokátoru. U abstraktu výslovně uveď, že je podkladem pouze abstrakt. Písmena za rokem určuje Biber podle citovaných prací. Koncovky klíčů v [literatura.bib](literatura.bib) nemusí odpovídat písmenům ve výsledném PDF.
 
 ## Tabulky a grafy
 

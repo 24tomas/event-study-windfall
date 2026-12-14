@@ -1,0 +1,139 @@
+\section{Výsledky}\label{sec:vysledky}
+
+Největší jednodenní propad akcií ČEZ mezi sledovanými událostmi následoval už po červnové anketě o~možném zdanění energetiky. Při listopadovém schválení návrhu se výnos ČEZ od očekávání téměř nelišil. Mezi těmito dvěma událostmi se změnilo i~to, jak velký pohyb ceny byl na trhu běžný. Právě na tom závisí hodnocení říjnového poklesu ČEZ i~rozdílu mezi ČEZ a~bankami.
+
+\subsection{Co vysvětluje tržní model}\label{sec:vysledky-model}
+
+Na pohyb evropského trhu reagovala z~trojice akcií nejcitlivěji KB, jejíž odhadnutá beta byla blízká jedné. U~ČEZ dosahovala $0{,}43$ a~u~Monety jen $0{,}24$ (tabulka~\ref{tab:tab5}). U~KB vysvětlil index $29\,\%$ variability denních výnosů, u~Monety jen $6\,\%$. Přesto výnosy KB více kolísaly i~po očištění o~pohyb trhu, jak ukazuje směrodatná odchylka reziduí. U~KB činila $1{,}65\,\%$, u~Monety $0{,}99\,\%$. Stejná odchylka od očekávaného výnosu by proto byla u~Monety za běžných podmínek překvapivější.
+
+U~ČEZ vysvětlil trh přibližně $12\,\%$ variability výnosů. Akcie v~odhadovacím období rostla i~nad rámec vývoje indexu, takže při nulovém výnosu trhu model předpovídá denní růst o~$0{,}232\,\%$. Pokud by tento růst nepokračoval, model by nadhodnocoval ztrátu po zprávě o~dani. Za jediný den přispívá konstanta k~očekávanému výnosu jen $0{,}23$~procentního bodu (p.~b.), za jedenáct obchodních dnů už $2{,}55$~p.~b. V~krátkých oknech má proto tento předpoklad menší vliv.
+
+Od června do prosince 2022 kolísaly AR ČEZ i~mimo sledovaná okna více než v~odhadovacím období. Po prudkém pohybu přitom mohla následovat další velká změna i~opačným směrem. Při stálém rozptylu by se takový obrat mohl jevit jako mimořádný i~v~období, kdy jsou podobné výkyvy častější (oddíl~\ref{sec:volatilita}). Velikost reakcí v~dalším textu popisují odhady OLS, zatímco o~podpoře H1 a~H2 rozhoduje \garcht{} po Holmově korekci (oddíl~\ref{sec:rozhodovani}).
+
+\subsection{Reakce na zprávy o dani (H1)}\label{sec:reakce-h1}
+
+V~grafu~\ref{graf:graf1} jsou u~ČEZ patrné prudké poklesy po obou letních zprávách a~po říjnovém oznámení návrhu, zatímco při listopadovém hlasování se křivka mění jen málo. U~portfolia bank se podobná série propadů neobjevuje. Denní AR odpovídá změně křivky od předchozího závěru. Výška křivky zahrnuje i~vývoj před zprávou, kdežto dvoudenní CAR v~tabulce~\ref{tab:tab2} se počítá až ode dne události.
+
+\graf{graf1}{Kumulované abnormální výnosy ČEZ a portfolia bank (OLS, v~\%)}
+  {final_graf1_car}
+  {Přerušovaná svislice označuje den události, tečkovaná únik u~E1. Vzestup křivky bank v~čase $t=-3$ u~E1 se časově shoduje s~návrhem mimořádné dividendy KB \parencite{pokorny2022}.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+
+\paragraph*{Letní zprávy o~energetice.} Po červnové anketě České televize (E0a) dosáhl jednodenní AR ČEZ $-12{,}01\,\%$ podle OLS a~$-11{,}90\,\%$ podle \garcht{}. V~obou modelech je pokles statisticky významný i~po korekci, v~\garcht{} s~$p=0{,}001$. Ke snížení ceny akcie přitom může stačit už to, že investoři považují budoucí zdanění za pravděpodobnější. I~když ještě neznají sazbu, mohou očekávat, že z~mimořádných zisků zbude akcionářům méně. Cenu ČEZ přitom mohla ovlivnit i~souběžná debata o~státní kontrole výroby elektřiny (kapitola~\ref{sec:dan-a-casova-osa}).
+
+Za dvě seance už záleží na volbě modelu. Část ztráty se totiž do úterního závěru vyrovnala, takže dvoudenní CAR činil v~OLS $-8{,}05\,\%$ a~v~\garcht{} $-7{,}85\,\%$. V~OLS zůstává pokles statisticky významný, zatímco v~\garcht{} se po korekci zvyšuje $p$ z~$0{,}002$ na $0{,}080$. Dvoudenní okno navíc zahrnuje valnou hromadu ČEZ, přestože samotný výsledek hlasování o~dividendě před závěrem obchodování znám nebyl (kapitola~\ref{sec:dan-a-casova-osa}).
+
+Po srpnovém výroku premiéra (E0b) přetrvala ztráta ČEZ i~ve druhé seanci. Za první den dosáhl AR v~OLS $-7{,}46\,\%$ a~v~\garcht{} $-7{,}38\,\%$. Předpověď denní volatility ČEZ v~\garcht{} však vzrostla z~červnových $1{,}14\,\%$ na $2{,}21\,\%$. Menší propad tak připadl na podstatně neklidnější období. V~OLS je i~po korekci statisticky významný, kdežto v~\garcht{} se jednodenní $p$ po úpravě za celou rodinu H1 zvýšilo z~$0{,}007$ na $0{,}275$.
+
+\paragraph*{Od návrhu ke schválení.} Po říjnovém oznámení parametrů daně (E1) ztrácel ČEZ dvě seance po sobě. Podle OLS činil AR za první den $-6{,}08\,\%$ a~CAR za oba dny $-10{,}70\,\%$. Oba poklesy jsou v~OLS statisticky významné i~po korekci. V~\garcht{} se odhady liší jen mírně, za první den činí $-6{,}06\,\%$ a~za oba dny $-10{,}62\,\%$. Po prudkém čtvrtečním růstu však model počítá s~větším kolísáním. Oba poklesy jsou proto v~\garcht{} statisticky nevýznamné už před korekcí ($p=0{,}103$ za první den a~$p=0{,}051$ za oba dny).
+
+\tabulka{tab2}{Abnormální výnosy v roce 2022 a oboustranné testy po Holmově korekci}
+  {final_tab2_hlavni_vysledky}
+  {Logaritmické výnosy v~\%, rozdíl ČEZ~$-$~banky v~p.~b. Tučně $p<0{,}05$. Korekce zvlášť pro každý model a~rodinu (H1 zahrnuje 40~testů včetně srpnových zpráv o~bankách v~příloze~\ref{sec:pril-testy}, H2 čtyři). \garcht{} využívá informace do $t=-1$, u~H2 i~AR(1). Značka $\dagger$ označuje valnou hromadu ČEZ (E0a), obrat vlády (E2) či výsledky bank (E3).\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+
+Proč přitom tabulka~\ref{tab:tab2} uvádí u~ČEZ v~obou oknech E1 po korekci v~\garcht{} dokonce $p=1{,}000$? Vysvětlení nabízí dvoudenní výsledek. Seřadí-li se 40~testů H1 podle neupravených $p$-hodnot od nejnižší, tento výsledek je šestý (příloha~\ref{sec:pril-testy}, tabulka~\ref{tab:h1}). Včetně něj zbývá v~pořadí ještě 35~testů, takže se tímto počtem násobí původní hodnota $0{,}051$. Součin přesahuje jedničku, a~proto se upravená hodnota zastaví na této horní hranici. Ani tak vysoké $p$ neznamená jistotu, že daň neměla na cenu vliv.
+
+Při debatě o~zpětném zdanění (E2) se naproti tomu mění i~znaménko výnosu ČEZ. Po prvním dni s~AR $-4{,}30\,\%$ následoval tak silný růst, že dvoudenní CAR dosáhl $+1{,}00\,\%$. Možnost zdanit už zisky běžného roku by pro akcionáře znamenala další náklad, zatímco návrat k~pozdějšímu začátku daně by jej odstranil. Protože se stanovisko vlády rychle změnilo (kapitola~\ref{sec:dan-a-casova-osa}), nelze z~denních cen určit, jakou část obratu vysvětluje každá ze zpráv.
+
+Při listopadovém schválení návrhu Sněmovnou (E3) se jednodenní výnos ČEZ od očekávání odchýlil jen o~$-0{,}45\,\%$. Rozdíl oproti červnu lze vysvětlit postupným promítáním očekávané regulace do ceny \parencite[s.~122--123]{schwert1981}. Pokud investoři se schválením již počítali, samotné hlasování změnilo vyhlídky akcionářů jen málo. I~daň s~velkým dopadem na budoucí zisky tak může v~den schválení vyvolat malou reakci.
+
+\paragraph*{Banky.} Po říjnovém oznámení návrhu byl jednodenní výnos portfolia bank kladný, stejně jako při listopadovém hlasování. Listopadovou reakci navíc nelze oddělit od vlivu výsledků KB a~Erste (kapitola~\ref{sec:dan-a-casova-osa}). Nejsilnější jednodenní pokles portfolia přišel při debatě o~zpětném zdanění (E2), kdy obě banky ztratily a~AR portfolia klesl na $-2{,}63\,\%$. V~neparametrickém testu SQ bez korekce je tento pokles statisticky významný ($p=0{,}032$). Po Holmově korekci zůstávají všechny poklesy bank v~H1 statisticky nevýznamné v~OLS i~v~\garcht{}. Závěr platí i~pro srpnové zprávy o~zdanění bank (příloha~\ref{sec:pril-testy}, tabulka~\ref{tab:h1}).
+
+U~ČEZ ukazuje test SQ bez korekce na neobvyklé ztráty po obou letních zprávách i~po říjnovém oznámení. Ze sedmi statisticky významných výsledků OLS po korekci zbývá po vyloučení souběžných zpráv pět. Jde o~tři zprávy, protože u~srpnového výroku a~říjnového oznámení se započítávají obě okna. V~rozhodující specifikaci podporuje H1 pouze první den po červnové anketě.
+
+\subsection{Říjnové oznámení (E1) a volba začátku okna}\label{sec:rozklad-e1}
+
+Čtvrteční AR ČEZ ve výši $+5{,}50\,\%$ mohl zčásti odrážet ranní spekulaci o~výjimce z~daně. Její vliv nelze oddělit od vlivu opatření Rady EU k~cenám energií (kapitola~\ref{sec:dan-a-casova-osa}). Pokud někteří investoři s~výjimkou počítali, večerní zveřejnění návrhu je mohlo přimět k~přehodnocení vyhlídek ČEZ. Páteční pokles by pak zčásti představoval návrat k~ocenění před čtvrteční spekulací. Podobně obrat vykládal i~následující ranní přehled Fio banky \parencite{fio2022f}.
+
+\graf{graf4}{Denní reakce a třídenní výnos kolem říjnového oznámení (E1)}
+  {final_graf4_rozklad_e1}
+  {Denní AR se sčítají před zaokrouhlením. Rozdíl ČEZ~$-$~banky je v~p.~b.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+
+Páteční ztráta se měří od zvýšené čtvrteční ceny. Při srovnání se středečním závěrem se první dva pohyby v~grafu~\ref{graf:graf4} téměř vyrovnají a~CAR ČEZ za čtvrtek a~pátek činí jen $-0{,}58\,\%$. Čtvrteční růst přitom ovlivnil i~měřítko, podle kterého se páteční pohyb posuzuje. S~údaji do středy předpovídal model \garcht{} na pátek volatilitu $2{,}33\,\%$, po zahrnutí čtvrtka už $3{,}90\,\%$. Stejný čtvrteční skok tak zvětšil ztrátu měřenou od oznámení a~současně snížil její statistickou významnost.
+
+Za tři seance klesl CAR ČEZ na $-5{,}20\,\%$, přičemž většina ztráty připadla na pondělí 10.~října s~AR $-4{,}62\,\%$. V~dobových přehledech Fio banky je pro tento den doloženo snížení cílové ceny ČEZ, žádná nová zpráva o~dani se v~nich však neobjevuje \parencite{fio2022f,fio2022}. Pondělní pokles proto nelze spolehlivě označit za opožděnou reakci na daň.
+
+U~bank se v~těchto třech dnech za malým poklesem portfolia ($-0{,}94\,\%$) skrývají opačné pohyby. Zatímco u~KB dosáhl CAR $+2{,}12\,\%$, u~Monety je to $-4{,}00\,\%$. Výnosy obou titulů se začaly rozcházet už ve čtvrtek před zveřejněním návrhu, kdy oslabila především Moneta. Malá ztráta portfolia tak vznikla tím, že se při stejných vahách obě reakce zčásti vyrovnaly (příloha~\ref{sec:pril-e1}, tabulka~\ref{tab:tab3}).
+
+Třídenní okno bylo součástí plánu, jeho výklad jako reakce od úniku informace je však exploratorní. Totéž platí pro součet za čtvrtek a~pátek a~pro předpověď s~údaji pouze do středy (příloha~\ref{sec:pril-e1}, tabulka~\ref{tab:e1}). Rozdíl mezi předpověďmi popisuje příloha~\ref{sec:pril-volatilita}. Pro srovnání ČEZ s~bankami zůstávají rozhodující krátká okna začínající v~pátek.
+
+\subsection{Rozdíl mezi ČEZ a bankami (H2) a povaha zpráv (H3)}\label{sec:vysledky-h2-h3}
+
+Po představení návrhu (E1) zaostal ČEZ za portfoliem bank v~obou oknech, tedy ve směru předpokládaném H2. Podle OLS činil rozdíl za první den $-6{,}82$~p.~b. a~za dvě seance $-10{,}63$~p.~b. V~obou případech je po korekci statisticky významný v~OLS i~ve variantě \textit{ex ante} (oddíl~\ref{sec:volatilita}). Ve čtvrtek ovšem ČEZ banky výrazně předstihl, což v~\garcht{} zvýšilo předpověď kolísání rozdílu pro pátek. V~tomto modelu je tak i~jednodenní rozdíl $-7{,}24$~p.~b. po korekci statisticky nevýznamný ($p=0{,}370$). Totéž platí za obě seance při rozdílu $-10{,}99$~p.~b. ($p=0{,}339$, příloha~\ref{sec:pril-testy}, tabulka~\ref{tab:h2}).
+
+Prostý rozdíl pátečních odhadů \garcht{} pro ČEZ a~banky v~tabulce~\ref{tab:tab2} činí pouze $-6{,}47$~p.~b. V~samostatném modelu rozdílové řady (oddíl~\ref{sec:volatilita}) zvyšuje čtvrteční náskok ČEZ prostřednictvím členu AR(1) očekávaný páteční rozdíl o~$0{,}67$~p.~b. (příloha~\ref{sec:pril-volatilita}, parametry v~tabulce~\ref{tab:garch}). Čím vyšší je očekávaný náskok ČEZ, tím větší je při stejných pátečních výnosech odchylka směrem dolů. Ani po vypuštění členu AR(1) se závěr testu nemění.
+
+Jedním z~vysvětlení rozdílu při E1 je odlišná míra překvapení. Zatímco po srpnové debatě už mohli investoři se zdaněním bank počítat, u~ČEZ ještě připadala v~úvahu výjimka (kapitola~\ref{sec:dan-a-casova-osa}). Informace o~zahrnutí ČEZ do návrhu tak mohla změnit očekávání jeho akcionářů více. Samotný rozdíl výnosů proto nevypovídá o~tom, která firma měla nakonec odvést větší část zisku.
+
+Při debatě o~zpětném zdanění (E2) se náskok bank ztratil už následující den. Rozdíl v~OLS se změnil z~$-1{,}68$~p.~b. za první den na $+1{,}78$~p.~b. za obě seance. Stejný obrat zachycuje také \garcht{}, v~obou modelech jsou však rozdíly po korekci statisticky nevýznamné. Listopadové hlasování (E3) bylo ze srovnání H2 vynecháno kvůli souběhu s~výsledky bank.
+
+Pro H3 je podstatné, zda po neoficiální zprávě následoval zápornější výnos než po oficiálním kroku. Letní poklesy ČEZ by tomuto výkladu odpovídaly, plánované srovnání se však týká jen zpráv společných ČEZ i~bankám. Neoficiální zprávy v~něm proto zastupuje pouze E2, během níž se navíc změnilo stanovisko vlády. Vliv povahy sdělení se tak v~každém srovnání prolíná s~jeho obsahem a~mírou překvapení.
+
+Ze šestnácti $F$-testů v~OLS jsou po Holmově korekci statisticky významné dva (příloha~\ref{sec:pril-testy}, tabulka~\ref{tab:h3}). U~ČEZ dosáhl dvoudenní rozdíl E2 oproti E1 $+11{,}71$~p.~b. ($p<0{,}001$). Větší ztráta tedy připadla na oficiální oznámení, což je opačný směr, než předpokládá H3. U~Monety je naopak jednodenní rozdíl E2 oproti E3 záporný, $-4{,}27$~p.~b. ($p=0{,}041$). Do obou oken u~Monety však zasahují souběžné zprávy.
+
+\subsection{Ekonomická velikost reakcí}\label{sec:kapitalizace}
+
+\tabulka[!htbp]{tab4}{Odhadovaná abnormální změna tržní kapitalizace (OLS, v~mld.~Kč)}
+  {final_tab4_ekonomicka_velikost}
+  {Bodové odhady bez ohledu na statistickou významnost. U~bank se sčítají změny KB a~Monety, napříč událostmi se částky nesčítají. Značka $\dagger$ označuje souběh zpráv.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~výročních zpráv \parencites[s.~20]{cez2023}[s.~46]{kb2023}[s.~100]{moneta2023}.}
+
+Před červnovou anketou měla společnost ČEZ tržní kapitalizaci $631{,}1$~mld.~Kč. V~pondělí její hodnota klesla o~$68{,}9$~mld.~Kč, přestože podle vývoje evropského trhu měla mírně vzrůst. Oproti očekávání z~OLS tak byla nižší o~$71{,}7$~mld.~Kč, tedy přibližně o~$11\,\%$ výchozí kapitalizace (tabulka~\ref{tab:tab4}). Po říjnovém oznámení činila odhadovaná abnormální změna tržní kapitalizace za dvě seance $-50{,}8$~mld.~Kč. I~když byl říjnový pokles v~\garcht{} po korekci statisticky nevýznamný, pro akcionáře šlo o~značnou ztrátu.
+
+Červnový a~říjnový odhad nelze sečíst a~výsledek vykládat jako očekávanou platbu daně. Každá nová zpráva mohla změnit ocenění téže budoucí povinnosti. Zatímco v~červnu se mohla změnit především očekávání, zda daň vůbec vznikne, v~říjnu se upřesňovalo, na koho a~v~jakém rozsahu dopadne.
+
+U~bank může převod do korun změnit i~znaménko výsledku. Za dvě seance po říjnovém oznámení dosáhl CAR stejně váženého portfolia $-0{,}07\,\%$, zatímco součet abnormálních změn tržní kapitalizace je $+1{,}9$~mld.~Kč. Rozdíl vysvětluje odlišná váha bank při přepočtu do korun (příloha~\ref{sec:pril-data}, rovnice~\eqref{eq:kapitalizace}). Před oznámením měla KB tržní kapitalizaci $129{,}2$~mld.~Kč a~Moneta $37{,}0$~mld.~Kč. V~korunovém součtu proto převážilo posílení větší z~obou bank.
+
+\subsection{Vyhodnocení hypotéz}\label{sec:vyhodnoceni}
+
+Částečná podpora H1 se opírá o~jednodenní propad ČEZ po červnové anketě. U~bank zůstává otevřené, zda byl případný pokles příliš malý na to, aby jej testy zachytily. U~H2 závisí hodnocení říjnového zaostání ČEZ za bankami na odhadu volatility. V~rozhodující specifikaci nebyl rozdíl statisticky významný, takže H2 nezískala podporu. Pro posouzení H3 chybějí další srovnatelné neoficiální zprávy. Oddíl~\ref{sec:citlivost} ukazuje, které z~těchto závěrů se mění při jiných předpokladech o~výnosech a~jejich kolísání.
+
+\subsection{Citlivost závěrů}\label{sec:citlivost}
+
+Velikost odhadované ztráty ČEZ se při změně způsobu výpočtu očekávaného výnosu většinou mění jen málo. Pro posouzení statistické významnosti je mnohem důležitější, s~jak velkým kolísáním se v~den zprávy počítá. Rozdíl mezi oběma vlivy je nejlépe patrný při srovnání červnové a~říjnové reakce.
+
+\subsubsection{Očekávaný výnos}\label{sec:citlivost-vynos}
+
+Stabilitu červnového výsledku lze posoudit na variantách, které mění období odhadu nebo způsob zachycení pohybu trhu. Při zkrácení odhadovacího okna na 120~dnů činil jednodenní AR ČEZ po anketě (E0a) $-12{,}06\,\%$. Při použití samotného roku 2021 je to $-11{,}95\,\%$. Ani po vypuštění kladné konstanty se ztráta příliš nezmenší ($-11{,}78\,\%$). Pro případ, že pražské kurzy zachycují část evropského vývoje až následující den, byla použita i~omezená varianta postupu, který popisuje \textcite[s.~203--204]{dimson1979}. Po přidání výnosu indexu z~předchozí seance se odhad změnil na $-12{,}10\,\%$ (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:robustnost-cez}).
+
+Ve všech těchto variantách OLS zůstává po korekci statisticky významných stejných pět poklesů ČEZ v~oknech bez označeného souběhu zpráv. Malý vliv má také měna indexu, neboť největší změna jednodenního AR po přepočtu do korun činí u~letních a~říjnových zpráv přibližně $0{,}06$~p.~b. Nejvíce se odhad mění při listopadovém hlasování (E3), a~to o~$0{,}23$~p.~b. I~zde zůstává reakce blízká nule (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:mena}).
+
+Větší rozdíl vzniká při použití domácího indexu PX. Část červnového propadu ČEZ pak model přičte vývoji trhu (oddíl~\ref{sec:rady}) a~AR ČEZ se zmírní na $-9{,}85\,\%$. Stejný mechanismus může u~ostatních titulů zdánlivě zlepšit výsledek, protože klesá výnos, s~nímž se srovnávají. Pro srovnání s~bankami v~zahraničí byl použit také burzovně obchodovaný fond (ETF) sledující evropské banky. Ani vůči odvětví není pokles portfolia bank po korekci statisticky významný. Tato varianta H1 zahrnuje jen 30~testů, protože se týká výhradně bank (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:robustnost-banky}).
+
+\subsubsection{Volatilita}\label{sec:citlivost-volatilita}
+
+\graf{graf2}{Abnormální výnosy ČEZ a jejich statistická významnost podle modelu volatility}
+  {final_graf2_volatilita}
+  {Úsečky značí CAR $\pm\,1{,}96$~směrodatné chyby bez korekce, plný bod $p<0{,}05$ po Holmově korekci. Značka~$\times$ upozorňuje na nejistý odhad \textit{ex ante} ze 13~dnů, $\dagger$ na souběh zpráv.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+
+V~grafu~\ref{graf:graf2} leží body pro tutéž událost většinou blízko sebe, délka úseček se však mezi modely výrazně liší. Zvlášť dobře je to vidět po říjnovém oznámení (E1), kdy odhady zůstávají podobné i~při podstatně větší nejistotě v~modelech GARCH. Statistickou významnost po korekci ukazuje výplň bodu. I~když úsečka neprotíná nulu, může být bod prázdný, protože úsečky korekci nezohledňují a~v~\garcht{} navíc neodpovídají přesným kvantilům prediktivního rozdělení.
+
+Jednodenní červnový pokles (E0a) je statisticky významný ve všech zobrazených variantách. U~srpnové reakce (E0b) už záleží i~na tom, jak často model připouští mimořádně velké odchylky. V~GARCH s~normálním rozdělením činí po korekci pro první den $p=0{,}009$, v~\garcht{} s~těžšími chvosty $p=0{,}275$. Při říjnovém oznámení (E1) není pokles ČEZ po korekci statisticky významný v~žádné ze zkoumaných variant GARCH.
+
+U~rozdílu ČEZ a~bank se při E1 závěr mění i~v~rámci téhož modelu. Jestliže se předpověď v~\garcht{} opře pouze o~údaje do $t=-6$, je rozdíl statisticky významný v~obou oknech (v~obou po korekci $p=0{,}010$, příloha~\ref{sec:pril-volatilita}, tabulka~\ref{tab:garch-varianty}). Předpověď tak pomíjí pět posledních seancí včetně čtvrtečního růstu ČEZ. Pro posouzení překvapení po zveřejnění návrhu je podstatné, že před páteční seancí už byl tento výkyv znám.
+
+\subsubsection{Placebo dny a síla testů}\label{sec:sila}
+
+V~odhadovacím okně se podíly zamítnutí u~tří řad v~grafu~\ref{graf:graf3} pohybují mezi $4{,}0\,\%$ a~$6{,}8\,\%$. Od června do prosince 2022 zůstalo mimo vybraná okna 69~seancí, v~nichž se výsledky testů rozcházejí. U~ČEZ zamítal klasický $t$-test ve~$14{,}5\,\%$ dnů a~test SQ v~$11{,}6\,\%$. Při zohlednění předchozího kolísání v~\garcht{} klesá podíl na $7{,}2\,\%$, tedy přibližně na polovinu oproti OLS.
+
+\graf{graf3}{Podíl zamítnutí v jednodenních placebo testech bez korekce}
+  {final_graf3_placebo}
+  {Úsečky značí orientační 95\% binomické intervaly. V~odhadovacím okně se testovaný den u~OLS a~SQ z~odhadu vynechával, parametry \garcht{} byly odhadnuty z~celého okna.\\
+  Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
+
+Sedm z~deseti zamítnutí OLS u~ČEZ přitom připadá na září (příloha~\ref{sec:pril-volatilita}, tabulka~\ref{tab:placebo-mesice}). Právě tehdy se projednávaly stropy příjmů výrobců elektřiny a~český návrh mimořádné daně \parencite{komise2022a,ePatnact2022}. Akcie ČEZ tedy mohly i~mimo vybraná okna reagovat na nové informace. Z~četnosti zamítnutí nelze přímo vyčíst, kolikrát se test zmýlil.
+
+U~portfolia bank je pořadí opačné. Model \garcht{} zamítal v~$11{,}6\,\%$ dnů, kdežto OLS v~$8{,}7\,\%$. Odhadnutá váha předchozího rozptylu $b$ je téměř nulová, takže pro předpověď je rozhodující velikost poslední neočekávané změny výnosu. Po klidném dni může předpověď volatility klesnout až k~$0{,}75\,\%$, zatímco OLS stále počítá s~$1{,}09\,\%$ (příloha~\ref{sec:pril-volatilita}, graf~\ref{graf:graf5} a~tabulka~\ref{tab:garch}). Při tak nízké předpovědi stačí k~zamítnutí i~menší pohyb. Ve všech čtyřech dnech, kdy zamítl jen \garcht{}, předpovídal nižší volatilitu než OLS, zatímco ve dvou dnech s~opačným výsledkem testů byl poměr obrácený.
+
+Také u~rozdílu ČEZ a~bank zůstává podíl zamítnutí v~\garcht{} zvýšený ($11{,}6\,\%$). Nižší četnost zamítnutí u~ČEZ proto nelze zobecnit na všechny řady. U~bank se však závěr o~H1 volbou modelu nemění. Ani v~OLS, ani při volatilitě \textit{ex ante} není po korekci žádná ze záporných reakcí bank statisticky významná (příloha~\ref{sec:pril-testy}, tabulka~\ref{tab:h1}).
+
+Pro výklad těchto výsledků je důležité, jak velkou ztrátu by test dokázal zachytit. Při hranici prvního kroku Holmovy korekce by jednodenní test OLS odhalil skutečný pokles portfolia bank o~$3\,\%$ jen přibližně ve~$30\,\%$ případů. Pro říjnové oznámení (E1) dosahuje v~\garcht{} kritická velikost jednodenního pohybu v~prvním kroku $6{,}0\,\%$ u~bank a~$19{,}2\,\%$ u~ČEZ (příloha~\ref{sec:pril-volatilita}, tabulka~\ref{tab:sila-testu}). Tato hranice je v~celé rodině nejpřísnější a~v~dalších krocích se snižuje. Statistická nevýznamnost tak u~bank ponechává prostor i~pro ekonomicky citelnou ztrátu.
+
+\subsubsection{Kontrolní firmy}\label{sec:kontrolni-firmy}
+
+Ve dnech událostí byly stejným postupem posouzeny také akcie VIG a~Philip Morris ČR, u~letních zpráv o~energetice i~banky. Pokud by všechny nulové hypotézy platily a~testy dodržovaly hladinu $5\,\%$, připadala by na 40~testů v~průměru dvě zamítnutí. Před korekcí byly statisticky významné tři výsledky v~OLS a~dva v~\garcht{}. Jejich počet tedy sám o~sobě neukazuje na společný pohyb kontrolních titulů (příloha~\ref{sec:pril-data}, tabulka~\ref{tab:kontrolni}).
+
+Po korekci zůstal statisticky významný jediný výsledek, a~to dvoudenní růst Monety po červnové anketě (E0a) v~OLS. Za první den činil AR jen $+0{,}30\,\%$, za obě seance však CAR v~OLS dosáhl $+6{,}06\,\%$. Upravená hodnota v~OLS je $p=0{,}001$, v~\garcht{} $p=0{,}184$. Dobový komentář pro úterní růst neuvádí konkrétní firemní zprávu \parencite{fio2022e}. Růst Monety se od propadu ČEZ lišil směrem i~načasováním.
