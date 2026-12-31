@@ -2,7 +2,7 @@
 
 **Podrobná osnova seminární práce a příprava k obhajobě** · Pro všechny kapitoly platí [stylový manuál STYL.md](prace/STYL.md).
 
-Tomáš Gabriel · Empirické finance, VŠE · pracovní verze k 14. 12. 2026
+Tomáš Gabriel · 1FP414 Empirické finance II, VŠE · pracovní verze k 14. 12. 2026
 
 **Stav rukopisu k 14. 12. 2026.** Všech šest kapitol je napsáno a zkráceno. [Rozpočet](#rozpočet-čistého-textu) uvádí naměřenou délku před redakcí a po ní. [Rozpis škrtů](#plán-závěrečného-krácení) zachycuje i změny v jednotlivých oddílech výsledků. Citlivost uzavírá kapitolu 5 jako oddíl 5.5, souhrn H1–H3 je v oddílu 6.1. Podrobnější poznámky níže slouží také k obhajobě.
 

@@ -1,6 +1,6 @@
 # Event study: reakce akcií ČEZ a českých bank na daň z neočekávaných zisků (windfall tax, 2022)
 
-Seminární práce, Empirické finance (VŠE, ZS 2026/27). Autor: Tomáš Gabriel.
+Seminární práce, 1FP414 Empirické finance II (VŠE, ZS 2026/27). Autor: Tomáš Gabriel.
 Práce, komentáře v kódu i komunikace se mnou: **česky**. Výpočty: **R**.
 Odevzdání **31. 12. 2026**, ústní zkouška (hlavně obhajoba práce) **19. 1. 2027**.
 Cíl: výpočty hotové do 20. 12., pak psaní.
