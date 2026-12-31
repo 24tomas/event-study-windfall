@@ -44,7 +44,7 @@ Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od prvn
 
 ## Soupis poznámek
 
-**Metody a ekonometrie** · [mackinlay1997](mackinlay_1997.md), [brown1985](brown_1985.md), [corrado1989](corrado_1989.md), [kothari2007](kothari_2007.md), [boehmer1991](boehmer_1991.md), [dimson1979](dimson_1979.md), [gelbach2013](gelbach_2013.md), [bartholdy2007](bartholdy_2007.md), [kolari2010](kolari_2010.md), [schwert1981](schwert_1981.md), [binder1985](binder_1985.md), [kiss2025](kiss_2025.md), [marek2020](marek_2020.md), [holm1979](holm_1979.md), [bollerslev1986](bollerslev_1986.md), [bollerslev1987](bollerslev_1987.md).
+**Metody a ekonometrie** · [mackinlay1997](mackinlay_1997.md), [brown1985](brown_1985.md), [corrado1989](corrado_1989.md), [kothari2007](kothari_2007.md), [boehmer1991](boehmer_1991.md), [dimson1979](dimson_1979.md), [gelbach2013](gelbach_2013.md), [bartholdy2007](bartholdy_2007.md), [kolari2010](kolari_2010.md), [schwert1981](schwert_1981.md), [binder1985](binder_1985.md), [kiss2025](kiss_2025.md), [marek2020](marek_2020.md), [holm1979](holm_1979.md), [bollerslev1986](bollerslev_1986.md), [bollerslev1987](bollerslev_1987.md), [engle1982](engle_1982.md).
 
 **Česká diskuse a srovnávací literatura** · [devito2023](devito_2023.md), [allee2024](allee_2024.md), [chronopoulos2019](chronopoulos_2019.md), [capelleblancard2017](capelleblancard_2017.md), [uvirova2024](uvirova_2024.md), [seeuws2025](seeuws_2025.md), [havlik2024](havlik_2024.md), [slintakova2024](slintakova_2024.md), [seeuws2025b](seeuws_2025b.md).
 

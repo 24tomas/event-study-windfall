@@ -23,7 +23,7 @@ Přijatý rukopis z 19. 10. 2023. Titulní list píše „Liva“, ale [záznam 
 - **s. 4, rov. 1–2 a s. 13, příloha A** · Výnos banky je přirozený logaritmus cenového poměru. CAR je součet odchylek od tržního modelu za [−1,+1].
 - **s. 5–6, 19, tab. 1** · Tržní data pocházejí z Datastreamu, účetní údaje z BankFocus. Tabulka 1 vykazuje 16 pozorování.
 - **s. 6, výklad obr. 1 a 2** · Autoři popisují pokles výnosů kolem 7 % a CAR kolem −3 %. Kvalitativní závěr se nemění mezi rovnými a kapitalizačními vahami.
-- **s. 4–7, tab. 2–3 na s. 20–21** · V průřezu dávají reakci do vztahu s očekávanou zátěží. Ověřují výsledek také s indexem EuroStoxx.
+- **s. 4–7, tab. 2–3 na s. 20–21** · V průřezu dávají reakci do vztahu s očekávanou zátěží. Ověřují výsledek také s indexem EuroStoxx, ale jen pro průřezovou regresi (tab. 3, pozn. 11 na s. 7), ne pro úroveň CAR −3 %.
 - **s. 6, 19** · **v PDF není** · Hodnota −7 % není přesný průměr ze sloupce Mean v tab. 1. U Returns je tam −4,792 %. Pro srovnání CAR použít přibližné −3 % ze s. 6.
 
 ## Jak výsledek číst v této práci

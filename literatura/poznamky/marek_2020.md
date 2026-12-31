@@ -21,6 +21,8 @@ Název, autoři, rok, ročník, číslo a DOI na s. 332. Poslední strana 349.
 - **s. 332** · Článek analyzuje 14 hlavních titulů PSE v období od listopadu 2012 do prosince 2018.
 - **s. 332** · Informační šoky identifikuje statisticky pomocí testu swapové variance.
 - **s. 332** · Po kladných i záporných šocích autoři nacházejí opožděné přizpůsobení. U záporných šoků trvá krátce.
+- **s. 346, panel B obr. 3** · Abnormální výnos portfolií po záporných skocích je významný (α = 0,01) jen pro držbu 1D–3D (pxW).
+- **s. 347, závěr** · Nedostatečná reakce na záporné šoky trvá „only 1-3 days“, na kladné déle (10–60 dní).
 
 ## Jak výsledek číst v této práci
 

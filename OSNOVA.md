@@ -4,7 +4,7 @@
 
 Tomáš Gabriel · Empirické finance, VŠE · pracovní verze k 14. 12. 2026
 
-**Stav rukopisu.** [Dosavadní poznatky](prace/kapitoly/02_dosavadni_poznatky.tex), [Daň a časová osa](prace/kapitoly/03_dan_a_casova_osa.tex), [Data a metodika](prace/kapitoly/04_data_a_metodika.tex) a [Výsledky](prace/kapitoly/05_vysledky.tex) jsou napsané. Citlivost uzavírá výsledky jako oddíl 5.6. Ekonomický výklad tržního modelu stojí u tabulky ve 4.4. Další [krácení kapitoly 5](#plán-závěrečného-krácení) přijde na řadu až po dopsání všech kapitol. Výklad vždy rozlišuje velikost reakce, statistickou významnost a podporu hypotézy.
+**Stav rukopisu k 14. 12. 2026.** Všech šest kapitol je napsáno a zkráceno. [Rozpočet](#rozpočet-čistého-textu) uvádí naměřenou délku před redakcí a po ní. [Rozpis škrtů](#plán-závěrečného-krácení) zachycuje i změny v jednotlivých oddílech výsledků. Citlivost uzavírá kapitolu 5 jako oddíl 5.5, souhrn H1–H3 je v oddílu 6.1. Podrobnější poznámky níže slouží také k obhajobě.
 
 **Hlavní myšlenka práce.** Největší záporný abnormální výnos ČEZ mezi sledovanými dny nastal už v červnu. U říjnového oznámení záleží na tom, odkdy reakci měříme a jakou volatilitu mohl trh očekávat. U obou bank se navíc pohyby někdy navzájem kompenzují.
 
@@ -27,23 +27,25 @@ Pro účely H2 a H3 znamená „silnější“ **zápornější výnos**. Testuj
 
 Strop je **16 normostran, tedy 28 800 znaků včetně mezer**. Počítá se souvislý text včetně odkazů a citací, bez nadpisů, samostatných rovnic, tabulek, grafů, titulků, poznámek pod objekty a příloh. Jedna normostrana odpovídá 1 800 znakům.
 
-| Kapitola | Znaky | Normostrany | Obsah a výstupy |
-|---|---:|---:|---|
-| [1. Úvod a hypotézy](prace/kapitoly/01_uvod.tex) | 2 200 | 1,22 | Výzkumná otázka, hypotézy, přínos |
-| [2. Dosavadní poznatky](prace/kapitoly/02_dosavadni_poznatky.tex) | 3 500 | 1,94 | Česká i zahraniční literatura |
-| [3. Daň a časová osa událostí](prace/kapitoly/03_dan_a_casova_osa.tex) | 2 800 | 1,56 | Obsah zpráv, datování, T1 a G0 |
-| [4. Data a metodika](prace/kapitoly/04_data_a_metodika.tex) | 5 600 | 3,11 | Řady, tržní model, diagnostika (T5), testy a rozhodovací pravidlo |
-| [5. Výsledky](prace/kapitoly/05_vysledky.tex) | zbytek (asi 11 200) | asi 6,22 | T2, T4, G1 a G4, v oddílu 5.6 také G2 a G3 |
-| [6. Diskuse a závěr](prace/kapitoly/06_diskuse_a_zaver.tex) | 3 500 | 1,94 | Srovnání s literaturou, meze výkladu a odpovědi k H1–H3 |
-| **Celkem** | **28 800** | **16** | |
+| Kapitola | Před | Po | Změna | NS po úpravě | Obsah a výstupy |
+|---|---:|---:|---:|---:|---|
+| [1. Úvod a hypotézy](prace/kapitoly/01_uvod.tex) | 2 300 | 2 439 | +139 | 1,35 | Výzkumná otázka, hypotézy, přínos |
+| [2. Dosavadní poznatky](prace/kapitoly/02_dosavadni_poznatky.tex) | 3 558 | 2 702 | −856 | 1,50 | Česká i zahraniční literatura |
+| [3. Daň a časová osa událostí](prace/kapitoly/03_dan_a_casova_osa.tex) | 3 816 | 2 810 | −1 006 | 1,56 | Obsah zpráv, datování, T1 a G0 |
+| [4. Data a metodika](prace/kapitoly/04_data_a_metodika.tex) | 6 456 | 5 544 | −912 | 3,08 | Řady, tržní model, diagnostika (T5), testy a rozhodovací pravidlo |
+| [5. Výsledky](prace/kapitoly/05_vysledky.tex) | 15 921 | 11 587 | −4 334 | 6,44 | T2, T4, G1 a G4, v oddílu 5.5 také G2 a G3 |
+| [6. Diskuse a závěr](prace/kapitoly/06_diskuse_a_zaver.tex) | 4 674 | 3 086 | −1 588 | 1,71 | Srovnání s literaturou, meze výkladu a odpovědi k H1–H3 |
+| **Celkem** | **36 725** | **28 168** | **−8 557** | **15,65** | |
 
-Výsledky dostanou to, co po ostatních kapitolách zbude do 28 800 znaků. Při splnění všech cílů je to 11 200 znaků včetně citlivosti závěrů. Krátit se budou [až na konci](#plán-závěrečného-krácení), až bude znám skutečný rozsah kapitol 1, 2 a 6. Kapitoly 2, 3 a 4 jsou napsané a mají 3 485, 2 787 a 5 596 znaků.
+Před redakcí chybělo do splnění limitu 7 925 znaků. Po úpravě zbývá **632 znaků do limitu**. Rozsah je v cílovém pásmu 28 000–28 700. Rozhoduje součet znaků, jednotlivé normostrany jsou zaokrouhlené. Výchozí verzí je pracovní strom s již napsaným úvodem, který v commitu 832cdef ještě nebyl.
 
 T1–T5 a G0–G5 označují soubory v repozitáři. Čísla v dokumentu určuje pořadí v LaTeXu. T3 patří do přílohy B, G5 do C a popisná statistika do D.
 
 ## Podrobná osnova po kapitolách
 
 ### 1. Úvod a hypotézy
+
+Ve finálním znění se H1 vyhodnocuje zvlášť pro [0] a [0, +1]. H2 porovnává ČEZ se stejně váženým portfoliem bank při E1 a E2. V H3 se porovnává E2 s E1 a E3. Jde o rozdíly se znaménkem. Pravidlo pro zahrnutí výsledku mezi podporu hypotézy je v oddílu 4.5.
 
 1. **Motivace.** Změny očekávaných budoucích zisků a dividend se mohou projevit v cenách ještě před účinností zákona. Představ konkrétní problém. Který den má investor reagovat, pokud se daň objevuje nejdřív v politické debatě, potom v návrhu a až nakonec v zákoně?
 2. **Výzkumná otázka.** „Jak velké byly abnormální výnosy ČEZ, Komerční banky a Monety kolem vybraných zpráv o české dani z neočekávaných zisků v roce 2022 a jak se lišily mezi firmami a událostmi?“ Vymezení na tři tituly brání nepřiměřenému zobecnění na celý sektor.
@@ -93,7 +95,7 @@ T1–T5 a G0–G5 označují soubory v repozitáři. Čísla v dokumentu určuje
 
 **K citacím (vyřešeno).** Nezávislé ověření nepotvrdilo dřívější údaj ČTK 17:47 (agenturní převzetí na webech nesou večerní časy po 18. hodině). [T1](output/tables/final_tab1_udalosti.tex), [07](R/07_vystupy.R#L196-L233) i [00](R/00_nastaveni.R#L125) jsou proto sjednocené na ověřený čas zveřejnění tiskové zprávy MF č. 48951 **6. 10. 2022 v 18:15** (večerní komentář Fio vyšel ve **22:43**), tedy prokazatelně po závěrečné aukci PSE. Tisková zpráva MF byla později aktualizována, proto pro původní parametry cituj říjnovou prezentaci MF. Datování t = 0 = 7. 10. se nemění.
 
-**3.3 Kontext.** Do [časové osy G0](output/figures/final_graf0_casova_osa.pdf) zahrň ve vysvětlivce i E2b, E4a a E4b. Mají doplňkovou roli. V poznámce pod G0 zdůrazni, že vykreslené řady jsou **upravené o dividendy**: pokles ČEZ 1. 7. (cena 1 063 → 970 Kč, tedy −93 Kč při dividendě 48 Kč; očištěný log výnos −4,53 %) jde tedy nad rámec technické ex-dividend úpravy. U květnové debaty o zestátnění/rozdělení ČEZ (18.–20. 5.) piš o prudkém růstu (+13,01 %) a následné korekci (23.–24. 5.), ne o „prudkých propadech“. V hlavním textu věnuj prostor pěti hlavním událostem a jednou větou vysvětli srpnové testy bank. K E0a zmiň [projev premiéra 22. 6.](https://vlada.gov.cz/cz/media-centrum/aktualne/projev-predsedy-vlady-petra-fialy-k-aktualni-politicke-a-ekonomicke-situaci-197352/) a [valnou hromadu ČEZ 28. 6.](https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2022/skupina-cez-vyrocni-financni-zprava-2022-pdf.pdf#page=22). Valná hromada vstupuje až do dvoudenního okna.
+**Kontext k oddílům 3.1 a 3.2.** Do [časové osy G0](output/figures/final_graf0_casova_osa.pdf) zahrň ve vysvětlivce i E2b, E4a a E4b. Mají doplňkovou roli. V poznámce pod G0 zdůrazni, že vykreslené řady jsou **upravené o dividendy**: pokles ČEZ 1. 7. (cena 1 063 → 970 Kč, tedy −93 Kč při dividendě 48 Kč; očištěný log výnos −4,53 %) jde tedy nad rámec technické ex-dividend úpravy. U květnové debaty o zestátnění/rozdělení ČEZ (18.–20. 5.) piš o prudkém růstu (+13,01 %) a následné korekci (23.–24. 5.), ne o „prudkých propadech“. V hlavním textu věnuj prostor pěti hlavním událostem a jednou větou vysvětli srpnové testy bank. K E0a zmiň [projev premiéra 22. 6.](https://vlada.gov.cz/cz/media-centrum/aktualne/projev-predsedy-vlady-petra-fialy-k-aktualni-politicke-a-ekonomicke-situaci-197352/) a [valnou hromadu ČEZ 28. 6.](https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2022/skupina-cez-vyrocni-financni-zprava-2022-pdf.pdf#page=22). Valná hromada vstupuje až do dvoudenního okna.
 
 ### 4. Data a metodika
 
@@ -192,27 +194,29 @@ Vlož [T4](output/tables/final_tab4_ekonomicka_velikost.tex). Vysvětli rozdíl 
 
 Základem je kapitalizace při posledním závěru před začátkem okna (počítáno z celkového počtu vydaných akcií k 31. 12. 2022 včetně vlastních akcií v držení emitenta). U bank je částka v Kč součtem změn kapitalizací obou firem. U E1 [0, +1] je součet +1,9 mld. Kč, přestože stejně vážené portfolio má CAR −0,07 %: KB měla před E1 kapitalizaci 129,2 mld. Kč oproti 37,0 mld. Kč u Monety (poměr ~3,5 : 1), takže růst KB v Kč převáží pokles Monety. Částky mezi událostmi nesčítej. Každá může odrážet nové ocenění téže budoucí povinnosti.
 
-#### 5.5 Vyhodnocení hypotéz
+#### 5.5 Citlivost závěrů
 
-Uzavři H1–H3 po jedné větě a přejdi k tomu, co se změní při jiném odhadu běžného výnosu a jeho volatility. Při krácení ponech souhrn a omez opakované verdikty v předchozích oddílech.
+**5.5.1 Očekávaný výnos.** Z [variant ČEZ](output/tables/final_priloha_robustnost_cez.csv) ukaž u E0a [0] základ −12,01 %, nulovou konstantu −11,78 %, kratší okno −12,06 % a PX −9,85 %. Tím konkrétně vysvětlíš, které volby mění velikost odhadu. U [měnové kontroly](output/tables/final_priloha_mena.csv) omez závěr na ČEZ a [0]. Kontrolu zpožděného trhu a sektorový index bank odkaž do přílohy. U bankovního ETF má H1 menší rodinu o 30 testech.
 
-#### 5.6 Citlivost závěrů
+**5.5.2 Volatilita.** Vlož [G2](output/figures/final_graf2_volatilita.pdf). Plné body značí významnost po Holmovi. Úsečky jsou orientační rozpětí ±1,96 směrodatné chyby. Z průsečíku s nulou nelze vyčíst výsledek simulovaného testu. Graf nyní přímo vyznačuje zkreslená okna popiskem `† souběh` (E0a [0, +1] a E2) v souladu s T2; vysvětlivku zachovej i v poznámce pod grafem. Pro vizuální vysvětlení, *proč* GARCH-t mění výsledky oproti OLS (3,90 % u E1 ČEZ vs. OLS 1,22 %) i *proč* má bankovní portfolio vyšší placebo zamítnutí (b ≈ 0 a návrat na dolní mez √ω = 0,75 %), odkaž na [G5](output/figures/final_graf5_volatilita_cas.pdf) v příloze C. U E0b [0] vychází po korekci při normálních inovacích 0,009 a při Studentových 0,275. U E0a je odhad volatility ex ante založen jen na 13 dnech. Na [ostatní varianty](output/tables/final_priloha_garch_varianty.tex) odkaž i tehdy, když vedou k jinému závěru. U H2 pro E1 [0] například vychází při informacích do t = −6 upravené p = 0,010 oproti 0,370 při informacích do t = −1.
 
-**5.6.1 Očekávaný výnos.** Z [variant ČEZ](output/tables/final_priloha_robustnost_cez.csv) ukaž u E0a [0] základ −12,01 %, nulovou konstantu −11,78 %, kratší okno −12,06 % a PX −9,85 %. Tím konkrétně vysvětlíš, které volby mění velikost odhadu. U [měnové kontroly](output/tables/final_priloha_mena.csv) omez závěr na ČEZ a [0]. Kontrolu zpožděného trhu a sektorový index bank odkaž do přílohy. U bankovního ETF má H1 menší rodinu o 30 testech.
+**5.5.3 Placebo dny a síla testů.** Vlož [G3](output/figures/final_graf3_placebo.pdf). V 69 dnech od června do prosince mimo sledovaná okna OLS u ČEZ zamítá 10krát a GARCH-t 5krát, tedy 14,5 % a 7,2 %. Sedm zamítnutí OLS připadá na [září](output/tables/final_priloha_placebo_mesice.csv), kdy přicházely i zprávy o energetice. Četnosti proto směšují skutečné pohyby s možnými chybami testu. U bankovního portfolia i LS je u GARCH-t podíl 11,6 % (u portfolia bank víc než OLS 8,7 %, u Monety 13,0 %). Vysvětli roli poslední odchylky. U portfolia bank je b ≈ 0, ale a + b ≈ 0,563. Po klidném dni se předpověď volatility může přiblížit dolní mezi √ω (u portfolia 0,75 % vs. OLS 1,09 %). U samotné Monety má standardizované t-rozdělení s nízkým ν na 5% hladině užší kritickou hodnotu než normální rozdělení (při ν = 2,87 jen 1,80 vs. 1,96), zatímco v prvním kroku Holma (0,05/40) těžké chvosty práh prudce zvednou (5,49 u bank, 7,10 u Monety). Pro srovnání s volatilitou ex ante použij [společných 49 dnů](output/tables/final_priloha_placebo_stejne_dny.csv). U bank není po korekci žádná záporná reakce v H1 statisticky významná, takže kalibrace GARCH-t závěr H1 u bank nemění.
 
-**5.6.2 Volatilita.** Vlož [G2](output/figures/final_graf2_volatilita.pdf). Plné body značí významnost po Holmovi. Úsečky jsou orientační rozpětí ±1,96 směrodatné chyby. Z průsečíku s nulou nelze vyčíst výsledek simulovaného testu. Graf nyní přímo vyznačuje zkreslená okna popiskem `† souběh` (E0a [0, +1] a E2) v souladu s T2; vysvětlivku zachovej i v poznámce pod grafem. Pro vizuální vysvětlení, *proč* GARCH-t mění výsledky oproti OLS (3,90 % u E1 ČEZ vs. OLS 1,22 %) i *proč* má bankovní portfolio vyšší placebo zamítnutí (b ≈ 0 a návrat na dolní mez √ω = 0,75 %), odkaž na [G5](output/figures/final_graf5_volatilita_cas.pdf) v příloze C. U E0b [0] vychází po korekci při normálních inovacích 0,009 a při Studentových 0,275. U E0a je odhad volatility ex ante založen jen na 13 dnech. Na [ostatní varianty](output/tables/final_priloha_garch_varianty.tex) odkaž i tehdy, když vedou k jinému závěru. U H2 pro E1 [0] například vychází při informacích do t = −6 upravené p = 0,010 oproti 0,370 při informacích do t = −1.
-
-**5.6.3 Placebo dny a síla testů.** Vlož [G3](output/figures/final_graf3_placebo.pdf). V 69 dnech od června do prosince mimo sledovaná okna OLS u ČEZ zamítá 10krát a GARCH-t 5krát, tedy 14,5 % a 7,2 %. Sedm zamítnutí OLS připadá na [září](output/tables/final_priloha_placebo_mesice.csv), kdy přicházely i zprávy o energetice. Četnosti proto směšují skutečné pohyby s možnými chybami testu. U bankovního portfolia i LS je u GARCH-t podíl 11,6 % (u portfolia bank víc než OLS 8,7 %, u Monety 13,0 %). Vysvětli roli poslední odchylky. U portfolia bank je b ≈ 0, ale a + b ≈ 0,563. Po klidném dni se předpověď volatility může přiblížit dolní mezi √ω (u portfolia 0,75 % vs. OLS 1,09 %). U samotné Monety má standardizované t-rozdělení s nízkým ν na 5% hladině užší kritickou hodnotu než normální rozdělení (při ν = 2,87 jen 1,80 vs. 1,96), zatímco v prvním kroku Holma (0,05/40) těžké chvosty práh prudce zvednou (5,49 u bank, 7,10 u Monety). Pro srovnání s volatilitou ex ante použij [společných 49 dnů](output/tables/final_priloha_placebo_stejne_dny.csv). U bank není po korekci žádná záporná reakce v H1 statisticky významná, takže kalibrace GARCH-t závěr H1 u bank nemění.
-
-**5.6.4 Kontrolní firmy.** Odliš, co dělají jiné firmy ve stejný den, od toho, co dělá stejná firma v jiné dny. V [kontrolní rodině](output/tables/final_priloha_kontrolni.csv) vycházejí v OLS před korekcí 3 ze 40 testů, po ní jeden. Moneta u E0a měla první den AR +0,30 %, ve dvou dnech CAR +6,06 %. V rozhodující variantě GARCH-t vycházejí před korekcí dva významné výsledky, po ní žádný. Uvedená dvoudenní reakce Monety má upravené p = 0,184. Příčinu pohybu Monety neznáme.
+**5.5.4 Kontrolní firmy.** Odliš, co dělají jiné firmy ve stejný den, od toho, co dělá stejná firma v jiné dny. V [kontrolní rodině](output/tables/final_priloha_kontrolni.csv) vycházejí v OLS před korekcí 3 ze 40 testů, po ní jeden. Moneta u E0a měla první den AR +0,30 %, ve dvou dnech CAR +6,06 %. V rozhodující variantě GARCH-t vycházejí před korekcí dva významné výsledky, po ní žádný. Uvedená dvoudenní reakce Monety má upravené p = 0,184. Příčinu pohybu Monety neznáme.
 
 **Co znamená nízká síla.** Pro [jednodenní bankovní portfolio](output/tables/final_priloha_sila_testu.csv) vychází v OLS při hranici prvního kroku Holma přibližně 30% síla pro skutečný efekt −3 %. Pro 80% sílu je třeba zhruba 4,49 %. Jde o výpočet pro danou kritickou hladinu. Pozdější kroky Holma pracují s jinými hranicemi.
 
 ### 6. Diskuse a závěr
 
-Z celkových 3 500 znaků vyhraď přibližně 2 700 na srovnání s literaturou a omezení a 800 na závěr. Srovnávací tabulka níže je pomůcka k psaní. V textu postačí čísla v odstavcích.
+#### 6.1 Kdy se ceny odchýlily od očekávání
 
-#### 6.1 Uvírová a reakce na předběžné zprávy
+H1 má částečnou podporu jen u jednodenního propadu ČEZ po červnové anketě. U H2 se závěr mění s modelem volatility. V rozhodujícím modelu podporu nezískala. U H3 je podstatné, že všech 16 srovnání zahrnuje tutéž zprávu E2 se souběhem.
+
+#### 6.2 Srovnání s předchozími studiemi
+
+Nejprve porovnat obě banky ve stejném okně se Seeuwsem, potom vyložit rozdíl vůči Uvírové. U zahraničních studií odlišit popis velikostí od srovnání směru reakce.
+
+**Podklady k obhajobě · Uvírová a reakce na předběžné zprávy**
 
 > Uvírová (2024, s. 64 a 71) přisuzuje předběžným zprávám silnější dopad než oficiálnímu potvrzení daně. V jednodenním okně byly u KB, Monety i portfolia bank abnormální výnosy při E2 zápornější než při E1 i E3. Ve dvoudenním okně už toto pořadí nebylo jednotné. Z šesti jednodenních bankovních kontrastů vyšel po Holmově korekci významně pouze rozdíl mezi E2 a E3 u Monety (−4,27 p. b., p = 0,041). Obě události však doprovázely další zprávy. Směr jednodenních výsledků je tedy s výkladem Uvírové slučitelný, obecný vliv oficiálnosti zprávy z těchto dat určit nelze.
 
@@ -220,7 +224,7 @@ Z celkových 3 500 znaků vyhraď přibližně 2 700 na srovnání s literaturou
 
 **Volitelná ilustrace pro KB.** Uvírová (s. 53, tab. 5) zachycuje pokles z 595 na 531 Kč, tedy o 10,76 %. Po spárování týdnů podle objemů odpovídají prvnímu a čtvrtému řádku v našich datech páteční závěry 12. 8. a 2. 9. (644 a 574,50 Kč, pokles o 10,79 %). Přímo ve dnech zpráv 10. a 19. 8. však vycházejí AR KB podle OLS −0,10 % a +1,83 %. Pokles během několika týdnů mohl probíhat i mimo sledované seance. První zpráva navíc předchází prvnímu spárovanému závěru. Příčinu rozdílných cenových úrovní nelze z diplomové práce ověřit. [Denní ceny a objemy](data/raw/KOMB.PR.csv) · [Srpnová okna H1](output/tables/final_priloha_h1.csv#L12-L15)
 
-#### 6.2 Seeuws a hlasování ve Sněmovně
+**Podklady k obhajobě · Seeuws a hlasování ve Sněmovně**
 
 > Pro hlasování 4. listopadu 2022 uvádí Seeuws (2025, s. 27, tab. 5.5) v okně [−1, +1] průměrný kumulovaný abnormální výnos KB a Monety +1,01 % v jednofaktorovém modelu a +0,94 % ve třífaktorovém modelu. V této práci dosahuje srovnatelný průměr obou individuálních CAR podle OLS +1,43 %. Odhady se shodují ve znaménku a jsou podobné velikostí. Vlastní test stejně váženého portfolia dává CAR +1,44 % a p = 0,450. Do třídenního okna spadají také rozhodnutí ČNB o sazbách a čtvrtletní výsledky KB a Erste, takže kladnou reakci nelze jednoznačně připsat hlasování.
 
@@ -237,15 +241,18 @@ Z celkových 3 500 znaků vyhraď přibližně 2 700 na srovnání s literaturou
 - Seeuwsova rovnice 5.2 má stejný tvar jako náš tržní model s konstantou. Obě práce používají logaritmické výnosy a STOXX Europe 600. Liší se zdroj dat a odhadovací období. Seeuws pracuje s výnosovými indexy Refinitiv a pro rok 2022 váže odhad na období od 250. do 10. dne před maďarskou událostí. Příčinu rozdílu přibližně 0,42 bodu bez replikace neurčíš.
 - Uveď konkrétní test a okno. Slovní výklad na s. 26 popisuje slabou reakci, ale v tabulce 5.5 vycházejí oba třídenní t-testy pod 5 %. Wilcoxon stejný závěr nedává. Při dvou bankách je průřezový rozptyl velmi citlivý na podobnost jejich výnosů. Vlastní test odvozuje nejistotu z historie portfolia. [Seeuws, kap. 5.2.3](https://drive.google.com/file/d/1D4-a9wu--fPkhBsyk2epAGtpjiqYc7-N/view)
 
-#### 6.3 Zahraniční srovnání a omezení
+**Podklady k obhajobě · zahraniční srovnání**
 
-1. **Itálie a E1.** De Vito a kol. (2023) uvádějí pro 16 bank v [−1, +1] CAR přibližně −3 % (s. 6 přijatého rukopisu; před citací je potřeba publikovaná verze, nebo samostatný záznam pro rukopis podle APA 7). U českého portfolia činí −0,94 %, u KB +2,12 % a u Monety −4,00 %. Menší záporný pohyb platí pro portfolio, u Monety je propad větší. Autoři datují událost na večer 7. 8. 2023, my na první následující seanci po večerní zprávě. V Česku navíc mohla část informace vstoupit do cen už v létě. [Rozklad E1](output/tables/final_tab3_rozklad_e1.csv)
-2. **Británie a ČEZ.** Allee a kol. (2024) uvádějí pro 27 britských firem průměrný třídenní výnos očištěný o trh přibližně −6 %. Pro bližší srovnání použij i u ČEZ rozdíl výnosu akcie a trhu v [−1, +1]. Vychází −7,88 % u E0b a −3,24 % u E1. Porovnáváš jednu firmu s odvětvovým průměrem. U obou zahraničních studií jde o popis velikosti, rozdíl mezi zeměmi statisticky netestuješ. [Výpočet pro ČEZ](output/tables/priloha_trzne_ocisteny_model.csv) · [Podklady k literatuře](CLAUDE.md#L656-L683)
-3. **Omezení.** Předchozí očekávání, souběžné regulace a různá expozice firem mohou vysvětlit heterogenitu. Ze tří akcií nezískáš přesvědčivou průřezovou identifikaci daňové zátěže. Z denních cen neoddělíš jednotlivé vnitrodenní zprávy. U GARCH-t zůstává nejistota parametrů a dodatečná volba modelu.
+1. **Itálie a E1.** De Vito et al. (2023) uvádějí pro 16 bank v [−1, +1] CAR přibližně −3 % (s. 6 přijatého rukopisu, samostatný záznam v bibliografii). U českého portfolia činí −0,94 %, u KB +2,12 % a u Monety −4,00 %. Rozdíl mezi CAR obou českých bank je 6,12 p. b., což převyšuje odstup mezi českým portfoliem a italským údajem. Autoři datují událost na večer 7. 8. 2023, my na první následující seanci po večerní zprávě. V Česku navíc mohla část informace vstoupit do cen už v létě. [Rozklad E1](output/tables/final_tab3_rozklad_e1.csv)
+2. **Británie a ČEZ.** Allee et al. (2024, s. 2–3) uvádějí u 27 firem záporné odchylky. Přímému srovnání velikostí brání odlišná agregace výnosů. Podklady pro dotazy jsou v [poznámce ke studii](literatura/poznamky/allee_2024.md) a v poznámce pod tabulkou 21. [Výpočet pro ČEZ](output/tables/priloha_trzne_ocisteny_model.csv)
+
+#### 6.3 Omezení
+
+Předchozí očekávání, souběžné regulace a různá expozice firem mohou vysvětlit heterogenitu. Ze tří akcií nezískáš přesvědčivou průřezovou identifikaci daňové zátěže. Z denních cen neoddělíš jednotlivé vnitrodenní zprávy. U GARCH-t zůstává nejistota parametrů a dodatečná volba modelu.
 
 #### 6.4 Závěr
 
-Vrať se k otázce z první strany. Doporučené pořadí vět je hlavní výsledek ČEZ a jeho velikost v Kč, nízká síla testů u bank, rozdíl ČEZ vůči bankám, meze H3, přínos rozkladu E1. Poslední dvě věty mohou znít takto.
+Při shrnutí odlišit nevýrazný pohyb při hlasování od předchozího přecenění. U E1 se čtvrteční růst a páteční pokles téměř vyrovnaly. U E2 by vnitrodenní data pomohla rozlišit protichůdné zprávy. Odpovědi na hypotézy jsou už v 6.1.
 
 > U říjnového oznámení se kladný abnormální výnos ČEZ ze dne předběžné zprávy a záporný výnos z prvního dne po oznámení téměř vyrovnaly. Pro interpretaci postupně zveřejňovaného opatření je proto podstatné, které informace už byly při zahájení sledovaného okna veřejné.
 
@@ -309,38 +316,35 @@ V textu uváděj písmeno přílohy a číslo tabulky, grafu nebo rovnice. [Př�
 ## Doporučený postup do odevzdání
 
 - [x] **12.–14. 12.** Napsat kapitoly 3, 4 a 5, spojit výsledky s citlivostí a zkontrolovat odkazy do příloh.
-- [ ] **15.–26. 12.** Literatura, diskuse, úvod a závěr. Ověřit každou větu o očekávání investorů proti tomu, co bylo známo k danému dni.
-- [ ] **27.–30. 12.** Po dopsání všech kapitol přeměřit čistý text, zkrátit podle plánu níže a přeložit celý dokument. Kontrola limitu, čitelnosti, zdrojů, číslování a odkazů. Uložit finální verzi skriptu i všech vybraných výstupů. Zkontrolovat, že součástí odevzdávané verze jsou i dosud nesledované soubory.
+- [x] **14. 12.** Dokončit literaturu, diskusi, úvod a závěr. Zkontrolovat rozsah, údaje, citace, vzájemné odkazy a sazbu.
+- [ ] **Před odevzdáním** po případných změnách znovu změřit čistý text, přeložit práci a prověřit, že odevzdávané soubory zahrnují potřebné skripty a výstupy.
 - [ ] **31. 12. 2026** Odevzdání. Před obhajobou **19. 1. 2027** zopakovat příklad E0a, časování E1, obě významná srovnání H3 a vlastní vysvětlení kódu pro testy.
 
 ## Plán závěrečného krácení
 
-**Až po dopsání kapitol 1 a 6.** Plán vychází ze [čtvrtého posudku, oddílu 4](prace/feedback_4.md#4-konkrétní-plán-krácení-kapitoly-5-úspora-6-100-znaků-s-minimální-ztrátou), a nahrazuje dřívější odhad úspor. Kapitola 5 má nyní 17 399 znaků, kapitoly 2, 3 a 4 dohromady 11 868. Pokud kapitoly 1 a 6 dodrží 2 200 a 3 500 znaků, zbude na výsledky 11 232 znaků. Potřeba je tedy ušetřit asi 6 170 znaků. Řádky tabulky dávají dohromady asi 6 700 (posudek v součtu uvádí 6 170, jeho vlastní řádky ale dají víc), takže rezerva je zhruba 500 znaků. Před škrty přepočítej skutečný rozdíl proti 28 800 a začni tím, co čtenáři chybět nebude.
+**Provedeno 14. 12.** Podkladem byl [posudek 6, oddíl 8](prace/feedback_6.md#8-jak-se-vejít-do-rozsahu-a-zachovat-přidanou-hodnotu). Další plošné krácení není potřeba. Úspory podle kapitol jsou seřazeny od největší.
 
-Samotné přesunutí grafu či tabulky neušetří žádné znaky. Úspory jsou odhady čistého textu.
+| Kapitola | Ušetřeno | Co se změnilo |
+|---|---:|---|
+| 5. Výsledky | 4 334 | Zkráceno opakování řádků tabulek a citlivost. Technické detaily jsou v přílohách A–D. Rozpis je níže. |
+| 6. Diskuse a závěr | 1 588 | Oddíl 6.1 spojuje závěry k hypotézám. Závěr už neopakuje částky, placebo podíly ani časovou osu. Zůstává srovnání se Seeuwsem, Uvírovou, Itálií a Británií. |
+| 3. Daň a časová osa událostí | 1 006 | Rozhodující prohlášení a určení obchodního dne se popisují vždy jednou. Odpadl rozpis očekávaného inkasa celé energetiky a bank. Data doplňkových událostí jsou v příloze D. |
+| 4. Data a metodika | 912 | Definice AR a CAR zůstaly v úvodu, metodika ponechává rovnice a rozhodovací pravidlo. Podíl nulových výnosů je v příloze D, podrobnosti o předpovědi v C. |
+| 2. Dosavadní poznatky | 856 | Z oddílu 2.3 zmizelo opakování H3 a přínosu z úvodu. Čísla a odlišné testy u Seeuwse jsou v 6.2. |
+| 1. Úvod a hypotézy | nárůst o 139 | Upraveny pouze tři hypotézy. Vymezení oken, portfolia a jediného společného neoficiálního oznámení přidalo 139 znaků. |
 
-| Oddíl | Úspora znaků | Co zkrátit, přesunout nebo vypustit | Co musí zůstat |
-|---|---:|---|---|
-| Úvod kapitoly | 155 | Zkrátit na dvě věty o kontrastu června a listopadu a o roli volatility pro říjen a H2. | Hlavní teze kapitoly. |
-| 5.1 Reakce na zprávy (H1) | 1 925 | Návod ke čtení grafu CAR do jeho poznámky. Neopisovat dvojice odhadů OLS a GARCH-t z tabulky. Výpočet 35 × 0,051 → p = 1,000 jednou větou do poznámky tabulky. Sloučit E2 a E3. Vypustit rozpis 7 → 5 → 3 zprávy a okno E0c2 u ČEZ. | E0a [0] −12,01 %, p = 0,001 v GARCH-t, okno [0, +1] s p = 0,080 a valnou hromadou. Růst volatility u E0b z 1,14 na 2,21 %. Neupravené p u E1 (0,103 a 0,051) s odkazem na práh 19,2 %. Obrat znaménka u E2. E3 −0,45 %. Banky bez významného výsledku po Holmovi. Pět nezkreslených výsledků v OLS, jeden v GARCH-t. |
-| 5.2 Rozklad E1 | 605 | Sloučit výklad čtvrtečního růstu a pátečního návratu. Pondělí a rozdíl KB a Monety po dvou větách. Dodatečnou volbu výkladu jednou větou. | +5,50 %, −0,58 %, −5,20 %, pondělí −4,62 % s cílovou cenou. Předpověď volatility 2,33 → 3,90 %. KB +2,12 %, Moneta −4,00 %, portfolio −0,94 %. |
-| 5.3 H2 a H3 | 910 | Neopisovat všechna čísla H2. Výpočet rozdílu −6,47 a −7,24 p. b. kvůli AR(1) k tabulce v příloze C. E2 a E3 v H2 na dvě věty, H3 do jednoho odstavce. | E1 významné v OLS i s volatilitou ex ante, v GARCH-t ne. Výklad rozdílnou mírou překvapení. Oba významné kontrasty H3 a to, že E2 je ve všech. |
-| 5.4 Ekonomická velikost | 350 | Neopisovat tabulku, vysvětlení nesčítání zkrátit na jednu větu, zhustit přepočet bank. | 631,1 mld. Kč, −68,9 a −71,7 mld. u E0a, −50,8 mld. u E1. Nesčítání zpráv. Změna znaménka u bank kvůli váze KB. |
-| 5.5 Vyhodnocení hypotéz | 501 | Zrušit jako samostatný oddíl, přechod přesunout do úvodu citlivosti. | Verdikty zůstanou v 5.1, 5.3 a v závěru kapitoly 6. |
-| 5.6.1 Očekávaný výnos | 765 | Zkrátit úvod. Varianty E0a do jednoho souvětí s rozpětím. Měnovou kontrolu a bankovní ETF po jedné až dvou větách, mechanismus PX neopakovat z kapitoly 4. | Rozpětí −11,78 až −12,10 %, stejných pět výsledků v OLS. Měna nejvýš 0,06 p. b. (E3 0,23). PX −9,85 %. ETF bez významného poklesu. |
-| 5.6.2 Volatilita | 465 | Návod k výplni bodů a úsečkám nechat jen v poznámce grafu, zhustit formulace. | E0a stabilní, E0b citlivé na rozdělení (0,009 a 0,275), E1 nevýznamné ve všech GARCH. H2 u E1 s informacemi do t = −6 (0,010 proti 0,370). |
-| 5.6.3 Placebo dny a síla testů | 690 | Sloučit začátek s výkladem září a uvést i počet 10 ze 69 dnů. Rozpis čtyř a dvou odlišných zamítnutí do přílohy C. Vysvětlení prvního kroku Holma k tabulce síly testu. | 14,5 % a 7,2 % u ČEZ, 7 z 10 v září. Banky 11,6 % proti 8,7 % a dolní mez volatility. Síla 30 % při −3 %, prahy 6,0 a 19,2 %. |
-| 5.6.4 Kontrolní firmy | 340 | Sloučit oba odstavce. | Tři zamítnutí v OLS a dvě v GARCH-t proti dvěma očekávaným. Po korekci jen Moneta u E0a [0, +1], +6,06 %, v GARCH-t p = 0,184. |
-| **Celkem** | **asi 6 700** | Potřeba je asi 6 170. | |
+### Rozpis změn v kapitole 5
 
-| Kapitola | Cílový rozsah | Normostrany |
-|---|---:|---:|
-| 1. Úvod a hypotézy | 2 200 | 1,22 |
-| 2. Dosavadní poznatky | 3 485 | 1,94 |
-| 3. Daň a časová osa událostí | 2 787 | 1,55 |
-| 4. Data a metodika | 5 596 | 3,11 |
-| 5. Výsledky po krácení | nejvýš 11 230 | 6,24 |
-| 6. Diskuse a závěr | 3 500 | 1,94 |
-| **Celkem** | **28 798** | **16,00** |
+| Oddíl | Před | Po | Ušetřeno | Co zůstalo v textu a co nese příloha |
+|---|---:|---:|---:|---|
+| 5.1 H1 | 4 440 | 3 454 | 986 | V textu důvody odlišných závěrů včetně p = 1,000. Všechny testy jsou v A. |
+| 5.2 Rozklad E1 | 2 053 | 1 589 | 464 | Čtvrtek až pondělí, obě banky a obě předpovědi zůstávají. Další kombinace oken a informačních sad jsou v B. |
+| 5.3 H2 a H3 | 2 525 | 1 824 | 701 | V textu vysvětlení LS a dva významné kontrasty. Rozklad AR(1) a výsledek po jeho vypuštění jsou u tabulky 12 v C. |
+| 5.4 Ekonomická velikost | 1 242 | 944 | 298 | Ponechán rozdíl skutečné a abnormální změny, nesčítání zpráv i vliv vah bank. Vzorec je v D. |
+| 5.5.1 Očekávaný výnos | 1 508 | 833 | 675 | V textu rozpětí odhadů, vliv měny, PX a bankovního fondu. Jednotlivé varianty jsou v D. |
+| 5.5.2 Volatilita | 1 261 | 1 033 | 228 | Zůstaly změny závěru při jiné volbě rozdělení nebo posledního dne předpovědi. Všechny varianty jsou v C. |
+| 5.5.3 Placebo a síla | 2 006 | 1 383 | 623 | Zůstala opačná četnost zamítnutí u bank, zářijové shlukování i rozdíl mezi silou a kritickou hodnotou. Dolní mez volatility a výsledek LS jsou u grafu 6 a tabulky 13 v C. |
+| 5.5.4 Kontrolní firmy | 886 | 527 | 359 | Zůstává výklad pohybu Monety. Počty před korekcí jsou u tabulky 15 v D. |
+| **Celkem** | **15 921** | **11 587** | **4 334** | |
 
-Po každém kroku znovu změř rozsah. Jakmile se celá práce vejde do limitu, další škrty zvaž jen podle srozumitelnosti. U každé zbývající dvojice odhadu a p-hodnoty musí být zřejmý model i stav korekce. Při škrtech v kapitole 3 hlídej, aby dál pokrývala všechny odkazy z výsledků podle [podkladů k časové ose](prace/podklady_kap3.md).
+**Měření.** Pro obě verze byl zvlášť vysázen text kapitol bez nadpisů, plovoucích objektů, jejich poznámek a samostatných rovnic. Zůstaly hypotézy, zobrazené citace, odkazy a zápis uvnitř vět. Po převodu nástrojem `pdftotext -layout` se sjednotila diakritika a vícenásobné mezery včetně konců řádků se nahradily jednou mezerou. U oddílů je mezera mezi nimi započtena k předchozímu oddílu. Bibliografie a přílohy se do součtu nezahrnují.

@@ -17,7 +17,14 @@
 \DeclareLanguageMapping{czech}{czech-apa}
 \DefineBibliographyStrings{czech}{andothers={et\addnbspace al\adddot}}
 \addbibresource{literatura.bib}
-% Zkratky institucí zavádí první citace podle APA 7 sama z pole shortauthor.
+% Instituce s polem shortauthor: první citace vytiskne celý název se zkratkou
+% v hranatých závorkách, další už jen zkratku (APA 7, 8.21). Záznamy s klíčovým
+% slovem jenzkratka (KB, Moneta, VIG a Erste zavádí sám text, Senát a ČNB jsou
+% citovány jednou) se citují vždy jen zkratkou.
+\makeatletter
+\let\cbx@apa@ifnamesaved@apa\cbx@apa@ifnamesaved
+\def\cbx@apa@ifnamesaved{\ifkeyword{jenzkratka}{\@firstoftwo}{\cbx@apa@ifnamesaved@apa}}
+\makeatother
 % Číslo článku uvnitř věty malým písmenem (čl. 111670).
 \DeclareFieldFormat[article]{eid}{\bibstring{jourarticle}~#1}
 % Datum kontroly zůstává v .bib. U datovaných publikací APA
@@ -71,6 +78,22 @@
       }
       {\input{../output/tables/#1.tex}}
   }
+% V tabulkách 10 a 18 uvádí každý panel \addlinespace.
+% Před vybraný panel vložíme zlom, aby pokračování začínalo názvem řady a okna.
+\seq_new:N \l_prace_panely_seq
+\NewDocumentCommand{\vstuppanelu}{m m}
+  {
+    \file_get:nnN {../output/tables/#1.tex} {} \l_prace_tabulka_tl
+    \seq_set_split:NnV \l_prace_panely_seq {\addlinespace} \l_prace_tabulka_tl
+    \seq_pop_left:NN \l_prace_panely_seq \l_prace_tabulka_tl
+    \seq_map_indexed_inline:Nn \l_prace_panely_seq
+      {
+        \int_compare:nNnT {##1} = {#2}
+          {\tl_put_right:Nn \l_prace_tabulka_tl {\pagebreak}}
+        \tl_put_right:Nn \l_prace_tabulka_tl {\addlinespace ##2}
+      }
+    \tl_use:N \l_prace_tabulka_tl
+  }
 \ExplSyntaxOff
 
 % Běžná tabulka, dlouhá tabulka a graf. Čtvrtý argument je zdroj a poznámka.
@@ -80,11 +103,11 @@
   \vstuptabulky{#4}
   \par\smallskip\begin{minipage}{\linewidth}\footnotesize #5\end{minipage}
   \end{table}}
-\newcommand{\dlouhatabulka}[4]{%
+\newcommand{\dlouhatabulka}[5][]{%
   \par\begingroup\singlespacing
-  \renewcommand{\titulektabulky}{\caption{#2}\label{tab:#1}\\}%
-  \input{../output/tables/#3.tex}
-  \par\noindent{\footnotesize #4\par}\endgroup}
+  \renewcommand{\titulektabulky}{\caption{#3}\label{tab:#2}\\}%
+  \ifblank{#1}{\input{../output/tables/#4.tex}}{\vstuppanelu{#4}{#1}}%
+  \par\noindent{\footnotesize #5\par}\endgroup}
 \newcommand{\graf}[4]{%
   \begin{figure}[htbp]\centering\singlespacing
   \caption{#2}\label{graf:#1}

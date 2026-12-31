@@ -1,8 +1,9 @@
 % APA 7 • biblatex-apa • biber. Doložení údajů viz ../literatura/poznamky/prehled.md.
 % Data přístupu patří k ověření webu. Datum vydání článku se řídí číslem časopisu.
 % U tržních dat je datem přístupu den stažení (commit 0712943 z 11. 12. 2026).
-% Pole shortauthor mají jen instituce, jejichž zkratku práce dál používá. První
-% citace pak vytiskne celé jméno se zkratkou v hranatých závorkách (APA 7, 8.21).
+% Pole shortauthor mají jen instituce, jejichž zkratku práce používá. První citace
+% vytiskne celý název se zkratkou v hranatých závorkách (APA 7, 8.21), další jen
+% zkratku. Klíčové slovo jenzkratka: vždy jen zkratka (viz main.tex).
 
 % mackinlay_1997.md
 % NEOVĚŘENO – DOI článku. Použit stálý odkaz na JSTOR.
@@ -180,6 +181,18 @@
   urldate = {2026-12-13}
 }
 
+% engle_1982.md. Ověřen jen abstrakt a záznam vydavatele (LM test ARCH), bez strany.
+@article{engle1982,
+  author = {Engle, Robert F.},
+  title = {Autoregressive conditional heteroscedasticity with estimates of the variance of {United Kingdom} inflation},
+  year = {1982},
+  journaltitle = {Econometrica},
+  volume = {50},
+  number = {4},
+  pages = {987--1008},
+  doi = {10.2307/1912773}
+}
+
 % bollerslev_1986.md
 @article{bollerslev1986,
   author = {Bollerslev, Tim},
@@ -268,8 +281,9 @@
   year = {2024},
   url = {https://vskp.vse.cz/91976},
   urldate = {2026-12-13},
-  institution = {Vysoká škola ekonomická v Praze, Fakulta financí a účetnictví},
-  type = {Diplomová práce}
+  institution = {Vysoká škola ekonomická v Praze},
+  publisher = {Vysokoškolské kvalifikační práce VŠE},
+  type = {mathesis}
 }
 
 % seeuws_2025.md
@@ -280,7 +294,7 @@
   url = {https://drive.google.com/file/d/1D4-a9wu--fPkhBsyk2epAGtpjiqYc7-N/view},
   urldate = {2026-12-13},
   institution = {Ghent University},
-  type = {Diplomová práce}
+  type = {mathesis}
 }
 
 % havlik_2024.md
@@ -314,10 +328,11 @@
 }
 
 % martins_2025.md
-% NEOVĚŘENO – Plný text a umístění výroku v článku. Citovat jen abstrakt.
+% Plný text nemáme, citovat jen abstrakt (APA 7: [Abstrakt z databáze …] za názvem).
 @article{martins2025,
   author = {Martins, António Miguel},
   title = {Banks stock market reaction to the {Italian} and {Spanish} windfall tax announcement: An event study},
+  titleaddon = {Abstrakt z~databáze RePEc},
   year = {2025},
   journaltitle = {Journal of Banking Regulation},
   volume = {26},
@@ -520,6 +535,8 @@
 % senat_2022.md
 @online{senat2022,
   author = {{Senát Parlamentu České republiky}},
+  shortauthor = {{Senát Parlamentu~ČR}},
+  keywords = {jenzkratka},
   title = {Těsnopisecká zpráva {Senátu Parlamentu České republiky}, 14. funkční období, 3. schůze},
   date = {2022-11-24},
   url = {https://www.senat.cz/dokumenty/stenozaznamy/brozury/14_funkcni_obdobi/brozura_3_schuze.pdf},
@@ -550,6 +567,7 @@
 % rada_2022.md
 @online{rada2022,
   author = {{Rada Evropské unie}},
+  shortauthor = {{Rada~EU}},
   title = {Rada formálně přijala mimořádná opatření ke snížení cen energie},
   date = {2022-10-06},
   url = {https://www.consilium.europa.eu/cs/press/press-releases/2022/10/06/council-formally-adopts-emergency-measures-to-reduce-energy-prices/},
@@ -559,6 +577,7 @@
 % rada_2022b.md
 @online{rada2022b,
   author = {{Rada Evropské unie}},
+  shortauthor = {{Rada~EU}},
   title = {Nařízení {Rady (EU) 2022/1854} ze dne 6. října 2022 o intervenci v mimořádné situaci s cílem řešit vysoké ceny energie},
   date = {2022-10-06},
   url = {https://eur-lex.europa.eu/legal-content/CS/ALL/?uri=CELEX%3A32022R1854},
@@ -579,6 +598,7 @@
 % pse_2020.md
 @online{pse2020,
   author = {{Burza cenných papírů Praha}},
+  shortauthor = {{BCPP}},
   title = {Čas zahájení obchod. procedur pro cenné papíry – {Xetra Praha}},
   date = {2020},
   url = {https://ftp.pse.cz/Semiannual.rep/2021/HBD_30_11_2020.pdf},
@@ -598,6 +618,7 @@
 % pse_2026.md
 @online{pse2026,
   author = {{Burza cenných papírů Praha}},
+  shortauthor = {{BCPP}},
   title = {Harmonogram burzovního dne},
   date = {2026-12-10},
   url = {https://www.pse.cz/obchodovani/informace-o-obchodovani/kalendar-burzovnich-dni},
@@ -608,6 +629,7 @@
 % NEOVĚŘENO – Samostatné datum vydání dynamické stránky. V bibliografii je datum kontroly, nikoli datum původního stažení dat.
 @online{pse_bez_roku,
   author = {{Burza cenných papírů Praha}},
+  shortauthor = {{BCPP}},
   title = {Popis indexů},
   url = {https://www.pse.cz/indexy/popis-indexu},
   urldate = {2026-12-13}
@@ -616,6 +638,7 @@
 % pse_bez_roku.md, denní hodnoty indexu PX
 @online{pse_px,
   author = {{Burza cenných papírů Praha}},
+  shortauthor = {{BCPP}},
   title = {Hodnoty indexů: {PX}},
   titleaddon = {Datová sada},
   url = {https://www.pse.cz/indexy/hodnoty-indexu},
@@ -682,6 +705,7 @@
 @report{kb2023,
   author = {{Komerční banka}},
   shortauthor = {{KB}},
+  keywords = {jenzkratka},
   title = {Výroční finanční zpráva 2022},
   year = {2023},
   url = {https://www.kb.cz/getmedia/3b902cff-3473-4b38-8716-762aa0af4819/Vyrocni-zprava-KB-2022.pdf},
@@ -692,16 +716,18 @@
 @report{moneta2023,
   author = {{MONETA Money Bank}},
   shortauthor = {{Moneta}},
+  keywords = {jenzkratka},
   title = {Konsolidovaná výroční finanční zpráva 2022},
   year = {2023},
-  url = {https://investors.moneta.cz/financni-vysledky},
-  urldate = {2026-12-13}
+  url = {https://investors.moneta.cz/financni-vysledky-za-rok-2022},
+  urldate = {2026-12-14}
 }
 
 % kb_2021.md
 @online{kb2021,
   author = {{Komerční banka}},
   shortauthor = {{KB}},
+  keywords = {jenzkratka},
   title = {Oznámení o výsledku rozhodování per rollam valné hromady},
   date = {2021-11-02},
   url = {https://www.kb.cz/getmedia/6ba843e7-e865-44d6-b884-5368df59c6cb/Vysledky-hlasovani-VH-KB-per-rollam.pdf},
@@ -731,6 +757,7 @@
 @online{cnb2022b,
   author = {{Česká národní banka}},
   shortauthor = {{ČNB}},
+  keywords = {jenzkratka},
   title = {Záznam z jednání bankovní rady {ČNB} dne 3. listopadu 2022},
   date = {2022-11-03},
   url = {https://www.cnb.cz/cs/menova-politika/br-zapisy-z-jednani/Rozhodnuti-bankovni-rady-CNB-1667491200000/?tab=record},
@@ -839,6 +866,7 @@
 % komise_2022a.md
 @online{komise2022a,
   author = {{Evropská komise}},
+  shortauthor = {{EK}},
   title = {Statement by {President von der Leyen} on energy},
   date = {2022-09-07},
   url = {https://ireland.representation.ec.europa.eu/news-and-events/news/statement-president-von-der-leyen-energy-2022-09-07_en},
@@ -867,6 +895,7 @@
 % komise_2022b.md
 @online{komise2022b,
   author = {{Evropská komise}},
+  shortauthor = {{EK}},
   title = {Action and measures on energy prices},
   date = {2022-10-31},
   url = {https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/action-and-measures-energy-prices-2022-10-31_en},
@@ -878,6 +907,7 @@
 @online{moneta2022,
   author = {{MONETA Money Bank}},
   shortauthor = {{Moneta}},
+  keywords = {jenzkratka},
   title = {Čistý zisk skupiny {MONETA} za první polovinu roku vzrostl meziročně o 100,7 procenta a dosáhl výše 2,9 miliardy korun},
   date = {2022-07-28},
   url = {https://www.moneta.cz/servis-pro-media/tiskove-zpravy/detail/cisty-zisk-skupiny-moneta-za-prvni-polovinu-roku-vzrostl-mezirocne-o-100-7-procenta-a-dosahl-vyse-2-9-miliardy-korun},
@@ -887,6 +917,8 @@
 % erste_2022a.md
 @online{erste2022a,
   author = {{Erste Group Bank}},
+  shortauthor = {{Erste}},
+  keywords = {jenzkratka},
   title = {{Erste Group}: {H1} 2022 results},
   date = {2022-08-01},
   url = {https://www.erstegroup.com/en/investors/news/investorinformation/2022/08/01/irnews-H12022-results},
@@ -897,6 +929,7 @@
 @online{kb2022a,
   author = {{Komerční banka}},
   shortauthor = {{KB}},
+  keywords = {jenzkratka},
   title = {Výsledky {H1} 2022},
   date = {2022-08-03},
   url = {https://www.kb.cz/getmedia/90c30002-ff6e-4ded-b281-5e1417862a74/KB-Results-Q22022-CZ.pdf},
@@ -916,6 +949,7 @@
 @online{vig2022,
   author = {{Vienna Insurance Group}},
   shortauthor = {{VIG}},
+  keywords = {jenzkratka},
   title = {{Vienna Insurance Group} presents good results for first half of 2022},
   date = {2022-08-18},
   url = {https://group.vig/media/lxodoy0e/12_vig_results_1hy_2022_en.pdf},
@@ -946,6 +980,7 @@
 @online{kb2022b,
   author = {{Komerční banka}},
   shortauthor = {{KB}},
+  keywords = {jenzkratka},
   title = {Výsledky {9M} 2022 a stav implementace strategie},
   date = {2022-11-04},
   url = {https://www.kb.cz/getmedia/4252ac4f-0781-4295-87a4-6a8d4860611e/KB-Results-3Q2022-CZ.pdf},
@@ -955,6 +990,8 @@
 % erste_2022b.md
 @online{erste2022b,
   author = {{Erste Group Bank}},
+  shortauthor = {{Erste}},
+  keywords = {jenzkratka},
   title = {{Erste Group}: {Q3} 2022 results},
   date = {2022-11-04},
   url = {https://www.erstegroup.com/en/investors/news/investorinformation/2022/11/04/irnews-Q32022-results},
