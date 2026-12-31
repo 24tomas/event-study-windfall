@@ -14,6 +14,7 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
    - *Kapitola 6* = číselné srovnání s literaturou, souhrnná omezení a závěr.
 4. **Hlídejte si slovní tiky a jednotnou terminologii.**
    - *Statisticky významný / nevýznamný* pro výsledky testů ($p < 0{,}05$); *podporuje hypotézu* pro splnění celého rozhodovacího pravidla (směr + významnost + bez souběhu).
+   - *Skupina testů* pro testy se společnou Holmovou korekcí, ne „rodina“. Čtyřicet testů bez očekávané reakce jsou *kontrolní testy*, ne „kontrolní skupina“, to by znamenalo skupinu firem (rozhodnutí autora z 31. 12. 2026).
    - Omezte sloveso **`vychází`** (max. 1× na stranu) a úplně vypusťte hovorové **`vychází na`**. Střídejte: *činí, dosahuje ztráty, představuje, vykazuje, odpovídá, klesá o, zůstává na úrovni*.
    - Vyhýbejte se hovorovému *přibyla* (→ *byla doplněna*), hodnoticímu *díky* u poklesů (→ *na základě / v důsledku*) a neosobnímu trpnému patosu (*bylo zjištěno, že…* → věcný podmět *diagnostika ukazuje…*, *akcie reagovaly…*).
    - *Však* a *proto* jen u skutečného protikladu nebo důsledku. Jinde větu přestavte (*zatímco, sice, přesto, naproti tomu, takže*) nebo spojku vynechte (rozhodnutí autora z 31. 12. 2026).

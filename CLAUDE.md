@@ -1,6 +1,6 @@
 # Event study: reakce akcií ČEZ a českých bank na daň z neočekávaných zisků (windfall tax, 2022)
 
-Semestrální práce, Empirické finance (VŠE, ZS 2026/27). Autor: Tomáš Gabriel.
+Seminární práce, Empirické finance (VŠE, ZS 2026/27). Autor: Tomáš Gabriel.
 Práce, komentáře v kódu i komunikace se mnou: **česky**. Výpočty: **R**.
 Odevzdání **31. 12. 2026**, ústní zkouška (hlavně obhajoba práce) **19. 1. 2027**.
 Cíl: výpočty hotové do 20. 12., pak psaní.
@@ -326,7 +326,7 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
   v tabulkách jsou odlišené názvem sloupce, v textu říct, který se uvádí.
 
 ### 7. Testy hypotéz
-**Rodiny testů** (v `00_nastaveni.R`; v každé zvlášť Holmova korekce t-testů, resp. F-testů):
+**Rodiny testů** (v textu práce „skupiny testů“, 31. 12. 2026; v `00_nastaveni.R`; v každé zvlášť Holmova korekce t-testů, resp. F-testů):
 - **H1 (40 testů):** ČEZ, KB, Moneta a portfolio bank × E1, E2, E3; ČEZ navíc E0a a E0b; banky
   (KB, Moneta, portfolio) navíc E0c1 a E0c2; okna [0] a [0, +1].
 - **H2 (4 testy):** LS × E1, E2 × [0] a [0, +1].

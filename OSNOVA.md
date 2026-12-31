@@ -1,6 +1,6 @@
 # Jak reagovaly akcie ČEZ, Komerční banky a Monety na zprávy o windfall tax v roce 2022?
 
-**Podrobná osnova semestrální práce a příprava k obhajobě** · Pro všechny kapitoly platí [stylový manuál STYL.md](prace/STYL.md).
+**Podrobná osnova seminární práce a příprava k obhajobě** · Pro všechny kapitoly platí [stylový manuál STYL.md](prace/STYL.md).
 
 Tomáš Gabriel · Empirické finance, VŠE · pracovní verze k 14. 12. 2026
 
