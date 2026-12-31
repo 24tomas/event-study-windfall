@@ -54,7 +54,7 @@ Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od prvn
 
 **Data a kontext** · [pse2020](pse_2020.md), [tomanek2021](tomanek_2021.md), [pse2026](pse_2026.md), [pse_bez_roku](pse_bez_roku.md), [yahoo_bez_roku](yahoo_bez_roku.md), [investing_bez_roku](investing_bez_roku.md), [cez2023](cez_2023.md), [kb2023](kb_2023.md), [moneta2023](moneta_2023.md), [kb2021](kb_2021.md), [fio_bez_roku](fio_bez_roku.md), [cnb2022a](cnb_2022a.md), [cnb2022b](cnb_2022b.md), [cnb2023](cnb_2023.md), [mueller2026](mueller_2026.md).
 
-**Doplňkové zprávy k výkladu reakcí** · [ct2022d](ct_2022d.md), [ctk2022d](ctk_2022d.md), [sustr2022a](sustr_2022a.md), [kahanek2022](kahanek_2022.md), [fio2022c](fio_2022c.md), [kral2022](kral_2022.md), [sustr2022b](sustr_2022b.md), [fiodividendy_bez_roku](fiodividendy_bez_roku.md), [fio2022e](fio_2022e.md), [fio2022g](fio_2022g.md).
+**Doplňkové zprávy k výkladu reakcí** · [ct2022d](ct_2022d.md), [ctk2022d](ctk_2022d.md), [sustr2022a](sustr_2022a.md), [kahanek2022](kahanek_2022.md), [fio2022c](fio_2022c.md), [kral2022](kral_2022.md), [sustr2022b](sustr_2022b.md), [fiodividendy_bez_roku](fiodividendy_bez_roku.md), [fio2022e](fio_2022e.md), [fio2022g](fio_2022g.md), [fio2022h](fio_2022h.md).
 
 **Zářijová kontrolní období** · [komise2022a](komise_2022a.md), [ePatnact2022](ePatnact_2022.md), [vlada2022](vlada_2022.md), [komise2022b](komise_2022b.md).
 

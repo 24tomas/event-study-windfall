@@ -104,6 +104,10 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
   Příznivé čtení úniku dokládá Fio (**Ranní přehled 10. 10. 2022**): růst ČEZ se vypařil, protože se
   nepotvrdila spekulace, že ČEZ dani nebude podléhat. Ranní přehled 7. 10. 2022 uvádí jen růst ČEZ
   6. 10. o 5,61 % na 932 Kč, důvod ne.
+- **28.–29. 7. 2022 (E0b, t = −2 a −1):** CAR portfolia bank −5,92 % (ČEZ 28. 7. AR −4,47 %) ještě před premiérovým výrokem. Fio
+  (ranní přehled 1. 8. 2022) pokles spojuje s možnou mimořádnou daní; Moneta 28. 7. při výsledcích předpokládala
+  zdanění i finančního sektoru. Dohledáno až podle pohybu cen → **netestovat**, jen přiznat v textu. Závěr o bankách
+  formulovat „po testovaných zprávách se pokles neprokázal“.
 - **4. 10. 2022 (E1, t = −3):** kladný AR KB (+5,7 %) souvisí s návrhem dividendy 55,50 Kč
   (Fio 4. 10. 2022) → zkresluje [−5, +5] a [−5, −1] u KB, bank a LS.
 - **E2 [0] obsahuje obě protichůdné zprávy** (večer 18. 10. daň i za rok 2022, 19. 10. v 16:07

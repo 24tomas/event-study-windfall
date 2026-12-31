@@ -55,7 +55,7 @@ Odhad \textit{ex ante} je směrodatná odchylka AR od června 2022 do dne před 
 \begingroup\small\singlespacing
 \paragraph{Simulace.}
 
-Při předpovědi o~den dopředu se $p$ v~\garcht{} počítá přímo ze standardizovaného Studentova rozdělení. Pro delší horizonty závisí rozptyl na dosud neznámých odchylkách. Z~500\,000~simulací při nulové reakci a~denní aktualizaci rozptylu se spočítá počet $k$ simulovaných CAR v~absolutní hodnotě alespoň tak velkých jako pozorovaný CAR. Oboustranné $p$ se odhaduje jako $(k+1)/500\,001$. Nejistotu konstanty a~bety přibližuje kovarianční matice z~OLS, nejistota dalších parametrů se nezohledňuje.
+Při předpovědi o~den dopředu se $p$ v~\garcht{} počítá přímo ze standardizovaného Studentova rozdělení. Pro delší horizonty závisí rozptyl na dosud neznámých odchylkách. Z~500\,000~simulací při nulové reakci a~denní aktualizaci rozptylu se určí počet $k$ simulovaných CAR v~absolutní hodnotě alespoň tak velkých jako pozorovaný CAR. Oboustranné $p$ se odhaduje jako $(k+1)/500\,001$. Nejistotu konstanty a~bety přibližuje kovarianční matice z~OLS, nejistota dalších parametrů se nezohledňuje.
 \par\endgroup
 \begingroup
 \renewcommand{\arraystretch}{0.82}
@@ -125,7 +125,7 @@ Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné 
 
 \tabulka{okna}{Kumulované abnormální výnosy podle délky okna (OLS, v~\%)}
   {final_priloha_okna}
-  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech. U~portfolia bank při E3 v~okně $[-1,+1]$ ($\dagger$) činí $p$ v~OLS před korekcí $0{,}450$. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí výnos ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
+  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech. U~portfolia bank při E3 v~okně $[-1,+1]$ ($\dagger$) činí $p$ v~OLS bez korekce $0{,}450$. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí výnos ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.
