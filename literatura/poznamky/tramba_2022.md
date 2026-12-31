@@ -6,7 +6,7 @@
 
 [Online zdroj](https://ekonomickydenik.cz/dopad-stanjurovy-dane-na-velke-zisky-bude-v-pripade-bank-mirny-na-cez-dopadne-tvrde/)
 
-**Využití v práci** · 2.2 a 6.1, dobový odhad dopadu na banky pro H2.
+**Využití v práci** · 2.2, 6.1 a 6.2, dobový odhad dopadu na banky pro H2 a srovnání KB s Monetou.
 
 **Klíč** · `tramba2022`
 
