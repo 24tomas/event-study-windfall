@@ -45,7 +45,7 @@ U~akcií a~indexu test ADF v~hladinách logaritmů cen jednotkový kořen nezam�
   {Odhad za 250 obchodních dnů od 4.~5.~2021 do 29.~4.~2022. $\alpha$ je denní konstanta, $\sigma$ směrodatná odchylka reziduí. $t(\beta)$ testuje nulovou betu. Diagnostické $p$-hodnoty se posuzují na hladině $5\,\%$ bez korekce. Ljungův--Boxův test má 10~zpoždění, ARCH~LM pět.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
-Index vysvětluje $29\,\%$ kolísání výnosů KB s~betou blízkou jedné, u~Monety jen $6\,\%$ (tabulka~\ref{tab:tab5}). I~po očištění o~trh však KB kolísala více, takže stejná odchylka je u~Monety překvapivější. Kladná konstanta ČEZ sama zvyšuje předpověď za jedenáct seancí o~$2{,}55$~procentního bodu (p.~b.). Pokud se dřívější růst vyčerpal, mohl proto model v~delších oknech ztráty nadhodnocovat (oddíl~\ref{sec:citlivost-vynos}).
+Index vysvětluje $29\,\%$ kolísání výnosů KB s~betou blízkou jedné, u~Monety jen $6\,\%$ (tabulka~\ref{tab:tab5}). I~po očištění o~trh však KB kolísala více, takže stejná odchylka je u~Monety překvapivější. Kladná konstanta ČEZ sama zvyšuje předpověď za jedenáct seancí okna $[-5,+5]$ o~$2{,}55$~procentního bodu (p.~b.). Pokud se dřívější růst vyčerpal, mohl proto model v~delších oknech ztráty nadhodnocovat (oddíl~\ref{sec:citlivost-vynos}).
 
 Jarqueův--Berův test zamítá normalitu u~všech pěti řad. Test výběrových kvantilů (SQ) ji nepotřebuje, protože rozhoduje pořadí AR mezi historickými rezidui \parencite{gelbach2013}. Ve vlastním rozšíření se dvoudenní CAR řadí mezi součty překrývajících se sousedních dvojic. Rozdělení odchylek však musí zůstat srovnatelné.
 
@@ -55,7 +55,7 @@ Breuschův--Paganův test zjišťuje u~většiny řad proměnlivý rozptyl a~tes
 \end{equation}
 Podmíněný rozptyl inovace $h_{t+1}$ závisí vedle konstanty $\omega$ na čtverci posledního šoku $\varepsilon_t$ (váha $a$) a~minulém rozptylu (váha $b$). Model se Studentovým rozdělením (\garcht{}) připouští častější extrémy než normální model \parencite{bollerslev1987} a~znovu odhaduje konstantu i~betu. U~LS motivuje Durbinův--Watsonův test doplnění autoregresního členu AR(1), ačkoli Ljungův--Boxův test na deseti zpožděních nezamítá.
 
-Parametry se odhadnou jednou, rozptyl se však aktualizuje až do dne před oknem. Pro druhý den závisí na dosud neznámém šoku z~prvního dne, proto se $p$ získává simulací. Kontrola \textit{ex ante} využívá volatilitu dřívějších dnů mimo okna událostí.
+Parametry se odhadnou jednou, rozptyl se však aktualizuje až do dne před oknem. Pro druhý den závisí na dosud neznámém šoku z~prvního dne, proto se $p$ získává simulací. Kontrola \textit{ex ante} využívá volatilitu předchozích dnů od června 2022 mimo okna událostí.
 
 \subsection{Vyhodnocení hypotéz}\label{sec:rozhodovani}
 
