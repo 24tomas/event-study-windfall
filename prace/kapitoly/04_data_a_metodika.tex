@@ -4,7 +4,7 @@ U~společných zpráv se výnosy tří akcií měří ve stejných dnech, takže
 
 \subsection{Data a konstrukce řad}\label{sec:rady}
 
-Za roky 2021--2022 má každá akcie 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Po doplnění jedné chybějící dividendy \parencite{kb2021} jsou řady sladěny s~pražským kalendářem. V~indexu PX měly ČEZ, KB a~Erste v~červnu 2022 váhu po $20\,\%$ \parencite{pokorny2022a}, takže by se část jejich reakce připsala trhu. Místo PX zde trh zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
+Za roky 2021--2022 má každá akcie 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Dividenda KB z~listopadu 2021 v~datech chyběla a~byla doplněna podle výsledku hlasování akcionářů. Řady jsou sladěny s~kalendářem pražské burzy. V~indexu PX měly ČEZ, KB a~Erste v~červnu 2022 váhu po $20\,\%$ \parencite{pokorny2022a}, takže by se část jejich reakce připsala trhu. Místo PX zde trh zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
 
 Pro sčítání v~čase se používají logaritmické výnosy. Portfolio bank se denně vyvažuje rovným dílem: nejprve se zprůměrují prosté výnosy obou bank a~teprve po přičtení jedničky se výsledek logaritmuje. Pro H2 se tento výnos odečítá od logaritmického výnosu ČEZ, takže rozptyl rozdílové řady zohledňuje i~společný pohyb ČEZ a~bank.
 
@@ -61,7 +61,7 @@ Zatímco parametry se odhadnou jen jednou, rozptyl se aktualizuje až do dne př
 
 Při platných dílčích $p$-hodnotách omezuje Holmova korekce pravděpodobnost alespoň jednoho chybného zamítnutí v~rodině testů na $5\,\%$ \parencite{holm1979}. Od nejnižšího $p$ postupuje do prvního nezamítnutí a~každé násobí počtem zbývajících testů.
 
-H1 zahrnuje 40~testů, H2 čtyři, H3 celkem 16~orientačních $F$-testů a~kontrolní rodina, u~níž se reakce nečeká, dalších~40. Koriguje se zvlášť pro každou rodinu a~model včetně oken se souběhem ($\dagger$), jen SQ se uvádí bez korekce, s~níž by v~H1 nemohl zamítnout.
+H1 zahrnuje 40~testů, H2 čtyři, H3 celkem 16~orientačních $F$-testů a~kontrolní rodina, u~níž se reakce nečeká, dalších~40. Koriguje se zvlášť pro každou rodinu a~model včetně oken se souběhem, jen SQ se uvádí bez korekce, s~níž by v~H1 nemohl zamítnout.
 
 Hypotézy i~výběr firem předcházely výpočtu AR, letní propady ČEZ však již byly známé. Až po prvních výsledcích se testy omezily na dvě krátká okna a~doplnila se Holmova korekce i~oboustranný test H2. Korekce nezohledňuje, že se původně kontrolní model \garcht{} stal rozhodujícím až po diagnostice a~zkoušce na dnech mimo události. V~těchto dnech AR ČEZ od června kolísaly více než v~odhadovacím období (směrodatné odchylky $1{,}99$ a~$1{,}22\,\%$), s~čímž OLS nepočítá.
 

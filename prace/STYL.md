@@ -8,7 +8,7 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
    Každý oddíl i odstavec otevírejte otázkou, problémem nebo hlavní tezí (*proč potřebujeme portfolio / GARCH / krátká okna*), a teprve pak popište vzorec či technický postup. Nikdy nevkládejte technickou poznámku (např. *„reziduum je nulové“*) bez toho, aby čtenář ihned věděl, co z ní plyne.
 3. **Čistá dělba práce mezi kapitolami (nulové předbíhání a nulová duplicita).**
    - *Kapitola 2* = co je známo. Ze zahraničních studií jen orientační velikost reakcí, bez srovnání s vlastními výsledky.
-   - *Kapitola 3* = jediný domov pro chronologii zpráv, datování a souběžné události (`†`).
+   - *Kapitola 3* = jediný domov pro chronologii zpráv, datování a souběžné události. Píše se slovem „souběh“, značka `†` se zavádí až v poznámce k tabulce 3 (31. 12. 2026).
    - *Kapitola 4* = definice, rovnice, pravidla testování a diagnostika, která zdůvodňuje volbu testů. Výsledky reakcí na události patří až do kapitoly 5.
    - *Kapitola 5* = výsledky, interpretace a citlivost (neopakovat definice z kap. 4 ani zpravodajské souhrny z kap. 3).
    - *Kapitola 6* = číselné srovnání s literaturou, souhrnná omezení a závěr.
