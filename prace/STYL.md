@@ -19,12 +19,13 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
 5. **Pravidlo „tabulka na straně vs. tabulka v příloze“.**
    Je-li tabulka přímo v kapitole (T1, T2, T4, T5), text **neopisuje řádky** – zdůrazní jen hlavní kontrast, extrém a ekonomický výklad a na zbytek odkáže. Je-li tabulka v příloze, klíčové číslo uveďte v textu a na přílohu v textu neodkazujte (rozhodnutí autora z 31. 12. 2026); obsah příloh A–C uvádí jedna věta na konci úvodu. U každé $p$-hodnoty v textu musí být zřejmý **model** (OLS / GARCH-t / SQ) a **stav korekce** (bez korekce / po Holmově korekci).
 6. **Zkratky zavést jednou a dál dodržovat.**
-   `Komerční banka (KB)`, `procentní bod (p. b.)`, `abnormální výnos (AR)`, `kumulovaný abnormální výnos (CAR)` zaveďte při prvním výskytu v práci (kap. 1 nebo 4) a už je znovu nerozepisujte. U kódů událostí (`E0a`, `E1`, `E2`, `E3`) připojujte při novém odstavci krátkou slovní oporu (*červnová anketa (E0a)*, *říjnové oznámení (E1)*), aby čtenář nemusel listovat zpět do tabulky T1.
+   `Komerční banka (KB)`, `procentní bod (p. b.)`, `abnormální výnos (AR)`, `kumulovaný abnormální výnos (CAR)` zaveďte při prvním výskytu v práci (kap. 1 nebo 4) a už je znovu nerozepisujte. U kódů událostí (`E0a`, `E1`, `E2`, `E3`) připojujte při novém odstavci krátkou slovní oporu (*červnová vyjádření koaličních stran (E0a)*, *říjnové oznámení (E1)*), aby čtenář nemusel listovat zpět do tabulky T1.
 7. **Přirozené citování v APA 7 a čísla stran.**
    - *Kdy uvést stranu.* Jen tehdy, když věta přebírá (parafrázuje nebo překládá) konkrétní větu, číslo nebo údaj z konkrétního místa dokumentu. Pak jedna strana, nejvýš úzký rozsah dvou stran: `\parencite[s.~16]{cez2023}`.
    - *Kdy stranu neuvádět.* Obecné zjištění, závěr nebo metoda článku se cituje bez strany: `\textcite{schwert1981}`, `\parencite{holm1979}`. Rozsahy typu s. 1–5 a lokátory jako „úvod“, „perex“ nebo „část o…“ se nepoužívají. U webových zpráv se strana neuvádí nikdy. U právních předpisů se místo strany uvádí článek.
    - *Doslovné citace v uvozovkách* se nepoužívají. Výjimka by vždy musela mít stranu.
    - *Strany (rozhodnutí z 31. 12. 2026).* Články se citují bez stran. Strana zůstává jen u dlouhých dokumentů, kde by údaj čtenář jinak těžko hledal (diplomové práce, výroční zprávy, stenozáznam), a u nařízení číslo článku.
+   - *Programy a balíčky R* se necitují, příloha C je jen vyjmenovává (rozhodnutí autora z 31. 12. 2026).
    - *Data ze stránek bez data vydání.* Rok stažení (2026) a v hranaté závorce den stažení, ne „b. r.“.
    - *Kterou stranu.* Vždy tištěnou stranu té verze, která je v seznamu literatury, ne pořadí v souboru PDF. Z článku, od kterého máme jen rukopis nebo abstrakt, se cituje obecné zjištění bez strany. Konkrétní číslo z rukopisu vyžaduje buď publikovanou verzi, nebo označení „Přijatý rukopis“ přímo v záznamu článku.
    - *Co zdroji připsat.* Jen to, co v něm opravdu stojí. Vlastní postup nebo rozšíření metody se formuluje jako postup této práce, bez citace.
@@ -34,7 +35,9 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
    Každý empirický odstavec v kapitole 5 a 6 stavte v pořadí *hlavní zjištění → číselná opora → ekonomický význam → stručná hranice výkladu*. Opatrnost patří do jasného vymezení mezí, ne jako náhrada vlastní ekonomické úvahy.
 9. **Typografie, čeština a LaTeXová hygiena.**
    - Hlídání vokalizace českých předložek před číslovkami (`ve 14,5 %`, `ve 30 %`, `se 40 testy`).
-   - Dvojice jmen vždy s pomlčkou (`--`: *Durbin–Watson*, *Jarqueův–Berův*, *Ljungův–Boxův*), `p-hodnota` se spojovníkem (`-`).
+   - Dvojice jmen vždy s pomlčkou (`--`: *Durbin–Watson*, *Jarque–Bera*, *Ljung–Box*), `p-hodnota` se spojovníkem (`-`).
+   - Názvy testů se nepřechylují ani neskloňují: *Jarque–Bera test*, *ve Wilcoxon testu* (rozhodnutí autora z 31. 12. 2026). *Holmova korekce*, *Dimsonova úprava* a *Studentovo rozdělení* zůstávají, nejde o názvy testů.
+   - Poznámka pod grafem nebo tabulkou obsahuje jen to, co čtenář nenajde v legendě, na osách, v záhlaví ani v textu. Jinak stačí řádek se zdrojem (rozhodnutí autora z 31. 12. 2026).
    - Nepoužívat tvrdé `[H]` u plovoucích tabulek v hlavním textu ani lokální hacky `\interlinepenalty` a `trim` u grafů; grafy i tabulky mají mít jednotně sázené poznámky v LaTeXu a čistý grafický soubor bez duplicitní poznámky z R.
 10. **Průběžná kontrola rozpočtu 16 normostran (28 800 znaků).**
     Před odevzdáním každé nové kapitoly si změřte její čistý text bez nadpisů, samostatných rovnic, tabulek, grafů a poznámek proti cílům v [osnově](../OSNOVA.md#rozpočet-čistého-textu) (2 200 + 3 500 + 2 800 + 5 600 + zbytek pro výsledky, asi 11 200, + 3 500 znaků = 16 NS). Samostatné rovnice rozpočet nečerpají – neodsouvejte proto do přílohy klíčový vzorec, který zlepší srozumitelnost metodiky.

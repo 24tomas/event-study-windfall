@@ -16,6 +16,6 @@
 
 - **web, úvod** · Autor zpětně vztahuje oslabování k úvahám o zdanění energetiky.
 - **web, úvod** · Zmiňuje také úvahy o vlastnické změně a rozdělení ČEZ.
-- **web, odstavec o anketě ČT** · Dává do časové souvislosti nedělní anketu a pondělní pokles. Rozdíly mezi stanovisky stran čerpat z původní ČT24.
+- **web, odstavec o anketě ČT** · Dává do časové souvislosti nedělní „anketu České televize“ a pondělní pokles. Rozdíly mezi stanovisky stran čerpat z původní ČT24.
 
 [Zpět na přehled](prehled.md)

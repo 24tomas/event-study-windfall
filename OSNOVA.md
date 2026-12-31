@@ -39,7 +39,7 @@ Strop je **16 normostran, tedy 28 800 znaků včetně mezer**. Počítá se souv
 
 Před redakcí chybělo do splnění limitu 7 925 znaků. Po úpravě zbývá **632 znaků do limitu**. Rozsah je v cílovém pásmu 28 000–28 700. Rozhoduje součet znaků, jednotlivé normostrany jsou zaokrouhlené. Výchozí verzí je pracovní strom s již napsaným úvodem, který v commitu 832cdef ještě nebyl.
 
-T1–T5 a G0–G5 označují soubory v repozitáři. Čísla v dokumentu určuje pořadí v LaTeXu. T3 patří do přílohy B, G5 do C a popisná statistika do D.
+T1–T5 a G0–G5 označují soubory v repozitáři. Čísla v dokumentu určuje pořadí v LaTeXu. Od 31. 12. 2026 mají přílohy jen části A–C s osmi úspornými tabulkami ([přehled](#co-vložit-do-příloh)), T3 ani G5 se netisknou.
 
 ## Podrobná osnova po kapitolách
 
@@ -137,7 +137,7 @@ $$
 
 W je okno události a O odhadovací okno. Pro N = 1 dostaneš rozptyl AR. Při klasických předpokladech má t-statistika 248 stupňů volnosti. Sdílený odhad parametrů vytváří kovariance mezi denními chybami predikce. V oddíle 4.3 je stejná korekce zapsána jako součet rozptylu denních šoků a rozptylu součtu předpovědí. [SQ test](R/funkce.R#L121-L148) porovnává výsledek s historickými rezidui nebo jejich klouzavými součty stejné délky. Výsledek bez korekce slouží ke kontrole citlivosti na rozdělení.
 
-**4.4 Diagnostika a proměnlivá volatilita.** [T5](output/tables/final_tab5_trzni_model.tex) patří sem. Jarqueův–Berův test zamítá normalitu u všech pěti řad, což motivuje SQ a Studentovo rozdělení. Breuschův–Paganův test zamítá stálý rozptyl u všech kromě LS, ARCH LM zachycuje shlukování u všech kromě Monety. Autokorelaci prvního řádu u LS zachytil Durbinův–Watsonův test (p = 0,004 bez korekce). Vysvětli proto AR(1) u LS a aktualizaci rozptylu u všech řad. [Úplná diagnostika](output/tables/final_priloha_diagnostika.tex) včetně ADF je v příloze D.
+**4.4 Diagnostika a proměnlivá volatilita.** [T5](output/tables/final_tab5_trzni_model.tex) patří sem. Jarque–Bera test zamítá normalitu u všech pěti řad, což motivuje SQ a Studentovo rozdělení. Breusch–Pagan test zamítá stálý rozptyl u všech kromě LS, ARCH LM zachycuje shlukování u všech kromě Monety. Autokorelaci prvního řádu u LS zachytil Durbin–Watson test (p = 0,004 bez korekce). Vysvětli proto AR(1) u LS a aktualizaci rozptylu u všech řad. [Úplná diagnostika](output/tables/final_priloha_diagnostika.tex) se netiskne, rozsah p testu ADF uvádí poznámka k popisné statistice v příloze C.
 
 **Ekonomický výklad T5.** Přímo u tabulky vylož, proč je stejná odchylka výnosu u Monety překvapivější než u KB (σ 0,99 a 1,65 %, β 0,24 a 1,01). U ČEZ ukaž, že denní α +0,232 % za 11 dní přidá k očekávanému výnosu přibližně 2,55 p. b. Navazuj tím na volbu krátkých oken a kontrolní odhad bez konstanty. Samostatný oddíl o tržním modelu v kapitole 5 už není. Vyšší kolísání ČEZ mimo sledovaná okna ve druhé části roku dokládá [srovnání volatilit](output/tables/testy_volatilita.csv).
 
@@ -210,7 +210,7 @@ Základem je kapitalizace při posledním závěru před začátkem okna (počí
 
 #### 6.1 Zhodnocení hypotéz
 
-H1 má částečnou podporu jen u jednodenního propadu ČEZ po červnové anketě. U H2 se závěr mění s modelem volatility. V rozhodujícím modelu podporu nezískala. U H3 je podstatné, že všech 16 srovnání zahrnuje tutéž zprávu E2 se souběhem.
+H1 má částečnou podporu jen u jednodenního propadu ČEZ po červnových vyjádřeních koaličních stran. U H2 se závěr mění s modelem volatility. V rozhodujícím modelu podporu nezískala. U H3 je podstatné, že všech 16 srovnání zahrnuje tutéž zprávu E2 se souběhem.
 
 #### 6.2 Srovnání s předchozími studiemi
 
@@ -260,15 +260,15 @@ Při shrnutí odlišit nevýrazný pohyb při hlasování od předchozího přec
 
 ## Co vložit do příloh
 
-| Priorita | Obsah | Kdy odkazovat |
+| Příloha | Obsah | K čemu slouží |
 |---|---|---|
-| A | [H1](output/tables/final_priloha_h1.tex), [H2](output/tables/final_priloha_h2.tex), [H3](output/tables/final_priloha_h3.tex) | Úplný počet testů, jednostranná H2 a všechny kontrasty |
-| B | [T3](output/tables/final_tab3_rozklad_e1.tex) a [dvě otázky u E1](output/tables/final_priloha_e1.tex) | Denní rozklad, informace do t = −1 a −2 |
-| C | [Varianty GARCH](output/tables/final_priloha_garch_varianty.tex), [G5](output/figures/final_graf5_volatilita_cas.pdf), [parametry GARCH](output/tables/final_priloha_garch.tex), [placebo po měsících](output/tables/final_priloha_placebo_mesice.tex), [síla](output/tables/final_priloha_sila_testu.tex) | Časový průběh volatility GARCH-t vs. OLS, placebo a proč opatrně vykládat nezamítnutí |
-| D | [Popisná statistika](output/tables/final_priloha_popisna_statistika.tex), [kontrolní rodina](output/tables/final_priloha_kontrolni.tex), [model ČEZ](output/tables/final_priloha_robustnost_cez.tex), [měna](output/tables/final_priloha_mena.tex), [model bank](output/tables/final_priloha_robustnost_banky.tex), [diagnostika](output/tables/final_priloha_diagnostika.tex), [Erste a doplňkové události](output/tables/final_priloha_doplnkove.tex) | Ceny, výpočet kapitalizace, volba trhu a citlivost odhadů |
+| A | [H1 a H2](output/tables/final_priloha_testy.tex), [H3](output/tables/final_priloha_h3_strucne.tex) | p bez korekce podle čtyř testů v obou oknech a všech 16 srovnání H3 |
+| B | [p po korekci podle modelu volatility](output/tables/final_priloha_volatilita_holm.tex), [parametry GARCH-t](output/tables/final_priloha_garch_t.tex) | Jak závěry o ČEZ a rozdílu ČEZ − banky závisejí na volatilitě |
+| C | Data a programy, vzorec přepočtu do korun, [popisná statistika](output/tables/final_priloha_popisna_strucne.tex), [varianty tržního modelu](output/tables/final_priloha_model_cez.tex), [delší okna](output/tables/final_priloha_delsi_okna.tex), [doplňkové zprávy a Erste](output/tables/final_priloha_doplnky_strucne.tex) | Původ dat a citlivost odhadů |
+| Netiskne se | [T3](output/tables/final_tab3_rozklad_e1.tex), [dvě otázky u E1](output/tables/final_priloha_e1.tex), [G5](output/figures/final_graf5_volatilita_cas.pdf), [placebo po měsících](output/tables/final_priloha_placebo_mesice.tex), [síla](output/tables/final_priloha_sila_testu.tex), [kontrolní rodina](output/tables/final_priloha_kontrolni.tex), [měna](output/tables/final_priloha_mena.tex), [model bank](output/tables/final_priloha_robustnost_banky.tex), [diagnostika](output/tables/final_priloha_diagnostika.tex) a dlouhé verze [H1](output/tables/final_priloha_h1.tex), [H2](output/tables/final_priloha_h2.tex), [H3](output/tables/final_priloha_h3.tex) a [GARCH](output/tables/final_priloha_garch_varianty.tex) | Podklady k dotazům u obhajoby |
 | Elektronické podklady | Další specifikace, [kontrola EventStudy](output/tables/final_priloha_eventstudy.tex) | Úplný soubor výstupů uchovej pro případ dotazů |
 
-V textu uváděj písmeno přílohy a číslo tabulky, grafu nebo rovnice. [Přílohy](prace/prilohy.tex) načítají původní výstupy R. Nadpis, zdroj a vysvětlivky se sázejí v LaTeXu podle [preambule](output/tables/preambule.tex).
+V textu se na přílohy neodkazuje, jejich obsah uvádí konec úvodu (rozhodnutí z 31. 12. 2026). [Přílohy](prace/prilohy.tex) načítají původní výstupy R. Nadpis, zdroj a vysvětlivky se sázejí v LaTeXu podle [preambule](output/tables/preambule.tex).
 
 ## Nácvik obhajoby
 

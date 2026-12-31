@@ -1,0 +1,28 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Doplňkové zprávy u ČEZ a reakce Erste (bez korekce)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: P-hodnoty bez korekce. GARCH-t se pro E4a a E4b nepočítal.
+\begingroup\footnotesize\setlength{\tabcolsep}{5pt}\catcode`\-=12\relax%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\multicolumn{2}{c}{ } & \multicolumn{3}{c}{Den události $[0]$} & \multicolumn{3}{c}{Dva obchodní dny $[0,+1]$} \\
+\cmidrule(l{3pt}r{3pt}){3-5} \cmidrule(l{3pt}r{3pt}){6-8}
+ID & $t=0$ & AR (\%) & $p$ OLS & $p$ GARCH-t & CAR (\%) & $p$ OLS & $p$ GARCH-t\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{ČEZ}}\\
+\hspace{1em}E0c1 & 10. 8. & $1{,}50$ & $0{,}223$ & $0{,}427$ & $-0{,}50$ & $0{,}772$ & $0{,}906$\\
+\hspace{1em}E0c2 & 19. 8. & $-1{,}90$ & $0{,}123$ & $0{,}161$ & $-4{,}55$ & $0{,}010$ & $0{,}038$\\
+\hspace{1em}E2b & 26. 10. & $3{,}29$ & $0{,}008$ & $0{,}149$ & $3{,}87$ & $0{,}027$ & $0{,}182$\\
+\hspace{1em}E4a & 25. 11. & $-0{,}77$ & $0{,}529$ & – & $-0{,}54$\rlap{$^{\dagger}$} & $0{,}757$ & –\\
+\hspace{1em}E4b & 28. 11. & $0{,}23$ & $0{,}848$ & – & $-1{,}30$ & $0{,}455$ & –\\
+\addlinespace[0.3em]
+\multicolumn{8}{l}{\textbf{Erste}}\\
+\hspace{1em}E0c1 & 10. 8. & $-1{,}17$ & $0{,}579$ & $0{,}470$ & $-1{,}11$ & $0{,}710$ & $0{,}583$\\
+\hspace{1em}E0c2 & 19. 8. & $0{,}14$ & $0{,}948$ & $0{,}893$ & $-1{,}81$ & $0{,}543$ & $0{,}256$\\
+\hspace{1em}E1 & 7. 10. & $2{,}11$ & $0{,}317$ & $0{,}289$ & $1{,}64$ & $0{,}581$ & $0{,}649$\\
+\hspace{1em}E2 & 19. 10. & $-2{,}76$\rlap{$^{\dagger}$} & $0{,}190$ & $0{,}043$ & $-1{,}91$\rlap{$^{\dagger}$} & $0{,}521$ & $0{,}247$\\
+\hspace{1em}E3 & 4. 11. & $6{,}96$\rlap{$^{\dagger}$} & $0{,}001$ & $<0{,}001$ & $7{,}85$\rlap{$^{\dagger}$} & $0{,}009$ & $0{,}003$\\
+\bottomrule
+\end{tabular}%
+\endgroup

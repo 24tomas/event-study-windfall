@@ -186,7 +186,7 @@ zavery <- cti("zavery_hypotez")
 text_udalosti <- tribble(
   ~id,   ~zverejneni,                          ~obsah, ~firmy, ~soubezne, ~zdroj,
   "E0a", "26. 6. 2022 (neděle)",
-    "Anketa ČT: čtyři z pěti koaličních stran připustily jednání o sektorové dani pro energetické společnosti; návrh Pirátů se sazbou až 25 \\%",
+    "Zjištění ČT: čtyři z pěti koaličních stran připustily jednání o sektorové dani pro energetické společnosti; návrh Pirátů se sazbou až 25 \\%",
     "ČEZ (energetika)",
     "23. 6. možné rozdělení ČEZ; 28. 6. valná hromada ČEZ (dividenda 48 Kč)", "ČT24",
   "E0b", "30. 7. 2022 (sobota)",
@@ -274,7 +274,7 @@ hlavicky <- c(rep(c("AR (\\%)", "$p$ Holm"), 2), rep(c("CAR (\\%)", "$p$ Holm"),
 modely <- c(" " = 2, "OLS" = 2, "GARCH-t" = 2, "OLS" = 2, "GARCH-t" = 2)
 hl_okna <- c(" " = 2, "Den události $[0]$" = 4, "Dva obchodní dny $[0,+1]$" = 4)
 panel_tab2 <- c(CEZ = "ČEZ (H1)", BANKY = "Portfolio bank (H1)", KOMB = "KB (H1)",
-                MONET = "Moneta (H1)", LS = "ČEZ $-$ portfolio bank (H2)")
+                MONET = "Moneta (H1)", LS = "ČEZ $-$ banky (H2)")
 uloz_tabulku(
   matice |> select(-rada) |> mutate(t0 = paste0(day(t0), ". ", month(t0), ".")) |>
     set_names(c("ID", "$t=0$", hlavicky)),
@@ -711,6 +711,130 @@ uloz_tabulku(
   panel = nazvy[doplnky$rada], zarovnani = c("l", "l", "l", rep("r", 5), "c"), dlouha = TRUE, mezera = 5)
 
 # =============================================================================
+# 3b) Úsporné tabulky, které se opravdu tisknou v přílohách A–C
+# =============================================================================
+# Tabulka 3 v textu uvádí p po Holmově korekci, příloha proto ukazuje jen to, co v ní není. Obě okna stojí
+# vedle sebe jako v tabulce 3. Dlouhé verze z části 3 zůstávají v output/tables pro kontrolu a dotazy.
+hl_dve_okna <- \(popis, n) c(" " = popis, "Den události $[0]$" = n, "Dva obchodní dny $[0,+1]$" = n)
+rady_hlavni <- c("CEZ", "KOMB", "MONET", "BANKY", "LS")
+tucne       <- \(text, ano) if_else(ano, paste0("{\\boldmath ", text, "}"), text)
+
+# --- H1 a H2: p bez korekce podle čtyř testů (22 řádků × 2 okna = 40 + 4 testy) -------------------------
+testy_pril <- zavery |> filter(rodina %in% c("H1", "H2")) |>
+  arrange(match(rada, rady_hlavni), match(udalost, poradi_udalosti), match(okno, okna_rodin)) |>
+  transmute(rada, udalost, okno, car = krizek(procento(CAR_OLS), zkresleno), ols = p_hodnota(p_OLS),
+            sq = p_hodnota(p_SQ), ex_ante = p_hodnota(p_ex_ante), garch = p_hodnota(p_GARCH)) |>
+  pivot_wider(names_from = okno, values_from = c(car, ols, sq, ex_ante, garch), names_vary = "slowest")
+stopifnot(nrow(testy_pril) == 22, !anyNA(testy_pril))
+hl_testy_p <- c("OLS", "SQ", radky("ex", "ante"), "GARCH-t")
+uloz_tabulku(
+  testy_pril |> select(-rada) |> set_names(c("ID", "AR (\\%)", hl_testy_p, "CAR (\\%)", hl_testy_p)),
+  "priloha_testy", "Testy H1 a H2 bez korekce na počet testů", zdroj_data,
+  "Odhad z OLS, p podle čtyř testů bez korekce. P-hodnoty po Holmově korekci uvádí tabulka hlavních výsledků.",
+  panel = unname(panel_tab2[testy_pril$rada]), mezera = 4,
+  nadhlavicka = list(c(" " = 2, "$p$ bez korekce" = 4, " " = 1, "$p$ bez korekce" = 4), hl_dve_okna(1, 5)),
+  csv_d = testy_pril |> mutate(rada = nazvy[rada]))
+
+# --- H3: rozdíly E2 minus oficiální krok (8 řádků × 2 okna = 16 testů) ------------------------------------
+h3_pril <- h3 |> transmute(rada, test, okno, rozdil = procento(rozdil_OLS), f = cislo(F, 2), p = p_hodnota(p_F),
+                           holm = vyznac_p(p_F_holm)) |>
+  pivot_wider(names_from = okno, values_from = c(rozdil, f, p, holm), names_vary = "slowest") |>
+  mutate(rada = nazvy[rada], test = paste0("E2 $-$ ", str_remove(test, "E2 = ")))
+stopifnot(nrow(h3_pril) == 8, !anyNA(h3_pril))
+uloz_tabulku(
+  h3_pril |> mutate(rada = if_else(duplicated(rada), "", rada)) |>
+    set_names(c("Řada", "Srovnání", rep(c("Rozdíl", "$F$", "$p$", "$p$ Holm"), 2))),
+  "priloha_h3_strucne", "Testy H3 (F-testy OLS)", zdroj_data,
+  "Rozdíl v p. b. Tučně p < 0,05 po Holmově korekci.",
+  zarovnani = c("l", "l", rep("r", 8)), nadhlavicka = hl_dve_okna(2, 4), csv_d = h3_pril)
+
+# --- Varianty modelu volatility a tržního modelu: řádek = varianta, sloupec = událost a okno -------------------
+# E3 vynecháváme: po korekci tam není u ČEZ významné v žádné variantě nic (kontroluje stopifnot).
+udalosti_variant <- c("E0a", "E0b", "E1", "E2")
+varianty_siroka <- function(rady, varianty, hodnota_z) {
+  d <- rob |> filter(rada %in% rady, okno %in% okna_rodin, varianta %in% names(varianty), rodina %in% c("H1", "H2"))
+  stopifnot(all(d$p_holm[d$udalost == "E3"] > alfa))
+  d |> filter(udalost %in% udalosti_variant) |>
+    mutate(hodnota = hodnota_z(CAR, p_holm), sloupec = paste(udalost, okno)) |>
+    select(rada, varianta, sloupec, hodnota) |>
+    pivot_wider(names_from = sloupec, values_from = hodnota, values_fill = bez_cisla) |>
+    arrange(match(rada, rady), match(varianta, names(varianty))) |>
+    transmute(rada, Varianta = varianty[varianta],
+              pick(all_of(paste(rep(udalosti_variant, 2), rep(okna_rodin, each = length(udalosti_variant))))))
+}
+# Křížek v hlavičce: souběh zpráv je u ČEZ vlastností události a okna, ne varianty modelu
+soubeh_cez <- zavery |> filter(rada == "CEZ", rodina == "H1", zkresleno) |> transmute(paste(udalost, okno)) |> pull()
+hl_variant <- \(d) { s <- names(d)[-(1:2)]; krizek(str_extract(s, "^\\S+"), s %in% soubeh_cez) }
+
+# Kratší názvy než v dlouhých tabulkách, aby se vedle sebe vešla obě okna
+modely_vol <- c("OLS (stálý rozptyl)", "Volatilita ex ante", "GARCH-t do $t=-1$", "GARCH-t do $t=-6$", "GARCH-t průběžně",
+                "GARCH norm. do $t=-1$", "GARCH norm. do $t=-6$") |> set_names(names(varianty_vol))
+# {<} = znaménko bez mezer kolem; tučné p-hodnoty jsou jinak na šířku stránky moc široké
+vol_pril <- varianty_siroka(c("CEZ", "LS"), modely_vol, \(CAR, p) str_replace(vyznac_p(p), fixed("$<"), "${<}"))
+uloz_tabulku(
+  vol_pril |> select(-rada) |> set_names(c("Model volatility", hl_variant(vol_pril))),
+  "priloha_volatilita_holm", "P-hodnoty po Holmově korekci podle modelu volatility", zdroj_data,
+  "Tučně p < 0,05. U E3 vychází u ČEZ ve všech variantách p = 1,000.",
+  panel = unname(panel_tab2[vol_pril$rada]), nadhlavicka = hl_dve_okna(1, 4), mezera = 3.8,
+  csv_d = vol_pril |> select(-rada))
+stopifnot(all(rob$p_holm[rob$rada == "CEZ" & rob$rodina == "H1" & rob$udalost == "E3" & rob$varianta %in% names(varianty_vol)] > 0.9995))
+
+modely_trhu <- c("Hlavní (STOXX, 250 dní)" = "Výchozí model", "Nulová α" = "Bez konstanty", "Okno 120 dní" = "Odhad ze 120 dnů",
+                 "Okno rok 2021" = "Odhad z roku 2021", "Dimson (R_m,t a R_m,t−1)" = "Dimsonova úprava", "Trh = PX" = "Index PX")
+model_pril <- varianty_siroka("CEZ", modely_trhu, \(CAR, p) tucne(procento(CAR), p < alfa))
+uloz_tabulku(
+  model_pril |> select(-rada) |> set_names(c("Tržní model", hl_variant(model_pril))),
+  "priloha_model_cez", "Abnormální výnosy ČEZ podle varianty tržního modelu (v \\%)", paste(zdroj_data, "a pse.cz"),
+  "Tučně p < 0,05 po Holmově korekci v dané variantě (stálý rozptyl).",
+  nadhlavicka = hl_dve_okna(1, 4), mezera = 5, csv_d = model_pril |> select(-rada))
+
+# --- Parametry rozhodujícího modelu GARCH-t u pěti hlavních řad --------------------------------------------------
+garch_t <- garch_par |> filter(str_detect(panel, "rozhodující"), rada %in% rady_hlavni) |> arrange(match(rada, rady_hlavni))
+stopifnot(nrow(garch_t) == 5)
+uloz_tabulku(
+  garch_t |> transmute(`Řada` = nazvy[rada], `$\\rho$` = cislo(rho, 3), `$\\alpha$ (\\%)` = cislo(100 * alfa, 3),
+                       `$\\beta$` = cislo(beta, 2), `$\\omega\\cdot10^{5}$` = cislo(1e5 * omega, 2), `$a$` = cislo(a, 3),
+                       `$b$` = cislo(b, 3), `$\\nu$` = cislo(nu, 2)),
+  "priloha_garch_t", "Odhadnuté parametry GARCH-t", zdroj_data,
+  "Odhad z 250 dnů odhadovacího období. $\\rho$ je koeficient AR(1), $\\nu$ počet stupňů volnosti.", mezera = 9)
+
+# --- Popisná statistika hlavních řad a trhu ------------------------------------------------------------------------
+popisna_pril <- popisna |> filter(rada %in% c(rady_hlavni, "STOXX")) |>
+  transmute(`Řada` = nazev, `Průměr` = cislo(100 * prumer, 3), `Sm. odch.` = procento(sd), Min = procento(min), Max = procento(max),
+            `Šikmost` = cislo(sikmost, 2), `Špičatost` = cislo(spicatost, 2), !!radky("Nulové", "výnosy") := cislo(100 * podil_nulovych, 1))
+stopifnot(nrow(popisna_pril) == 6)
+uloz_tabulku(popisna_pril, "priloha_popisna_strucne", "Denní logaritmické výnosy v letech 2021–2022 (v \\%)", zdroj_data,
+             "503 obchodních dnů. Šikmost a špičatost jsou bez jednotek, normálnímu rozdělení odpovídají hodnoty 0 a 3.", mezera = 7)
+
+# --- Delší okna, která do testů hypotéz nevstupují -------------------------------------------------------------------
+delsi <- okna_vse |> filter(okno %in% c("[-1,+1]", "[-5,+5]")) |>
+  arrange(match(rada, rady_hlavni), match(okno, c("[-1,+1]", "[-5,+5]")), match(udalost, poradi_udalosti)) |>
+  transmute(rada, sloupec = paste(udalost, okno), hodnota = krizek(procento(CAR), zkresleno)) |>
+  pivot_wider(names_from = sloupec, values_from = hodnota) |> mutate(rada = nazvy[rada])
+stopifnot(nrow(delsi) == 5, ncol(delsi) == 11, !anyNA(delsi))
+uloz_tabulku(
+  delsi |> set_names(c("Řada", rep(udalosti_hlavni, 2))),
+  "priloha_delsi_okna", "Kumulované abnormální výnosy v delších oknech (OLS, v \\%)", zdroj_data,
+  "Křížek označuje souběh zpráv.", nadhlavicka = c(" " = 1, "Tři obchodní dny $[-1,+1]$" = 5, "Jedenáct obchodních dnů $[-5,+5]$" = 5),
+  mezera = 5, csv_d = delsi)
+
+# --- Doplňkové události ČEZ a Erste (bez korekce) -----------------------------------------------------------------------
+# U Erste stejné zprávy, jaké se v H1 testují u KB a Monety
+udalosti_bank <- unique(rodina_h1$udalost[rodina_h1$rada == "KOMB"])
+dopl_pril <- doplnky |> filter(rada == "CEZ" | (rada == "ERBAG" & udalost %in% udalosti_bank)) |>
+  arrange(match(rada, names(nazvy)), match(udalost, poradi_udalosti), match(okno, okna_rodin)) |>
+  transmute(rada, udalost, t0, okno, car = krizek(procento(CAR), zkresleno), ols = p_hodnota(p_t), garch = p_hodnota(p_GARCH)) |>
+  pivot_wider(names_from = okno, values_from = c(car, ols, garch), names_vary = "slowest")
+stopifnot(nrow(dopl_pril) == 10, !anyNA(dopl_pril))
+uloz_tabulku(
+  dopl_pril |> select(-rada) |> mutate(t0 = paste0(day(t0), ". ", month(t0), ".")) |>
+    set_names(c("ID", "$t=0$", "AR (\\%)", "$p$ OLS", "$p$ GARCH-t", "CAR (\\%)", "$p$ OLS", "$p$ GARCH-t")),
+  "priloha_doplnky_strucne", "Doplňkové zprávy u ČEZ a reakce Erste (bez korekce)", zdroj_data,
+  "P-hodnoty bez korekce. GARCH-t se pro E4a a E4b nepočítal.",
+  panel = nazvy[dopl_pril$rada], nadhlavicka = hl_dve_okna(2, 3), mezera = 5,
+  csv_d = dopl_pril |> mutate(rada = nazvy[rada]))
+
+# =============================================================================
 # 4) Grafy (bez titulku v obrázku; návrh titulku a zdroje je v komentáři u každého grafu)
 # =============================================================================
 # Jednotná barevnost. Význam barev je stejný napříč grafy. Křivky rozlišuje i styl čáry nebo symbol.
@@ -805,7 +929,7 @@ uloz_graf(graf0, "graf0_casova_osa", 9.0)
 # Poznámka: CAR z tržního modelu (OLS) zahrnuje i den t = −5. Hodnota k t = 0 tak obsahuje
 # i pět předchozích dní. Přerušovaná svislice označuje den události, tečkovaná spekulaci u E1.
 popisky <- c(CEZ = "ČEZ", BANKY = "Portfolio bank")
-kratky_nazev <- c(E0a = "Anketa ČT", E0b = "Fiala pro ČT", E1 = "Oznámení MF",
+kratky_nazev <- c(E0a = "Vyjádření stran", E0b = "Fiala pro ČT", E1 = "Oznámení MF",
                   E2 = "Spor o daň za 2022", E3 = "Schválení Sněmovnou")
 panely <- udalosti |> filter(id %in% udalosti_hlavni) |>
   mutate(panel = paste0(id, "  ·  ", kratky_nazev[id], "\n", datum_tex(t0), "  (", typ_zkratka[typ], ")"))

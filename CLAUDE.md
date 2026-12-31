@@ -72,7 +72,7 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
 | E3 | oficiální | 4. 11. 2022: schválení Poslaneckou sněmovnou (během obchodování) | **4. 11. 2022** |
 | E4a | oficiální | 24. 11. 2022 večer: schválení Senátem **po uzávěrce** (poslední hlasování před přerušením v 17:48, ČTK/iROZHLAS 18:48) | **25. 11. 2022** (doplňkově / příloha) |
 | E4b | oficiální | 28. 11. 2022: podpis prezidentem | 28. 11. 2022 (doplňkově / příloha) |
-| E0a | neoficiální | neděle 26. 6. 2022, anketa ČT: „Čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %.“ (Piráti, STAN, KDU-ČSL, TOP 09) | **27. 6. 2022** |
+| E0a | neoficiální | neděle 26. 6. 2022, zjištění ČT: „Čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %.“ (Piráti, STAN, KDU-ČSL, TOP 09) | **27. 6. 2022** |
 | E0b | neoficiální | 30. 7. 2022 (sobota): Fiala pro ČT – koalice se shodla, že energetické firmy se musí o mimořádné zisky podělit (speciální daň, nebo „dobrovolná“ platba) | **1. 8. 2022** |
 | E0c | neoficiální | 10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ daň; 19. 8. 2022: energetika, banky + třetí sektor | 10. 8. / 19. 8. 2022 (doplňkově; milníky konkretizace návrhu, ne „první zmínka“ o bankách) |
 
@@ -128,7 +128,7 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
 
 **E0 – zdroje a poznámky** (datováno z médií, ne z dat; v textu to výslovně uvést):
 - 27. 6. 2022: ČEZ −10,91 % na 1 045 Kč, „největší jednodenní ztráta za více než dva roky“
-  (ČT24); Echo24 (4. 7. 2022) přisuzuje propad nedělní anketě o sektorové dani.
+  (ČT24); Echo24 (4. 7. 2022) přisuzuje propad nedělním vyjádřením stran o sektorové dani. „Anketou“ je nazývá jen Echo24, ČT24 píše „podle zjištění ČT“ → v práci „červnová vyjádření koaličních stran“ (31. 12. 2026).
   **Confounding:** ve středu 22. 6. večer Fialův televizní projev o možném rozdělení ČEZ
   (23. 6. ČEZ −1,7 %); 28. 6. valná hromada ČEZ (dividenda 48 Kč místo 44 Kč) a večer Stanjura
   „připraven o dani debatovat“ (Bloomberg Tax). Okno [0] a [0, +1] interpretovat opatrně.
@@ -257,7 +257,7 @@ Výsledek (nenormalita, ARCH) = zdůvodnění neparametrického testu a GARCH ro
 - Graf CAR kolem každé události: pracovní grafy z `04_ar_car.R` zahrnují ČEZ, portfolio bank i placebo (VIG),
   finální graf do práce `final_graf1_car.pdf` (`07_vystupy.R`) zobrazuje pro přehlednost ČEZ a portfolio bank
   (VIG je v kontrolní rodině / příloze). CAR je **kumulovaný od t = −5** (ne od 0), u E1 je vyznačen únik
-  (t = −1) i oznámení (t = 0) → napsat pod graf.
+  (t = −1) i oznámení (t = 0). Obojí uvádí popisek osy a graf sám, do poznámky se to neopakuje (31. 12. 2026).
 - AR a CAR jsou logaritmické. Procentní změna ceny je `exp(AR) − 1`: E0a [0] −12,0 % log = −11,3 %,
   E0b −7,5 = −7,2 %, E1 −6,1 = −5,9 %, E1 [0, +1] −10,7 = −10,2 %. V textu říct, co se uvádí.
 
@@ -604,7 +604,7 @@ změna tržní kapitalizace.
   → u E1 [0, +1] mají opačné znaménko. E2 u ČEZ v [0, +1] je kladné, +1,00 a +1,15 %.)
 
 - **H1 – částečná podpora:** „V rozhodující specifikaci (GARCH-t, Holmova korekce) je záporná reakce
-  statisticky prokázána jen u ČEZ po nedělní anketě z 26. 6. 2022 (E0a, abnormální výnos −12,0 % podle OLS
+  statisticky prokázána jen u ČEZ po vyjádřeních koaličních stran z 26. 6. 2022 (E0a, abnormální výnos −12,0 % podle OLS
   a −11,9 % podle GARCH-t, p po korekci 0,001). Odhadovaná abnormální změna tržní kapitalizace podle OLS
   činila asi −72 mld. Kč. Reakce na E0b (−7,5 % a −7,4 %) a E1 (−6,1 % podle obou modelů, za dva dny −10,7 %
   a −10,6 %) jsou ekonomicky velké a významné v plánovaném tržním modelu, ale jejich významnost závisí na
@@ -790,7 +790,7 @@ Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, b
   chybějící exaktní metodu → hlavní motivace práce; **Seeuws (2025, DP Ghent University)** – evropská
   event study bankovních daní zahrnující KB a Monetu k 4. 11. 2022 (E3, [−1, +1], STOXX Europe 600; srovnání v `OSNOVA.md`)
 - **Kurz:** Arlt & Arltová, Ekonomické časové řady; přednášky (regrese, CAPM)
-- **Programy (citované v příloze C):** R Core Team (2025, R 4.5.1); tseries (Trapletti & Hornik, 2026: ADF, JB);
+- **Programy (od 31. 12. 2026 se necitují, příloha C je jen vyjmenovává):** R Core Team (2025, R 4.5.1); tseries (Trapletti & Hornik, 2026: ADF, JB);
   lmtest (Zeileis & Hothorn, 2002: DW, BP, White); FinTS (Graves, 2024: ARCH LM); rugarch (Galanos, 2026: GARCH).
 - **Komentáře Fio** citovat z fio.cz (Akcie.cz měla 31. 12. 2026 údržbu a odkazy vracely 404).
 - **Kontext:** tisková zpráva MF (6. 10. 2022, 85 mld. Kč za rok 2023, všechna odvětví), ČT24 (6. 10. 2022, z toho banky 33 mld.),
@@ -823,7 +823,7 @@ Pod každým grafem/tabulkou „Zdroj: vlastní zpracování na základě dat �
 - **Do práce (LaTeX, Overleaf, pdflatex) jdou jen výstupy z `07_vystupy.R`:** `output/tables/final_*.tex`,
   `preambule.tex` a `output/figures/final_*.pdf`. Ručně neupravovat, měnit skript. Titulek, label a zdroj
   se píšou v Overleafu (návrhy jsou v komentáři na začátku `.tex`); u dlouhých tabulek (longtable) přes makro
-  `\titulektabulky`, návod je v `preambule.tex`. Šířku (nejvýš 16 cm při písmu 12 pt) hlídá skript.
+  `\titulektabulky`, návod je v `preambule.tex`. Šířku (nejvýš 16 cm při písmu 12 pt) hlídá skript. V přílohách A–C se od 31. 12. 2026 tisknou jen úsporné tabulky z části 3b skriptu, dlouhé verze zůstávají v `output/tables/` pro dotazy.
 - Nic s klíči/hesly do repa. **Necommituj a nepushuj bez mého pokynu.**
 
 ## Struktura
@@ -879,3 +879,5 @@ output/figures/  output/tables/
   (soulad s `T2`), přidán nový graf `G5` (`final_graf5_volatilita_cas.pdf`, časový průběh podmíněné volatility
   GARCH-t vs. OLS pro ČEZ a banky) a nová tabulka `final_priloha_popisna_statistika.tex` (výnosy, špičatost,
   nulové výnosy a medián obratu)
+- [x] Přílohy zkráceny (31. 12. 2026) z 10 na 4 strany a z 11 na 8 tabulek (část 3b v `07_vystupy.R`), balíčky R se necitují.
+  Všech 566 hodnot v úsporných tabulkách souhlasí s dlouhými verzemi. Názvy testů se nepřechylují (Jarque–Bera test).

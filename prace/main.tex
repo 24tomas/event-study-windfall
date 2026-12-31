@@ -33,9 +33,17 @@
   \iffieldundef{year}{}{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
 % Záznam v seznamu literatury nelámat přes dvě strany.
 \appto\bibsetup{\interlinepenalty=10000\relax}
-% Adresu v seznamu literatury nelámat za dvojtečkou v „https:“.
-\appto\biburlsetup{\def\UrlBigBreaks{\do\-}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:}}
+% Adresu v seznamu literatury nelámat za „https://“ ani za tečkou (www.fio.|cz).
+\appto\biburlsetup{\def\UrlBreaks{\do\/\do\?\do\&\do\=\do\_}%
+  \def\UrlBigBreaks{\do\-}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:}}
 \usepackage[hidelinks,unicode]{hyperref}
+\ExplSyntaxOn
+\cs_new_protected:Npn \prace_adresa:n #1
+  {\href{#1}{\mbox{\nolinkurl{\str_range:nnn{#1}{1}{8}}}\nolinkurl{\str_range:nnn{#1}{9}{-1}}}}
+\cs_generate_variant:Nn \prace_adresa:n {e}
+\DeclareFieldFormat{url}
+  {\str_if_eq:eeTF {\str_range:nnn{#1}{1}{8}} {https://} {\prace_adresa:e{#1}} {\url{#1}}\nopunct}
+\ExplSyntaxOff
 \hypersetup{pdfauthor={Tomáš Gabriel},pdftitle={Reakce akcií ČEZ a českých bank na daň z neočekávaných zisků v roce 2022}}
 % Text do bloku bez dělení slov: slovo, které se nevejde, přejde celé na další řádek.
 \hyphenpenalty=10000
@@ -172,7 +180,8 @@ ZS 2026/27
 \clearpage
 \ifcitovano
   % Literatura zůstává zarovnaná vlevo: v bloku by se dlouhé URL roztáhly velkými mezerami.
-  \begingroup\raggedright
+  % Vysoká cena řádku: adresa začne hned za názvem a seznam má co nejméně řádků.
+  \begingroup\raggedright\linepenalty=1000
   \printbibliography[heading=bibintoc,title={Seznam literatury}]
   \endgroup
 \else

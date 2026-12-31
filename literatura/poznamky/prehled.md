@@ -17,7 +17,7 @@ Strana bez bližšího rozlišení je tištěná. „PDF s.“ počítá od prvn
 | Kam | Prameny a jejich role |
 |---|---|
 | 1–2 | [Schwert](schwert_1981.md) a [Binder](binder_1985.md) pro změnu očekávání. [Uvírová](uvirova_2024.md) a [Seeuws](seeuws_2025.md) pro odlišení přínosu. |
-| 3 | [Harmonogram PSE](pse_2020.md), [změna od roku 2020](tomanek_2021.md), [anketa](ct_2022a.md), [rozhovor](ct_2022b.md), [MF v 18:15](mf_2022.md), [říjnové parametry](mf_2022b.md), [koalice](ctk_2022b.md), [obrat](patria_2022.md), [hlasování](psp_2022b.md). |
+| 3 | [Harmonogram PSE](pse_2020.md), [změna od roku 2020](tomanek_2021.md), [vyjádření stran](ct_2022a.md), [rozhovor](ct_2022b.md), [MF v 18:15](mf_2022.md), [říjnové parametry](mf_2022b.md), [koalice](ctk_2022b.md), [obrat](patria_2022.md), [hlasování](psp_2022b.md). |
 | 4 | [Kalendář](pse_2026.md), [Yahoo](yahoo_bez_roku.md), [STOXX](investing_bez_roku.md), [PX](pse_bez_roku.md), [KB](kb_2021.md) a [ex-den](fio_bez_roku.md). |
 | 5 | [MacKinlay](mackinlay_1997.md), [Gelbach et al.](gelbach_2013.md), [Bollerslev 1986](bollerslev_1986.md), [Bollerslev 1987](bollerslev_1987.md), [Holm](holm_1979.md). |
 | 6 | [Ráno](hadrousek_2022.md) a [večer](raska_2022.md) 6. 10. a [ranní přehled](fio_2022f.md) a [večerní report](fio_2022.md) z 10. 10. Počty vydaných akcií ve zprávách za 2022 [ČEZ](cez_2023.md), [KB](kb_2023.md) a [Moneta](moneta_2023.md). |
@@ -265,7 +265,7 @@ Zde jsou soustředěny všechny výhrady včetně hranic interpretace. Některé
 | U akcie ČEZ uvádí pokles tržní ceny o 4,46 %. To je jiná veličina než náš AR −4,62 %. | [Chudoba 2022](fio_2022.md) | web, ČR | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |
 | PKO BP Securities snížila cílovou cenu z 1 057 na 886 Kč při zachování doporučení. | [Chudoba 2022](fio_2022.md) | web, zprávy o ČEZ | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |
 | Fio uvádí STOXX 600 −0,25 % a energetiku −1,19 %. Tržní řada v repozitáři dává za celou seanci jinou změnu, přibližně −0,40 %. Pro výpočet použít vlastní export. | [Chudoba 2022](fio_2022.md) | web, Evropa | ověřeno | [O 181](../../OSNOVA.md#L181) · [C 95](../../CLAUDE.md#L95)–108, 639–651 |
-| ČT24 zveřejnila výsledek ankety v neděli 26. 6. | [ČT24 2022](ct_2022a.md) | web, datum | ověřeno | [O 87](../../OSNOVA.md#L87) · [C 75](../../CLAUDE.md#L75) |
+| ČT24 zveřejnila v neděli 26. 6., které koaliční strany daň připouštějí („podle zjištění ČT“). Slovo anketa v článku není. | [ČT24 2022](ct_2022a.md) | web, datum | ověřeno | [O 87](../../OSNOVA.md#L87) · [C 75](../../CLAUDE.md#L75) |
 | Piráti navrhovali sazbu až 25 %, STAN návrh podporoval. | [ČT24 2022](ct_2022a.md) | web, perex | ověřeno | [O 87](../../OSNOVA.md#L87) · [C 75](../../CLAUDE.md#L75) |
 | KDU-ČSL a TOP 09 připouštěly jednání o podrobnostech. ODS byla skeptická. Čtyři strany tedy nelze vydávat za podporovatele jedné sazby. | [ČT24 2022](ct_2022a.md) | web, perex | ověřeno | [O 87](../../OSNOVA.md#L87) · [C 75](../../CLAUDE.md#L75) |
 | Rozhovor byl zveřejněn v sobotu 30. 7. | [ČT24 2022](ct_2022b.md) | web, datum | ověřeno | [O 88](../../OSNOVA.md#L88) · [C 76](../../CLAUDE.md#L76) |
@@ -339,7 +339,7 @@ Zde jsou soustředěny všechny výhrady včetně hranic interpretace. Některé
 | Portál rozlišuje závěrečnou hodnotu od otevření, maxima a minima. | [Investing.com bez data](investing_bez_roku.md) | web, přehled hodnot | ověřeno | [O 100](../../OSNOVA.md#L100)–106 · [C 738](../../CLAUDE.md#L738)–739 |
 | Základní kapitál k 31. 12. 2022 byl rozdělen do 537 989 759 akcií o jmenovité hodnotě 100 Kč. | [ČEZ 2023](cez_2023.md) | s. 16 | ověřeno | [O 96](../../OSNOVA.md#L96), 100, 190–198 · [C 81](../../CLAUDE.md#L81), 123–126, 555, 784 |
 | Řádná valná hromada se konala 28. 6., až druhý obchodní den okna E0a. | [ČEZ 2023](cez_2023.md) | s. 18 | ověřeno | [O 96](../../OSNOVA.md#L96), 100, 190–198 · [C 81](../../CLAUDE.md#L81), 123–126, 555, 784 |
-| Schválena byla hrubá dividenda 48 Kč na akcii. To je jiná informace než politická anketa. | [ČEZ 2023](cez_2023.md) | s. 18 | ověřeno | [O 96](../../OSNOVA.md#L96), 100, 190–198 · [C 81](../../CLAUDE.md#L81), 123–126, 555, 784 |
+| Schválena byla hrubá dividenda 48 Kč na akcii. To je jiná informace než politická vyjádření o dani. | [ČEZ 2023](cez_2023.md) | s. 18 | ověřeno | [O 96](../../OSNOVA.md#L96), 100, 190–198 · [C 81](../../CLAUDE.md#L81), 123–126, 555, 784 |
 | Základní kapitál obsahuje 190 049 260 kmenových akcií. | [Komerční banka 2023](kb_2023.md) | PDF s. 46 a 154 | ověřeno | [O 100](../../OSNOVA.md#L100), 190–198 · [C 555](../../CLAUDE.md#L555)–556, 784 |
 | Jmenovitá hodnota je 100 Kč a zapsaný kapitál je 19 004 926 000 Kč. | [Komerční banka 2023](kb_2023.md) | PDF s. 154 | ověřeno | [O 100](../../OSNOVA.md#L100), 190–198 · [C 555](../../CLAUDE.md#L555)–556, 784 |
 | Ukazatel zisku na akcii naopak od vydaného počtu odečítá průměr držených vlastních akcií. | [Komerční banka 2023](kb_2023.md) | PDF s. 135 | ověřeno | [O 100](../../OSNOVA.md#L100), 190–198 · [C 555](../../CLAUDE.md#L555)–556, 784 |
@@ -377,7 +377,7 @@ Zde jsou soustředěny všechny výhrady včetně hranic interpretace. Některé
 | V dobovém komentáři je pohyb popsán jako největší denní ztráta za více než dva roky. | [Česká tisková kancelář 2022](ctk_2022d.md) | web, stejný odstavec | ověřeno | [O 96](../../OSNOVA.md#L96) · [C 121](../../CLAUDE.md#L121)–126 |
 | Autor zpětně vztahuje oslabování k úvahám o zdanění energetiky. | [Šustr 2022](sustr_2022a.md) | web, úvod | ověřeno | [C 121](../../CLAUDE.md#L121)–124 |
 | Zmiňuje také úvahy o vlastnické změně a rozdělení ČEZ. | [Šustr 2022](sustr_2022a.md) | web, úvod | ověřeno | [C 121](../../CLAUDE.md#L121)–124 |
-| Dává do časové souvislosti nedělní anketu a pondělní pokles. Rozdíly mezi stanovisky stran čerpat z původní ČT24. | [Šustr 2022](sustr_2022a.md) | web, odstavec o anketě ČT | ověřeno | [C 121](../../CLAUDE.md#L121)–124 |
+| Dává do časové souvislosti nedělní „anketu České televize“ a pondělní pokles. Rozdíly mezi stanovisky stran čerpat z původní ČT24. | [Šustr 2022](sustr_2022a.md) | web, odstavec o anketě ČT | ověřeno | [C 121](../../CLAUDE.md#L121)–124 |
 | Novinky článek datují k 1. 8. 2022. | [Kahánek 2022](kahanek_2022.md) | web, záhlaví | ověřeno | [C 127](../../CLAUDE.md#L127)–130 |
 | Během odpoledne byl uváděn pokles asi o 7 % na 1 016 Kč. Jde o vnitrodenní údaj. | [Kahánek 2022](kahanek_2022.md) | web, údaj v 16:00 | ověřeno | [C 127](../../CLAUDE.md#L127)–130 |
 | Článek vykládá propad v souvislosti s možným mimořádným zdaněním. Samostatný vliv daně neodhaduje. | [Kahánek 2022](kahanek_2022.md) | web, úvod | ověřeno | [C 127](../../CLAUDE.md#L127)–130 |

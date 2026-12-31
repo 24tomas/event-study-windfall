@@ -118,7 +118,7 @@ stahovani_do   <- as.Date("2023-01-01")   # Yahoo bere konec jako "do" (exkluziv
 # a má doložený zdroj nezávisle na pohybu cen. Nejde o formální předregistraci (CLAUDE.md, sekce 7).
 udalosti <- tribble(
   ~id,    ~typ,          ~t0,                     ~hlavni_udalost, ~tyka_se, ~popis,
-  "E0a",  "neoficialni", as.Date("2022-06-27"),   TRUE,    "energetika", "26. 6. 2022 (ne), anketa ČT: čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %",
+  "E0a",  "neoficialni", as.Date("2022-06-27"),   TRUE,    "energetika", "26. 6. 2022 (ne), zjištění ČT: čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %",
   "E0b",  "neoficialni", as.Date("2022-08-01"),   TRUE,    "energetika", "30. 7. 2022 (so): Fiala pro ČT – energetické firmy se musí o zisky podělit",
   "E0c1", "neoficialni", as.Date("2022-08-10"),   FALSE,   "vse",        "10. 8. 2022 dopoledne: Stanjura na CNN Prima „vážně zvažujeme“ (doplňkově)",
   "E0c2", "neoficialni", as.Date("2022-08-19"),   FALSE,   "vse",        "19. 8. 2022: energetika, banky + třetí sektor (doplňkově)",
@@ -199,7 +199,7 @@ e0_graf_do <- as.Date("2022-08-31")
 e0_kontext <- tribble(
   ~datum,                  ~popis,
   as.Date("2022-06-23"),   "den po Fialově projevu o možném rozdělení ČEZ (22. 6. večer)",
-  as.Date("2022-06-27"),   "E0a: anketa ČT o sektorové dani (26. 6.)",
+  as.Date("2022-06-27"),   "E0a: vyjádření koaličních stran k sektorové dani (ČT, 26. 6.)",
   as.Date("2022-06-28"),   "valná hromada ČEZ (dividenda 48 Kč); večer Stanjura k dani",
   as.Date("2022-07-01"),   "ex-dividend den ČEZ (48 Kč)",
   as.Date("2022-08-01"),   "E0b: Fiala pro ČT o zdanění mimořádných zisků (30. 7.)",

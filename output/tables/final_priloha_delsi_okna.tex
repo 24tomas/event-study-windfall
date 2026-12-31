@@ -1,0 +1,19 @@
+% Vygeneroval skript R/07_vystupy.R, neupravovat ručně.
+% Návrh titulku: Kumulované abnormální výnosy v delších oknech (OLS, v \%)
+% Zdroj: vlastní zpracování na základě dat Yahoo Finance a Investing.com
+% Návrh poznámky: Křížek označuje souběh zpráv.
+\begingroup\footnotesize\setlength{\tabcolsep}{5pt}\catcode`\-=12\relax%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{5}{c}{Tři obchodní dny $[-1,+1]$} & \multicolumn{5}{c}{Jedenáct obchodních dnů $[-5,+5]$} \\
+\cmidrule(l{3pt}r{3pt}){2-6} \cmidrule(l{3pt}r{3pt}){7-11}
+Řada & E0a & E0b & E1 & E2 & E3 & E0a & E0b & E1 & E2 & E3\\
+\midrule
+ČEZ & $-8{,}11$\rlap{$^{\dagger}$} & $-8{,}14$ & $-5{,}20$\rlap{$^{\dagger}$} & $2{,}65$\rlap{$^{\dagger}$} & $-2{,}51$\rlap{$^{\dagger}$} & $-21{,}59$\rlap{$^{\dagger}$} & $-8{,}65$\rlap{$^{\dagger}$} & $-16{,}23$\rlap{$^{\dagger}$} & $-4{,}46$\rlap{$^{\dagger}$} & $0{,}30$\rlap{$^{\dagger}$}\\
+KB & $-0{,}72$ & $-3{,}81$ & $2{,}12$\rlap{$^{\dagger}$} & $3{,}51$\rlap{$^{\dagger}$} & $1{,}48$\rlap{$^{\dagger}$} & $-5{,}37$ & $-6{,}53$\rlap{$^{\dagger}$} & $6{,}14$\rlap{$^{\dagger}$} & $-0{,}78$\rlap{$^{\dagger}$} & $1{,}65$\rlap{$^{\dagger}$}\\
+Moneta & $6{,}12$ & $-2{,}90$ & $-4{,}00$\rlap{$^{\dagger}$} & $1{,}26$\rlap{$^{\dagger}$} & $1{,}39$\rlap{$^{\dagger}$} & $9{,}08$ & $-2{,}60$\rlap{$^{\dagger}$} & $1{,}24$\rlap{$^{\dagger}$} & $1{,}22$\rlap{$^{\dagger}$} & $-2{,}03$\rlap{$^{\dagger}$}\\
+Portfolio bank & $2{,}72$ & $-3{,}36$ & $-0{,}94$\rlap{$^{\dagger}$} & $2{,}39$\rlap{$^{\dagger}$} & $1{,}44$\rlap{$^{\dagger}$} & $1{,}93$ & $-4{,}58$\rlap{$^{\dagger}$} & $3{,}73$\rlap{$^{\dagger}$} & $0{,}23$\rlap{$^{\dagger}$} & $-0{,}19$\rlap{$^{\dagger}$}\\
+ČEZ $-$ banky & $-10{,}83$\rlap{$^{\dagger}$} & $-4{,}79$ & $-4{,}26$\rlap{$^{\dagger}$} & $0{,}26$\rlap{$^{\dagger}$} & $-3{,}94$\rlap{$^{\dagger}$} & $-23{,}51$\rlap{$^{\dagger}$} & $-4{,}07$\rlap{$^{\dagger}$} & $-19{,}96$\rlap{$^{\dagger}$} & $-4{,}69$\rlap{$^{\dagger}$} & $0{,}49$\rlap{$^{\dagger}$}\\
+\bottomrule
+\end{tabular}%
+\endgroup
