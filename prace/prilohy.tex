@@ -1,13 +1,17 @@
 
 \clearpage
 \setlength{\LTcapwidth}{\linewidth}
+% V tabulkách variant (8 a 13) odsadí dvouřádkové buňky od sousedních řádků.
+\newcommand{\mezeryvariant}{%
+  \let\puvodnimakecell\makecell
+  \renewcommand{\makecell}[2][]{\Gape[.8pt][.8pt]{\puvodnimakecell[##1]{##2}}}}
 \section{Úplné výsledky testů H1 až H3}\label{sec:pril-testy}
 \begingroup
 \setlength{\LTpost}{4pt}
 \renewcommand{\arraystretch}{0.94}
 \dlouhatabulka{h1}{Abnormální výnosy a testy H1 (40 testů)}
   {final_priloha_h1}
-  {E0c1 a~E0c2 označují zprávy z~10. a~19.~srpna. Pouze sloupce označené Holm obsahují upravené $p$-hodnoty. U~E0a vychází odhad \textit{ex ante} jen ze 13~dnů.\\
+  {E0c1 a~E0c2 označují zprávy z~10. a~19.~srpna. Pouze sloupce označené Holm obsahují upravené $p$-hodnoty. U~E0a vychází odhad \textit{ex ante} jen ze 13~dnů. Souběhy zpráv popisuje poznámka k~tabulce~\ref{tab:tab2}.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
 \clearpage
@@ -17,9 +21,9 @@
 \setlength{\abovecaptionskip}{3pt}
 \tabulka[H]{h2}{Testy H2 pro rozdíl ČEZ $-$ portfolio bank (4 testy)}
   {final_priloha_h2}
-  {Rozdíly jsou v~procentních bodech. Jednostranný test zkoumá záporný rozdíl, ostatní jsou oboustranné.\\
+  {Rozdíly jsou v~procentních bodech. Jednostranný test zkoumá záporný rozdíl, ostatní jsou oboustranné. Souběh zpráv u~E2 popisuje poznámka k~tabulce~\ref{tab:tab2}.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
-\tabulka[H]{h3}{Testy H3 pro neoficiální a oficiální zprávy (F-testy OLS)}
+\tabulka[H]{h3}{Testy H3 pro neoficiální a oficiální zprávy ($F$-testy OLS)}
   {final_priloha_h3}
   {Rozdíl v~p.~b. se počítá jako E2 minus E1 či E3. Všech 16~srovnání zahrnuje protichůdné stanovisko ministra financí při E2. Při orientačním přepočtu s~volatilitou z~druhé části roku (\textit{ex post}, včetně pozdějších dnů) není po korekci statisticky významný žádný rozdíl.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
@@ -40,7 +44,9 @@ Odhad \textit{ex ante} je směrodatná odchylka AR od června 2022 do dne před 
 \par\endgroup
 \begingroup
 \let\puvodnicellset\cellset
-\renewcommand{\cellset}{\puvodnicellset\renewcommand{\arraystretch}{0.94}}
+% Hodnota a p v závorce těsněji u sebe, mezi variantami větší mezera.
+\renewcommand{\cellset}{\puvodnicellset\renewcommand{\arraystretch}{0.89}}
+\mezeryvariant
 \setlength{\LTpre}{4pt}
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\aboverulesep}{1pt}
@@ -48,7 +54,7 @@ Odhad \textit{ex ante} je směrodatná odchylka AR od června 2022 do dne před 
 \setlength{\LTpost}{4pt}
 \dlouhatabulka[4]{garch-varianty}{$p$-hodnoty podle modelu volatility a dostupných informací}
   {final_priloha_garch_varianty}
-  {Nahoře je $p$ bez korekce, v~závorce po Holmově korekci pro danou rodinu a~model. Průběžný odhad ponechává konstantu a~betu z~OLS, parametry volatility a~u~LS i~AR(1) se znovu odhadují do dne před oknem.\\
+  {Nahoře je $p$ bez korekce, v~závorce po Holmově korekci pro danou rodinu a~model. Průběžný odhad ponechává konstantu a~betu z~OLS, parametry volatility a~u~rozdílové řady i~AR(1) se znovu odhadují do dne před oknem.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
 
@@ -60,13 +66,13 @@ Odhad \textit{ex ante} je směrodatná odchylka AR od června 2022 do dne před 
 \setlength{\intextsep}{3pt}
 \tabulka[H]{garch}{Parametry modelů GARCH v~odhadovacím okně}
   {final_priloha_garch}
-  {$\rho$ značí koeficient AR(1), $\nu$ stupně volnosti. Při E1 v~$[0]$ dává odečtení odhadů \garcht{} pro ČEZ a~banky $-6{,}47$~p.~b. V~LS zvyšuje AR(1) páteční předpověď o~$0{,}67$~p.~b., zbytek rozdílu vůči $-7{,}24$~p.~b. plyne z~vlastní konstanty a~bety. Bez AR(1) má \garcht{} po korekci v~H2 u~E1 $p=0{,}465$ za den a~$p=0{,}345$ za dva dny.\\
+  {$\rho$ značí koeficient AR(1), $\nu$ stupně volnosti. Při E1 v~$[0]$ dává odečtení odhadů \garcht{} pro ČEZ a~banky $-6{,}47$~p.~b. V~rozdílové řadě zvyšuje AR(1) páteční předpověď o~$0{,}67$~p.~b., zbytek rozdílu vůči $-7{,}24$~p.~b. plyne z~vlastní konstanty a~bety. Bez AR(1) má \garcht{} po korekci v~H2 u~E1 $p=0{,}465$ za den a~$p=0{,}345$ za dva dny.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
 \begingroup\small\singlespacing
 \paragraph{Simulace.}
 
-Při předpovědi o~den dopředu se $p$ v~\garcht{} počítá přímo ze standardizovaného Studentova rozdělení. Pro delší horizonty závisí rozptyl na dosud neznámých odchylkách. Z~500\,000~simulací při nulové reakci a~denní aktualizaci rozptylu se určí počet $k$ simulovaných CAR v~absolutní hodnotě alespoň tak velkých jako pozorovaný CAR. Oboustranné $p$ se odhaduje jako $(k+1)/500\,001$. Nejistotu konstanty a~bety přibližuje kovarianční matice z~OLS, nejistota dalších parametrů se nezohledňuje.
+Při předpovědi o~den dopředu se $p$ v~\garcht{} počítá přímo ze standardizovaného Studentova rozdělení. Pro delší horizonty závisí rozptyl na dosud neznámých odchylkách. Z~500\,000~simulací při nulové reakci a~denní aktualizaci rozptylu se určí počet $k$ simulovaných CAR v~absolutní hodnotě alespoň tak velkých jako pozorovaný CAR. Oboustranné $p$ se odhaduje jako $(k+1)/500\,001$. Nejistotu konstanty a~bety aproximuje kovarianční matice z~OLS, nejistota dalších parametrů se nezohledňuje.
 \par\endgroup
 % Pevné umístění [H], aby tabulka nepřetekla do přílohy C.
 \begingroup\small
@@ -80,22 +86,25 @@ Při předpovědi o~den dopředu se $p$ v~\garcht{} počítá přímo ze standar
   {Práh po korekci, síla a~velikost efektu platí pro první krok Holmovy korekce. U~OLS se uvažuje průměrný tržní výnos. Rozdíly jsou v~p.~b.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
+\clearpage
 \section{Data a citlivost odhadů}\label{sec:pril-data}
+\begingroup\small\singlespacing
 \paragraph{Ceny, dividendy a indexy.}
 Ceny pražských titulů i~jejich dividendy uvádí \textcite{yahoo_bez_roku} pod označením CEZ.PR, KOMB.PR, MONET.PR, ERBAG.PR, VIG.PR a~TABAK.PR. U~KB byla doplněna hrubá dividenda 23,86~Kč na akcii \parencite{kb2021}; bez nároku na ni se akcie poprvé obchodovala 10.~listopadu 2021 \parencite{fio_bez_roku}. Eurové dividendy Erste a~VIG byly převedeny posledním kurzem EUR/CZK před prvním dnem bez nároku na dividendu.
 
-Index PX zveřejňuje pražská burza \parencite{pse_px}, evropské banky zastupuje fond EXV1.DE. Pro 5.~únor a~15.~březen 2021 uvádí řada STOXX Europe~600 stejnou hodnotu jako den předtím. Varianta opraveného indexu (tabulka~\ref{tab:robustnost-cez}) proto chybějící změny doplňuje z~fondu EXSA.DE. Kurz EUR/CZK (EURCZK=X) i~ceny obou fondů pocházejí rovněž z~Yahoo Finance.
+Index PX zveřejňuje pražská burza \parencite{pse_px}, evropské banky zastupuje fond EXV1.DE. Pro 5.~únor a~15.~březen 2021 uvádí řada STOXX Europe~600 stejnou hodnotu jako předchozí obchodní den. Varianta opraveného indexu (tabulka~\ref{tab:robustnost-cez}) proto chybějící změny doplňuje z~fondu EXSA.DE. Kurz EUR/CZK (EURCZK=X) i~ceny obou fondů pocházejí rovněž z~Yahoo Finance.
 
 \paragraph{Použité programy.}
 Všechny výpočty proběhly v~programu R~4.5.1 \parencite{rcoreteam2025}. Balíček tseries počítá test ADF s~konstantou a~trendem a~Jarqueův--Berův test \parencite{trapletti2026}, lmtest test Durbinův--Watsonův, Whiteův a~studentizovaný Breuschův--Paganův \parencite{zeileis2002}, FinTS test ARCH~LM \parencite{graves2024}. Parametry modelů GARCH odhaduje balíček rugarch \parencite{galanos2026}.
 
 \paragraph{Přepočet do korun.}
-Abnormální změna tržní kapitalizace se odhaduje zvlášť pro každou firmu.
+Abnormální změna tržní kapitalizace se odhaduje zvlášť pro každou firmu:
 \begin{equation}\label{eq:kapitalizace}
   \Delta MV_{\mathrm{abn}}=MV_{\text{před}}\,\exp(\widehat R_{\mathrm{norm}})
   \bigl[\exp(CAR_{\mathrm{OLS}})-1\bigr].
 \end{equation}
 Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné ceny před oknem a~počtu vydaných akcií ke konci roku 2022 včetně vlastních akcií \parencites[s.~16]{cez2023}[s.~46]{kb2023}[s.~100]{moneta2023}. Součty očekávaných ($\widehat R_{\mathrm{norm}}$) a~abnormálních ($CAR_{\mathrm{OLS}}$) logaritmických výnosů za okno se dosazují v~desetinném tvaru. Skutečná změna je rozdíl cen vynásobený počtem akcií.
+\par\endgroup
 \begingroup
 \let\puvodnicellset\cellset
 \renewcommand{\cellset}{\puvodnicellset\renewcommand{\arraystretch}{0.89}}
@@ -110,25 +119,26 @@ Výchozí kapitalizace $MV_{\text{před}}$ je součin neupravené závěrečné 
   {final_priloha_diagnostika}
   {ADF se týká cen a~výnosů, ostatní testy reziduí tržního modelu.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
-\endgroup
-\clearpage
-\tabulka{robustnost-cez}{Abnormální výnosy ČEZ podle tržního modelu (v~\%)}
+% Stejná skupina (hustší dvojice řádků), aby se tabulky 12 a 13 vešly na jednu stranu.
+\mezeryvariant
+\tabulka[H]{robustnost-cez}{Abnormální výnosy ČEZ podle varianty tržního modelu (v~\%)}
   {final_priloha_robustnost_cez}
   {V~závorce je $p$ po Holmově korekci pro danou variantu při stálém rozptylu.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance, Investing.com a~pse.cz.}
+\endgroup
 \clearpage
 \begingroup
 \renewcommand{\arraystretch}{0.94}
 \setlength{\LTpost}{4pt}
 \dlouhatabulka{doplnkove}{Doplňkové události a Erste Group ($p$ bez korekce)}
   {final_priloha_doplnkove}
-  {Výnosy v~\%. U~E2b (první obchodní den po druhém čtení), schválení Senátem (E4a) a~podpisu prezidenta (E4b) vychází datování ze záznamů parlamentu \parencites{psp2022,psp2022c}[s.~33]{senat2022}; u~E4b byl použit den podpisu, přesný čas zveřejnění nebyl ověřen. Pro E4a a~E4b nebyl odhadován \garcht{}.\\
+  {Výnosy v~\%. U~E2b (první obchodní den po druhém čtení), schválení Senátem (E4a) a~podpisu prezidentem (E4b) vychází datování ze záznamů parlamentu \parencites{psp2022,psp2022c}[s.~33]{senat2022}; u~E4b byl použit den podpisu, přesný čas zveřejnění nebyl ověřen. Pro E4a a~E4b nebyl odhadován \garcht{}. Souběh zpráv u~E2 a~E3 popisuje poznámka k~tabulce~\ref{tab:tab2}. U~Erste při E0b jde o~její výsledky z~1.~srpna, u~portfolia bank při E2b o~výsledky Monety z~27.~října a~u~E4a o~podpis prezidenta 28.~listopadu. Dvoudenní pokles ČEZ po 19.~srpnu (E0c2) je bez korekce statisticky významný v~OLS, SQ i~\garcht{}, do H1 však nepatří.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com a~ze zpráv citovaných v~kapitole~\ref{sec:dan-a-casova-osa}.}
 \endgroup
 
-\tabulka{okna}{Kumulované abnormální výnosy podle délky okna (OLS, v~\%)}
+\tabulka[H]{okna}{Kumulované abnormální výnosy podle délky okna (OLS, v~\%)}
   {final_priloha_okna}
-  {Značka $\dagger$ upozorňuje na souběh zpráv. Poslední sloupec uvádí příspěvek konstanty k~očekávanému výnosu v~procentních bodech. U~portfolia bank při E3 v~okně $[-1,+1]$ ($\dagger$) činí $p$ v~OLS bez korekce $0{,}450$. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí výnos ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
+  {Značka $\dagger$ upozorňuje na souběh zpráv. Rozdíl ČEZ~$-$~banky je v~p.~b. Poslední sloupec uvádí, o~kolik p.~b. příspěvek konstanty k~očekávanému výnosu snižuje CAR. U~portfolia bank při E3 v~okně $[-1,+1]$ ($\dagger$) činí $p$ v~OLS bez korekce $0{,}450$. Odečte-li se místo předpovědi tržního modelu přímo výnos indexu STOXX Europe~600, činí CAR ČEZ v~okně $[-1,+1]$ u~E0a $-9{,}33\,\%$ ($\dagger$), u~E0b $-7{,}88\,\%$ a~u~E1 $-3{,}24\,\%$ ($\dagger$).\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.

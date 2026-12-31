@@ -73,7 +73,7 @@ Ve finálním znění se H1 vyhodnocuje zvlášť pro [0] a [0, +1]. H2 porovná
 **Podklady pro citace českého případu**
 
 - [Uvírová, Veronika (2024). *Dopad daně z mimořádných zisků bank*. Diplomová práce, VŠE v Praze, FFÚ.](https://vskp.vse.cz/91976) Tabulka 5 na s. 53 obsahuje týdenní údaje KB. Na s. 55 je výrok z 18. 10. Uvažované možnosti bank snížit daňovou povinnost na s. 67–69 využij jako možné vysvětlení rozdílů mezi firmami. Pro tvrzení o očekáváních v roce 2022 potřebuješ dobové prameny.
-- [Seeuws, Wout (2025). *Bank taxes in Europe and the impact on bank stock market valuations and dividend expectations*. Diplomová práce, Ghent University, akademický rok 2024/25.](https://drive.google.com/file/d/1D4-a9wu--fPkhBsyk2epAGtpjiqYc7-N/view) Pro metodu cituj rovnici 5.2 na s. 18, pro česká čísla tabulku 5.5, panel A na s. 27. [Autorovo shrnutí v Belgian Financial Forum](https://financialforum.be/en/rbf-digital/bank-taxes-in-europe-and-the-impact-on-bank-stock-market-valuations-dividend-expectations-and-cds-spreads) uvádí i evropské průměry. Jde o stejný výzkum.
+- [Seeuws, Wout (2025). *Bank taxes in Europe and the impact on bank stock market valuations and dividend expectations*. Diplomová práce, Ghent University, akademický rok 2024/25.](https://libcatalog.ugent.be/view/delivery/32RUG_INST/12318416320009161) Pro metodu cituj rovnici 5.2 na s. 18, pro česká čísla tabulku 5.5, panel A na s. 27. [Autorovo shrnutí v Belgian Financial Forum](https://financialforum.be/en/rbf-digital/bank-taxes-in-europe-and-the-impact-on-bank-stock-market-valuations-dividend-expectations-and-cds-spreads) uvádí i evropské průměry. Jde o stejný výzkum.
 - **Dle místa k H2.** [Troják](https://theses.cz/id/p8dtyp/) modeluje daňové dopady na vybrané podniky a [Bednáriková](https://is.muni.cz/th/b7pwj/) sleduje agregované účetní ukazatele bank. Jde o tipy z abstraktů pro širší kontext. V rozpočtu kapitoly 2 mají přednost přímé studie akciových výnosů.
 
 - **Metodické opory.** MacKinlay (1997) pro tržní model, Gelbach, Helland a Klick (2013, s. 508–509) pro jednotlivé události a dummy regresi. Do metodiky zařaď také [Holma (1979)](https://www.jstor.org/stable/4615733) pro vícenásobné testování, [Bollersleva (1986)](https://scholars.duke.edu/publication/651658) pro GARCH a [Bollersleva (1987)](https://doi.org/10.2307/1925546) pro Studentovy inovace (doplněno i do pracovního seznamu v `CLAUDE.md`).
@@ -151,7 +151,7 @@ $$
 
 V rozhodující variantě mají inovace standardizované Studentovo rozdělení. U LS navíc zachycuješ autokorelaci pomocí AR(1). Parametry se odhadují na stejných 250 seancích, stav volatility se aktualizuje do dne před začátkem okna. Pro jednodenní předpověď z předchozího dne počítáš p analyticky. Pro delší horizonty simuluješ 500 000 cest, v každé aktualizuješ rozptyl. Rozlišení odhadu parametrů, aktualizace stavu a výpočtu p je důležitější než popis optimalizátoru. [Rekurze a simulace v 06](R/06_robustnost.R#L183-L260).
 
-**4.5 Vyhodnocení hypotéz.** Pro každou rodinu seřaď p-hodnoty vzestupně. V kroku j srovnávej s hranicí $0{,}05/(m-j+1)$ a při prvním nezamítnutí zastav. Korekce je zvlášť podle rodin a modelů.
+**4.5 Pravidla vyhodnocení hypotéz.** Pro každou rodinu seřaď p-hodnoty vzestupně. V kroku j srovnávej s hranicí $0{,}05/(m-j+1)$ a při prvním nezamítnutí zastav. Korekce je zvlášť podle rodin a modelů.
 
 | Rodina | Jak vznikl počet testů | Co rozhoduje |
 |---|---|---|
@@ -208,7 +208,7 @@ Základem je kapitalizace při posledním závěru před začátkem okna (počí
 
 ### 6. Diskuse a závěr
 
-#### 6.1 Kdy se ceny odchýlily od očekávání
+#### 6.1 Zhodnocení hypotéz
 
 H1 má částečnou podporu jen u jednodenního propadu ČEZ po červnové anketě. U H2 se závěr mění s modelem volatility. V rozhodujícím modelu podporu nezískala. U H3 je podstatné, že všech 16 srovnání zahrnuje tutéž zprávu E2 se souběhem.
 
@@ -239,7 +239,7 @@ Nejprve porovnat obě banky ve stejném okně se Seeuwsem, potom vyložit rozdí
 
 - Průměr dvou CAR je (1,48023 + 1,38867) / 2 ≈ 1,43445 %. U portfolia skládáš nejprve denní prosté výnosy a pak odhaduješ tržní model. Přiřaď p = 0,450 pouze portfoliu. Okno [−1, +1] je doplňkové a do rozhodování H1 nevstupuje. [KB](output/tables/car_okna.csv#L347) · [Moneta](output/tables/car_okna.csv#L353) · [Test portfolia](output/tables/testy_car.csv#L359)
 - Seeuwsova rovnice 5.2 má stejný tvar jako náš tržní model s konstantou. Obě práce používají logaritmické výnosy a STOXX Europe 600. Liší se zdroj dat a odhadovací období. Seeuws pracuje s výnosovými indexy Refinitiv a pro rok 2022 váže odhad na období od 250. do 10. dne před maďarskou událostí. Příčinu rozdílu přibližně 0,42 bodu bez replikace neurčíš.
-- Uveď konkrétní test a okno. Slovní výklad na s. 26 popisuje slabou reakci, ale v tabulce 5.5 vycházejí oba třídenní t-testy pod 5 %. Wilcoxon stejný závěr nedává. Při dvou bankách je průřezový rozptyl velmi citlivý na podobnost jejich výnosů. Vlastní test odvozuje nejistotu z historie portfolia. [Seeuws, kap. 5.2.3](https://drive.google.com/file/d/1D4-a9wu--fPkhBsyk2epAGtpjiqYc7-N/view)
+- Uveď konkrétní test a okno. Slovní výklad na s. 26 popisuje slabou reakci, ale v tabulce 5.5 vycházejí oba třídenní t-testy pod 5 %. Wilcoxon stejný závěr nedává. Při dvou bankách je průřezový rozptyl velmi citlivý na podobnost jejich výnosů. Vlastní test odvozuje nejistotu z historie portfolia. [Seeuws, kap. 5.2.3](https://libcatalog.ugent.be/view/delivery/32RUG_INST/12318416320009161)
 
 **Podklady k obhajobě · zahraniční srovnání**
 

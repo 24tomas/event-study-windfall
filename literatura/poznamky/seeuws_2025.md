@@ -6,7 +6,7 @@
 
 [Místní PDF (18)](../pdf/masterproef_Wout_Seeuws.pdf)
 
-[Online zdroj](https://drive.google.com/file/d/1D4-a9wu--fPkhBsyk2epAGtpjiqYc7-N/view)
+[Online zdroj](https://libcatalog.ugent.be/view/delivery/32RUG_INST/12318416320009161) · repozitář Ghent University Library, ověřeno 31. 12. 2026 (soubor je shodný s místním PDF, dříve odkaz na Google Drive)
 
 Titulní list uvádí akademický rok 2024/25. Použit je jeho koncový rok. Instituci podporuje [autorův profil](https://financialforum.be/en/rbf-digital/bank-taxes-in-europe-and-the-impact-on-bank-stock-market-valuations-dividend-expectations-and-cds-spreads). Čísla stran jsou tištěná, s. 27 je PDF 34.
 

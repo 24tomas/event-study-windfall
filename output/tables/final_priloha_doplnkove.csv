@@ -1,4 +1,4 @@
-Panel,Událost,t=0,Okno,CAR OLS (%),p OLS,p SQ,CAR GARCH-t (%),p GARCH-t,Zkres. okno
+Panel,Událost,t=0,Okno,CAR OLS (%),p OLS,p SQ,CAR GARCH-t (%),p GARCH-t,Souběh zpráv
 ČEZ,E0c1,10. 8. 2022,[0],"1,50","0,223","0,159","1,63","0,427",ne
 ČEZ,E0c1,10. 8. 2022,"[0,+1]","-0,50","0,772","0,736","-0,29","0,906",ne
 ČEZ,E0c2,19. 8. 2022,[0],"-1,90","0,123","0,112","-1,85","0,161",ne

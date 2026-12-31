@@ -1,4 +1,4 @@
-Panel,Událost,Řada,Okno,CAR OLS (%),CAR GARCH-t (%),p OLS Holm,p GARCH-t bez korekce,p GARCH-t Holm,Zkres. okno
+Panel,Událost,Řada,Okno,CAR OLS (%),CAR GARCH-t (%),p OLS Holm,p GARCH-t bez korekce,p GARCH-t Holm,Souběh zpráv
 ČEZ (H1),E0a,ČEZ,[0],"-12,01","-11,90","<0,001","<0,001","0,001",ne
 ČEZ (H1),E0a,ČEZ,"[0,+1]","-8,05","-7,85","<0,001","0,002","0,080",ano
 ČEZ (H1),E0b,ČEZ,[0],"-7,46","-7,38","<0,001","0,007","0,275",ne

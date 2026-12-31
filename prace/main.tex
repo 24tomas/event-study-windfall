@@ -31,6 +31,10 @@
 % zpravidla uvádí pouze datum vydání, u živých dat i den přístupu.
 \AtEveryBibitem{%
   \iffieldundef{year}{}{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
+% Záznam v seznamu literatury nelámat přes dvě strany.
+\appto\bibsetup{\interlinepenalty=10000\relax}
+% Adresu v seznamu literatury nelámat za dvojtečkou v „https:“.
+\appto\biburlsetup{\def\UrlBigBreaks{\do\-}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:}}
 \usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{pdfauthor={Tomáš Gabriel},pdftitle={Reakce akcií ČEZ a českých bank na daň z neočekávaných zisků v roce 2022}}
 % Text do bloku bez dělení slov: slovo, které se nevejde, přejde celé na další řádek.
@@ -52,7 +56,15 @@
 \renewcommand{\textfraction}{.08}
 \renewcommand{\floatpagefraction}{.85}
 \setlength{\intextsep}{9pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{20pt plus 2pt minus 3pt}
+% Titulky stojí nad tabulkou i grafem, mezera proto patří i pod ně.
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+% Dlouhé tabulky (longtable) mají mít titulek stejně velký a stejně odsazený jako ostatní.
+\makeatletter
+\patchcmd{\LT@makecaption}{\sbox}{\normalsize\sbox}{}{\PackageWarning{main}{Titulek longtable: velikost neupravena}}
+\patchcmd{\LT@makecaption}{\vskip\baselineskip}{\vskip\belowcaptionskip}{}{\PackageWarning{main}{Titulek longtable: mezera neupravena}}
+\makeatother
 
 % V kapitole 3 lze při psaní zapnout výstupy společně nebo
 % u konkrétního volání odstranit obal \ifvystupy ... \fi.
@@ -81,7 +93,7 @@
       }
       {\input{../output/tables/#1.tex}}
   }
-% V tabulkách 10 a 18 uvádí každý panel \addlinespace.
+% V dlouhých tabulkách variant uvádí každý panel \addlinespace.
 % Před vybraný panel vložíme zlom, aby pokračování začínalo názvem řady a okna.
 \seq_new:N \l_prace_panely_seq
 \NewDocumentCommand{\vstuppanelu}{m m}
@@ -143,8 +155,12 @@ Empirické finance\par
 {\large Tomáš Gabriel\par}
 ZS 2026/27
 \end{titlepage}
-% Titulní strana je strana 1 (bez čísla), úvod začíná na straně 2.
+% Titulní strana je strana 1 (bez čísla), obsah strana 2 a úvod začíná na straně 3.
 \setcounter{page}{2}
+\begingroup\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
 
 \input{kapitoly/01_uvod}
 \input{kapitoly/02_dosavadni_poznatky}
@@ -157,7 +173,7 @@ ZS 2026/27
 \ifcitovano
   % Literatura zůstává zarovnaná vlevo: v bloku by se dlouhé URL roztáhly velkými mezerami.
   \begingroup\raggedright
-  \printbibliography[title={Seznam literatury}]
+  \printbibliography[heading=bibintoc,title={Seznam literatury}]
   \endgroup
 \else
   \section*{Seznam literatury}
@@ -169,6 +185,11 @@ ZS 2026/27
 \fi
 \ifvystupy\clearpage\fi
 \appendix
+% Mezititulky v přílohách mají velikost okolního (menšího) písma.
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}{-1em}{\normalfont\bfseries}}
+\makeatother
 \input{prilohy}
 \fi
 \end{document}

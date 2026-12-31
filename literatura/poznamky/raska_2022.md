@@ -6,7 +6,7 @@
 
 [Online zdroj](https://www.fio.cz/zpravodajstvi/zpravy-z-burzy/273465-ministerstvo-financi-predstavilo-windfall-tax-bude-se-vztahovat-i-na-cez)
 
-**Využití v práci** · 1 a 3, dobový odhad u samotného ČEZ.
+**Využití v práci** · 2.2, 3.1 a 5.4, dobový odhad u samotného ČEZ a srovnání s říjnovou změnou tržní hodnoty.
 
 **Odkaz do plánu** · O 55, 90 · C 69
 

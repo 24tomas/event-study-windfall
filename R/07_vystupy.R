@@ -186,7 +186,7 @@ zavery <- cti("zavery_hypotez")
 text_udalosti <- tribble(
   ~id,   ~zverejneni,                          ~obsah, ~firmy, ~soubezne, ~zdroj,
   "E0a", "26. 6. 2022 (neděle)",
-    "Anketa ČT: čtyři z pěti koaličních stran připustily sektorovou daň pro energetické společnosti; návrh Pirátů se sazbou až 25 \\%",
+    "Anketa ČT: čtyři z pěti koaličních stran připustily jednání o sektorové dani pro energetické společnosti; návrh Pirátů se sazbou až 25 \\%",
     "ČEZ (energetika)",
     "23. 6. možné rozdělení ČEZ; 28. 6. valná hromada ČEZ (dividenda 48 Kč)", "ČT24",
   "E0b", "30. 7. 2022 (sobota)",
@@ -219,7 +219,7 @@ pwalk(tab1, function(id, t0, soubezne, ...) {
 })
 sloupec_textu <- \(cm) paste0(">{\\raggedright\\arraybackslash}p{", cm, "cm}")
 # V sazbě stačí kratší popis (~ = nezlomitelná mezera v LaTeXu). Přesná data, souběžné zprávy a plné znění zůstávají v CSV.
-kratce <- c(E0a = "Čtyři z~pěti koaličních stran připustily sektorovou daň pro energetiku.",
+kratce <- c(E0a = "Čtyři z~pěti koaličních stran připustily jednání o~sektorové dani pro energetiku.",
             E0b = "Premiér Fiala zmínil zvláštní daň nebo dobrovolnou platbu energetických firem.",
             E1 = "MF ČR představilo dodatečnou 60\\% daň na roky 2023–2025.",
             E2 = "Zpráva o~dohodě koalice na zdanění už za rok 2022. Ministr financí 19.~10. podpořil začátek v~roce 2023.",
@@ -260,7 +260,7 @@ tab2 <- hlavni |>
             !!radky("$p$", "OLS", "Holm")            := p_hodnota(p_OLS_holm),
             !!radky("$p$", "GARCH-t", "bez korekce") := p_hodnota(p_GARCH),
             !!radky("$p$", "GARCH-t", "Holm")        := p_hodnota(p_GARCH_holm),
-            !!radky("Zkres.", "okno")                := ano_ne(zkresleno))
+            !!radky("Souběh", "zpráv")                := ano_ne(zkresleno))
 
 # O zvýraznění rozhoduje nezaokrouhlené p po Holmovi v daném modelu.
 vyznac_p <- \(p) if_else(p < alfa, paste0("{\\boldmath ", p_hodnota(p), "}"), p_hodnota(p))
@@ -392,26 +392,26 @@ uloz_tabulku(
                   !!hl_garch := procento(CAR_GARCH),
                   !!radky("$p$", "GARCH-t")         := p_hodnota(p_GARCH),
                   !!radky("$p$", "GARCH-t", "Holm") := p_hodnota(p_GARCH_holm),
-                  !!radky("Zkres.", "okno")         := ano_ne(zkresleno)),
+                  !!radky("Souběh", "zpráv")         := ano_ne(zkresleno)),
   "priloha_h1", "Kompletní výsledky testů hypotézy H1 (40 testů)", zdroj_data,
   paste(poznamka_holm, "SQ: neparametrický test (Gelbach a kol., 2013) bez korekce. Ex ante: t-test s volatilitou odhadnutou",
         "jen ze dnů před událostí mimo okna událostí; u E0a jen z 13 dnů, proto nespolehlivý."),
-  panel = nazvy[h1$rada], zarovnani = c("l", "l", rep("r", 8), "c"), dlouha = TRUE, mezera = 3)
+  panel = nazvy[h1$rada], zarovnani = c("l", "l", rep("r", 8), "c"), dlouha = TRUE, mezera = 2.8)
 
 h2 <- cti("testy_h2") |> filter(rodina == "H2") |> left_join(garch_r, by = c("rada", "udalost", "okno")) |> serad()
 uloz_tabulku(
-  h2 |> transmute(`Událost` = udalost, Okno = okno_tex(okno), !!hl_car := procento(CAR_OLS_LS),
+  h2 |> transmute(`Událost` = udalost, Okno = okno_tex(okno), !!radky("CAR", "OLS", "(p. b.)") := procento(CAR_OLS_LS),
                   !!radky("$p$ OLS", "Holm")         := p_hodnota(p_t_holm),
                   !!radky("$p$ OLS", "jednostr.", "Holm") := p_hodnota(p_t_jedn_holm),
                   !!radky("$p$", "SQ")               := p_hodnota(p_SQ),
                   !!radky("$p$", "ex ante", "Holm")  := p_hodnota(p_t_vol_ex_ante_holm),
-                  !!hl_garch := procento(CAR_GARCH),
+                  !!radky("CAR", "GARCH-t", "(p. b.)") := procento(CAR_GARCH),
                   !!radky("$p$", "GARCH-t")          := p_hodnota(p_GARCH),
                   !!radky("$p$", "GARCH-t", "Holm")  := p_hodnota(p_GARCH_holm),
-                  !!radky("Zkres.", "okno")          := ano_ne(zkresleno)),
+                  !!radky("Souběh", "zpráv")          := ano_ne(zkresleno)),
   "priloha_h2", "Kompletní výsledky testů hypotézy H2 (rozdíl ČEZ $-$ portfolio bank)", zdroj_data,
   paste(poznamka_holm, "Jednostranný test má alternativu záporného rozdílu (původní plán). GARCH-t obsahuje AR(1) složku."),
-  zarovnani = c("l", "l", rep("r", 8), "c"), mezera = 3)
+  zarovnani = c("l", "l", rep("r", 8), "c"), mezera = 2.8)
 
 # --- H3 (16 F-testů) ---------------------------------------------------------------------------------------
 h3 <- cti("testy_h3") |> arrange(match(rada, names(nazvy)), test, match(okno, okna_rodin))
@@ -440,7 +440,7 @@ uloz_tabulku(
                          !!hl_garch := procento(CAR_GARCH),
                          !!radky("$p$", "GARCH-t")  := p_hodnota(p_GARCH),
                          !!radky("$p$ GARCH-t", "Holm") := p_hodnota(p_GARCH_holm),
-                         !!radky("Zkres.", "okno")  := ano_ne(zkresleno)),
+                         !!radky("Souběh", "zpráv")  := ano_ne(zkresleno)),
   "priloha_kontrolni", "Kontrolní testy: banky u zpráv o energetice a placebo firmy (40 testů)", zdroj_data,
   paste0("Očekáváme nevýznamné výsledky. Bez korekce je v OLS na 5 % významných ", sum(kontrolni$p_t < alfa), " a v GARCH-t ",
          sum(kontrolni$p_GARCH < alfa), " ze 40 testů (náhodou čekáme asi 2), po Holmovi ", sum(kontrolni$p_t_holm < alfa),
@@ -455,7 +455,7 @@ okna_sir <- okna_vse |> transmute(rada, udalost, okno, hodnota = krizek(procento
   arrange(match(rada, names(nazvy)), match(udalost, poradi_udalosti))
 uloz_tabulku(
   okna_sir |> transmute(`Událost` = udalost, across(all_of(okna_car$okno), identity, .names = "${.col}$"),
-                        !!radky("z toho $\\alpha$", "v $[-5,+5]$") := procento(vliv_alfa)),
+                        !!radky("Vliv $\\alpha$", "v $[-5,+5]$") := procento(vliv_alfa)),
   "priloha_okna", "Kumulované abnormální výnosy v různých oknech události (v \\%)", zdroj_data,
   paste("Tržní model (OLS). Křížek označuje zkreslené okno. Poslední sloupec: součet odhadnuté konstanty za 11 dnů okna [-5, +5],",
         "o který se CAR v tomto okně snižuje."),
@@ -471,7 +471,7 @@ uloz_tabulku(
   popisna |> transmute(`Řada` = nazev, !!radky("Průměr", "(\\%)") := cislo(100 * prumer, 3),
                        !!radky("Sm. odch.", "(\\%)") := procento(sd), !!radky("Min", "(\\%)") := procento(min),
                        !!radky("Max", "(\\%)") := procento(max), `Šikmost` = cislo(sikmost, 2),
-                       `Špičatost` = cislo(spicatost, 2), !!radky("Nulové", "(\\%)") := cislo(100 * podil_nulovych, 1),
+                       `Špičatost` = cislo(spicatost, 2), !!radky("Nulové", "výnosy (\\%)") := cislo(100 * podil_nulovych, 1),
                        !!radky("Obrat", "(mil. Kč)") := cislo(obrat_median_mil, 1)),
   "priloha_popisna_statistika", "Popisná statistika denních logaritmických výnosů a likvidity (2021–2022)",
   "vlastní zpracování na základě dat Yahoo Finance, Investing.com a pse.cz",
@@ -517,7 +517,7 @@ uloz_tabulku(
                          `$\\beta$` = cislo(beta, 2), !!radky("$\\omega$", "$\\cdot10^{5}$") := cislo(1e5 * omega, 2),
                          `$a$` = cislo(a, 3), `$b$` = cislo(b, 3), `$a+b$` = cislo(perzistence, 3),
                          `$\\nu$` = cislo(if_else(is.finite(nu), nu, NA), 2),
-                         !!radky("dlouhodobá", "$\\sigma$ (\\%)") := procento(sigma_dlouhodoba), BIC = cislo(BIC, 3)),
+                         !!radky("Dlouhodobá", "$\\sigma$ (\\%)") := procento(sigma_dlouhodoba), BIC = cislo(BIC, 3)),
   "priloha_garch", "Odhadnuté parametry modelů GARCH", zdroj_data,
   paste0("Odhad jen z odhadovacího okna (250 dní). U KB, Monety a portfolia bank vychází b přibližně 0, model je fakticky ARCH(1). ",
          "AR(1) koeficient u rozdílu ČEZ - banky: p = ", sub(".", ",", sprintf("%.3f", garch_par$p_rho[garch_par$model == "LS"]), fixed = TRUE), "."),
@@ -525,15 +525,15 @@ uloz_tabulku(
 
 # --- Alternativní specifikace: trh, okno, nulová α, Dimson, β = 1 ---------------------------------------------------------------
 rob <- cti("robustnost_car")
-varianty_ols <- c("Hlavní (STOXX, 250 dní)"         = "Hlavní model",
-                  "Nulová α"                        = "Nulová $\\alpha$",
-                  "Trh = PX"                        = "Trh PX",
-                  "Trh = bankovní ETF"              = "Trh bankovní ETF",
-                  "Okno 120 dní"                    = "Okno 120 dní",
-                  "Okno rok 2021"                   = "Okno rok 2021",
-                  "Okno rok 2021, STOXX_EXSA"       = "Okno 2021, opravený STOXX",
-                  "Dimson (R_m,t a R_m,t−1)"        = "Trh v $t$ a $t-1$",
-                  "Příloha: tržně očištěný (β = 1)" = "Tržně očištěný ($\\beta=1$)",
+varianty_ols <- c("Hlavní (STOXX, 250 dní)"         = "Výchozí model (STOXX, 250 dnů)",
+                  "Nulová α"                        = "Bez konstanty ($\\alpha=0$)",
+                  "Trh = PX"                        = "Index PX",
+                  "Trh = bankovní ETF"              = "Fond evropských bank",
+                  "Okno 120 dní"                    = "Odhad ze 120 dnů",
+                  "Okno rok 2021"                   = "Odhad z roku 2021",
+                  "Okno rok 2021, STOXX_EXSA"       = "Odhad z roku 2021, opravený STOXX",
+                  "Dimson (R_m,t a R_m,t−1)"        = "Dimsonova úprava (trh v $t$ a $t-1$)",
+                  "Příloha: tržně očištěný (β = 1)" = "Odečtený výnos trhu ($\\beta=1$)",
                   "LS: AR(1), konstantní rozptyl"   = "AR(1), konstantní rozptyl")
 stopifnot(all(names(varianty_ols) %in% rob$varianta))
 # Řádky = varianty, sloupce = události, buňka = dva řádky textu podle funkce `bunka`
@@ -582,7 +582,7 @@ uloz_tabulku(
   "Regrese výnosu na výnos trhu ve dnech t-1, t a t+1; součet tří koeficientů je Dimsonova beta.")
 
 # --- Varianty modelu volatility (informační sady GARCH) -----------------------------------------------------------------------------
-varianty_vol <- c("Hlavní (STOXX, 250 dní)"          = "Konstantní rozptyl (plán)",
+varianty_vol <- c("Hlavní (STOXX, 250 dní)"          = "Konstantní rozptyl (OLS)",
                   "Volatilita ex ante (05)"          = "Volatilita ex ante",
                   "GARCH-t, do dne před oknem"       = "GARCH-t, do $t=-1$ (rozhodující)",
                   "GARCH-t, do t = −6"               = "GARCH-t, do $t=-6$",
@@ -674,9 +674,9 @@ uloz_tabulku(
 sila <- cti("sila_testu") |> mutate(panel = if_else(str_detect(model, "OLS"), "Tržní model (OLS), všechny události", "GARCH-t, předpověď pro danou událost"))
 uloz_tabulku(
   sila |> transmute(`Řada` = nazvy[rada], `Událost` = if_else(udalost == "všechny", bez_cisla, udalost), Okno = okno_tex(okno),
-                    !!radky("sm. chyba", "(\\%)") := procento(se), !!radky("práh bez", "korekce (\\%)") := procento(prah_bez_korekce),
-                    !!radky("práh,", "Holm (\\%)") := procento(prah_holm_1), !!radky("síla pro", "$-3$ \\% (\\%)") := procento(sila_3pct),
-                    !!radky("efekt pro", "sílu 80 \\% (\\%)") := procento(efekt_sila80)),
+                    !!radky("Sm. chyba", "(\\%)") := procento(se), !!radky("Práh bez", "korekce (\\%)") := procento(prah_bez_korekce),
+                    !!radky("Práh po", "korekci (\\%)") := procento(prah_holm_1), !!radky("Síla pro", "$-3$ \\% (\\%)") := procento(sila_3pct),
+                    !!radky("Efekt pro", "sílu 80 \\% (\\%)") := procento(efekt_sila80)),
   "priloha_sila_testu", "Jak velkou reakci by testy dokázaly odhalit", zdroj_data,
   paste("Práh: nejmenší absolutní hodnota CAR, kterou test zamítne na 5 % bez korekce, resp. v prvním kroku Holmovy korekce (40 testů,",
         "u rozdílu ČEZ - banky 4). Síla a efekt jsou spočítané pro první krok Holmovy korekce."),
@@ -704,7 +704,7 @@ uloz_tabulku(
   doplnky |> transmute(`Událost` = udalost, `$t=0$` = datum_tex(t0), Okno = okno_tex(okno), !!hl_car := procento(CAR),
                        !!radky("$p$", "OLS") := p_hodnota(p_t), !!radky("$p$", "SQ") := p_hodnota(p_SQ),
                        !!hl_garch := procento(CAR_GARCH), !!radky("$p$", "GARCH-t") := p_hodnota(p_GARCH),
-                       !!radky("Zkres.", "okno") := ano_ne(zkresleno)),
+                       !!radky("Souběh", "zpráv") := ano_ne(zkresleno)),
   "priloha_doplnkove", "Doplňkové události a Erste (bez korekce na počet testů)", paste0(zdroj_data, "; zprávy MF ČR, ČT24, ČTK, CNN Prima a Fio banky"),
   paste("E0c1: Stanjura daň vážně zvažuje. E0c2: zmíněna energetika, banky a třetí sektor. E2b: Sněmovna se nepřiklonila k dani za rok 2022",
         "(očekáváme kladnou reakci). E4a: schválení Senátem. E4b: podpis prezidentem. GARCH-t se pro E4a a E4b nepočítal."),
@@ -771,7 +771,7 @@ graf0 <- ggplot(ceny_g, aes(datum, index)) +
   annotate("rect", xmin = min(okno_dny), xmax = max(okno_dny), ymin = pata, ymax = strop, fill = podklad) +
   annotate("text", x = min(okno_dny) + 10, y = 214, label = "Odhadovací okno", hjust = 0, fontface = "bold", size = 3.1, colour = inkoust) +
   annotate("text", x = min(okno_dny) + 10, y = 202, hjust = 0, size = 2.9, colour = seda,
-           label = paste0(datum_tex(min(okno_dny)), " – ", datum_tex(max(okno_dny)), "  (", length(okno_dny), " dní)")) +
+           label = paste0(datum_tex(min(okno_dny)), " – ", datum_tex(max(okno_dny)), "  (", length(okno_dny), " dnů)")) +
   annotate("rect", xmin = as.Date("2022-05-18"), xmax = as.Date("2022-05-20"), ymin = pata, ymax = strop, fill = "#C4CED6") +
   geom_hline(yintercept = 100, colour = "#9BAAB5", linewidth = 0.35) +
   geom_segment(data = osa_g, aes(x = t0, xend = t0, y = pata, yend = strop, linetype = if_else(hlavni_udalost, "hlavni", "dalsi")),
@@ -840,9 +840,9 @@ uloz_graf(graf1, "graf1_car", 11.6)
 # rozhoduje p-hodnota po Holmovi v rodině H1 (40 testů pro každý model zvlášť).
 # Obě varianty GARCH používají informace do t = −1. Křížek † označuje okna se souběžnou zprávou
 # (E0a [0,+1] valná hromada ČEZ, E2 protichůdné stanovisko MF 19. 10. 2022).
-varianty_graf <- c("Hlavní (STOXX, 250 dní)"           = "OLS (plán)",
+varianty_graf <- c("Hlavní (STOXX, 250 dní)"           = "OLS",
                    "Volatilita ex ante (05)"           = "Volatilita ex ante",
-                   "GARCH-t, do dne před oknem"        = "GARCH-t (hlavní)",
+                   "GARCH-t, do dne před oknem"        = "GARCH-t (rozhodující)",
                    "GARCH-normální, do dne před oknem" = "GARCH normální")
 # Další dvě varianty GARCH-t v příloze musí dávat shodné rozhodnutí při 5 %.
 zavery_graf <- rob |> filter(rada == "CEZ", rodina == "H1", udalost %in% udalosti_hlavni,
@@ -852,7 +852,7 @@ stopifnot(nrow(zavery_graf) == length(udalosti_hlavni) * length(okna_rodin),
           all(zavery_graf$variant == 3), all(zavery_graf$stejne))
 malo_dni <- testy05 |> filter(rada == "CEZ", udalost %in% udalosti_hlavni, !ex_ante_spolehlive) |> distinct(udalost, n_dni_ex_ante)
 stopifnot(nrow(malo_dni) == 1)
-stavy <- c("p < 0,05", "p ≥ 0,05", paste0("Nejistý odhad z ", malo_dni$n_dni_ex_ante, " dnů"))
+stavy <- c("p < 0,05", "p ≥ 0,05", paste0("Nejistý odhad ze ", malo_dni$n_dni_ex_ante, " dnů"))
 graf2_data <- rob |>
   filter(rada == "CEZ", rodina == "H1", udalost %in% udalosti_hlavni, varianta %in% names(varianty_graf)) |>
   mutate(stav = case_when(str_detect(varianta, "ex ante") & udalost %in% malo_dni$udalost ~ stavy[3],

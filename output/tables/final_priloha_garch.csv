@@ -1,4 +1,4 @@
-Panel,Řada,ρ,α (%),β,ω e5,a,b,a+b,ν,dlouhodobá σ (%),BIC
+Panel,Řada,ρ,α (%),β,ω e5,a,b,a+b,ν,Dlouhodobá σ (%),BIC
 "GARCH(1,1), Studentovy inovace (rozhodující)",ČEZ,–,"0,149","0,38","3,05","0,395","0,449","0,845","5,30","1,40","-6,123"
 "GARCH(1,1), Studentovy inovace (rozhodující)",KB,–,"0,096","0,62","13,22","0,605","0,000","0,605","3,67","1,83","-5,737"
 "GARCH(1,1), Studentovy inovace (rozhodující)",Moneta,–,"0,045","0,20","7,80","0,483","0,000","0,483","2,87","1,23","-6,621"

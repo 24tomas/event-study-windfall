@@ -1,4 +1,4 @@
-Panel,Řada,Událost,Okno,sm. chyba (%),práh bez korekce (%),"práh, Holm (%)",síla pro -3 % (%),efekt pro sílu 80 % (%)
+Panel,Řada,Událost,Okno,Sm. chyba (%),Práh bez korekce (%),Práh po korekci (%),Síla pro -3 % (%),Efekt pro sílu 80 % (%)
 "Tržní model (OLS), všechny události",ČEZ,–,[0],"1,22","2,41","4,00","21,07","5,04"
 "Tržní model (OLS), všechny události",ČEZ,–,"[0,+1]","1,74","3,42","5,67","6,46","7,14"
 "Tržní model (OLS), všechny události",KB,–,[0],"1,65","3,25","5,39","7,64","6,79"
