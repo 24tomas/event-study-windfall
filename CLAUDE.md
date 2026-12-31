@@ -69,7 +69,7 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
 | E1 | oficiální | 6. 10. 2022 (tisková zpráva MF č. 48951 v 18:15, večerní komentář Fio ve 22:43; po uzávěrce PSE): MF/Stanjura oznámil návrh a parametry (60% přirážka, 2023–2025) | **7. 10. 2022** |
 | E2 | neoficiální | 18. 10. 2022 večer: lídři koalice / Richterová, daň i za rok 2022; 19. 10. obrat stanoviska vlády (Patria 16:07, před závěrečnou aukcí) | **19. 10. 2022** (okna [0] a [0, +1]) |
 | E2b | neoficiální, **pozitivní** | 26. 10. 2022: Sněmovna se nepřiklonila k dani už za rok 2022, ČEZ +3,88 % (Fio ranní přehled 27. 10. 2022) | **26. 10. 2022** (doplňkově, očekáváme kladnou reakci) |
-| E3 | oficiální | 4. 11. 2022: schválení Poslaneckou sněmovnou (během obchodování) | **4. 11. 2022** |
+| E3 | oficiální | 4. 11. 2022: schválení Poslaneckou sněmovnou (během obchodování), daň na roky 2023–2025, ne za rok 2022 (psp.cz/zprava/16670) | **4. 11. 2022** |
 | E4a | oficiální | 24. 11. 2022 večer: schválení Senátem **po uzávěrce** (poslední hlasování před přerušením v 17:48, ČTK/iROZHLAS 18:48) | **25. 11. 2022** (doplňkově / příloha) |
 | E4b | oficiální | 28. 11. 2022: podpis prezidentem | 28. 11. 2022 (doplňkově / příloha) |
 | E0a | neoficiální | neděle 26. 6. 2022, zjištění ČT: „Čtyři z pěti koaličních stran připustily možnost sektorového zdanění energetických společností; diskutovaný návrh Pirátů počítal se sazbou až 25 %.“ (Piráti, STAN, KDU-ČSL, TOP 09) | **27. 6. 2022** |
@@ -114,8 +114,8 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
   (ranní přehled 1. 8. 2022) pokles spojuje s možnou mimořádnou daní; Moneta 28. 7. při výsledcích předpokládala
   zdanění i finančního sektoru. Dohledáno až podle pohybu cen → **netestovat**, jen přiznat v textu. Závěr o bankách
   formulovat „po testovaných zprávách se pokles neprokázal“.
-- **4. 10. 2022 (E1, t = −3):** kladný AR KB (+5,7 %) souvisí s návrhem dividendy 55,50 Kč
-  (Fio 4. 10. 2022) → zkresluje [−5, +5] a [−5, −1] u KB, bank a LS.
+- **4. 10. 2022 (E1, t = −3):** kladný AR KB (+5,7 %) souvisí s návrhem dividendy 55,50 Kč, který KB zveřejnila 3. 10. 2022
+  v 18:00, tedy po uzávěrce PSE (kb.cz; Fio 4. 10. 2022) → zkresluje [−5, +5] a [−5, −1] u KB, bank a LS.
 - **E2 [0] obsahuje obě protichůdné zprávy** (večer 18. 10. daň i za rok 2022, 19. 10. v 16:07
   obrat vlády) → je to **reakce na celý den**, ne na samotnou zprávu koalice. Proto `zkresleno`
   a `podporuje_H1 = FALSE`, i když je záporný AR ČEZ významný.
@@ -848,8 +848,8 @@ output/figures/  output/tables/
 ```
 
 ## Otevřené body
-- [ ] **Prohlášení o využití AI:** pravidla VŠE pro studenty vyžadují využití GenAI v písemné práci deklarovat
-  (příloha, metodika nebo prohlášení), pokud sylabus předmětu nestanoví jinak. V práci zatím není; rozhoduje autor.
+- [x] **Prohlášení o využití AI:** pravidla VŠE pro studenty vyžadují využití GenAI v písemné práci deklarovat
+  (příloha, metodika nebo prohlášení), pokud sylabus předmětu nestanoví jinak. Od 31. 12. 2026 je na konci příloh, znění určuje autor.
 - [x] E0 doloženo z médií (27. 6. a 1. 8. 2022 pro ČEZ, 10. 8. / 19. 8. 2022 i pro banky)
 - [x] Upravené ceny ČEZ zohledňují dividendu: ex-date 1. 7. 2022, 48 Kč (`kontrola_dividendy.csv`)
 - [x] Dividendy zkontrolované: Yahoo vynechal dividendu KB 23,86 Kč (ex 10. 11. 2021) →

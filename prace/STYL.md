@@ -16,6 +16,7 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
    - *Statisticky významný / nevýznamný* pro výsledky testů ($p < 0{,}05$); *podporuje hypotézu* pro splnění celého rozhodovacího pravidla (směr + významnost + bez souběhu).
    - Omezte sloveso **`vychází`** (max. 1× na stranu) a úplně vypusťte hovorové **`vychází na`**. Střídejte: *činí, dosahuje ztráty, představuje, vykazuje, odpovídá, klesá o, zůstává na úrovni*.
    - Vyhýbejte se hovorovému *přibyla* (→ *byla doplněna*), hodnoticímu *díky* u poklesů (→ *na základě / v důsledku*) a neosobnímu trpnému patosu (*bylo zjištěno, že…* → věcný podmět *diagnostika ukazuje…*, *akcie reagovaly…*).
+   - *Však* a *proto* jen u skutečného protikladu nebo důsledku. Jinde větu přestavte (*zatímco, sice, přesto, naproti tomu, takže*) nebo spojku vynechte (rozhodnutí autora z 31. 12. 2026).
 5. **Pravidlo „tabulka na straně vs. tabulka v příloze“.**
    Je-li tabulka přímo v kapitole (T1, T2, T4, T5), text **neopisuje řádky** – zdůrazní jen hlavní kontrast, extrém a ekonomický výklad a na zbytek odkáže. Je-li tabulka v příloze, klíčové číslo uveďte v textu a na přílohu v textu neodkazujte (rozhodnutí autora z 31. 12. 2026); obsah příloh A–C uvádí jedna věta na konci úvodu. U každé $p$-hodnoty v textu musí být zřejmý **model** (OLS / GARCH-t / SQ) a **stav korekce** (bez korekce / po Holmově korekci).
 6. **Zkratky zavést jednou a dál dodržovat.**
@@ -40,4 +41,5 @@ Těchto deset pravidel platí pro psaní i revizi všech kapitol. Vycházejí z 
    - Poznámka pod grafem nebo tabulkou obsahuje jen to, co čtenář nenajde v legendě, na osách, v záhlaví ani v textu. Jinak stačí řádek se zdrojem (rozhodnutí autora z 31. 12. 2026).
    - Nepoužívat tvrdé `[H]` u plovoucích tabulek v hlavním textu ani lokální hacky `\interlinepenalty` a `trim` u grafů; grafy i tabulky mají mít jednotně sázené poznámky v LaTeXu a čistý grafický soubor bez duplicitní poznámky z R.
 10. **Průběžná kontrola rozpočtu 16 normostran (28 800 znaků).**
+    Počet znaků je orientační. Čtivost a přesnost mají přednost, text se nekrátí jen kvůli limitu (rozhodnutí autora z 31. 12. 2026).
     Před odevzdáním každé nové kapitoly si změřte její čistý text bez nadpisů, samostatných rovnic, tabulek, grafů a poznámek proti cílům v [osnově](../OSNOVA.md#rozpočet-čistého-textu) (2 200 + 3 500 + 2 800 + 5 600 + zbytek pro výsledky, asi 11 200, + 3 500 znaků = 16 NS). Samostatné rovnice rozpočet nečerpají – neodsouvejte proto do přílohy klíčový vzorec, který zlepší srozumitelnost metodiky.

@@ -15,6 +15,7 @@
 ## Opora pro text
 
 - **web, záhlaví a první odstavce** · Zveřejněno 4. 10. v 8:52.
+- **web KB, záhlaví, doplněno 31. 12. 2026** · KB zveřejnila návrh už 3. 10. 2022 v 18:00, tedy po uzávěrce PSE ([kb.cz](https://www.kb.cz/cs/o-bance/pro-investory/novinky/navrh-predstavenstva-na-mimoradnou-vyplatu-nerozdeleneho-zisku)). Trh mohl poprvé reagovat 4. 10. (t = −3 vůči E1).
 - **web, záhlaví a první odstavce** · Představenstvo navrhovalo 55,50 Kč na akcii.
 - **web, záhlaví a první odstavce** · O návrhu měla rozhodovat valná hromada. Datum návrhu se liší od ex-dne.
 

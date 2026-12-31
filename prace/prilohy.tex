@@ -5,20 +5,22 @@
 % garch_varianty, garch, sila_testu, popisna_statistika, diagnostika, robustnost_cez, doplnkove, okna)
 % zůstávají v output/tables/final_priloha_*.csv a .tex.
 \begingroup
-\setlength{\intextsep}{7pt}
+\setlength{\intextsep}{2pt}
 \setlength{\abovecaptionskip}{3pt}
 \renewcommand{\arraystretch}{0.94}
 \section{Úplné výsledky testů H1 až H3}\label{sec:pril-testy}
+\vspace{-14pt}
 \tabulka[H]{testy}{Testy H1 a H2 bez korekce na počet testů}
   {final_priloha_testy}
-  {Odhady z~OLS, u~rozdílu ČEZ~$-$~banky v~p.~b. Upravené $p$-hodnoty a~vysvětlení souběhů ($\dagger$) uvádí tabulka~\ref{tab:tab2}. Nejmenší možné $p$ v~SQ je přibližně 0,008. Volatilita \textit{ex ante} vychází u~E0a jen ze 13~dnů.\\
+  {Odhady z~OLS, u~rozdílu ČEZ~$-$~banky v~p.~b. Upravené $p$-hodnoty hlavních událostí a~význam značky~$\dagger$ uvádí tabulka~\ref{tab:tab2}. Nejmenší možné $p$ v~SQ je asi 0,008, varianta \textit{ex ante} vychází u~E0a jen ze 13~dnů.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \tabulka[H]{h3}{Testy H3 ($F$-testy OLS, rozdíly v~p.~b.)}
   {final_priloha_h3_strucne}
-  {Všech 16~srovnání zahrnuje protichůdné stanovisko ministra financí při E2, žádné proto nemůže podpořit H3. Srovnání bank s~E3 ovlivňují i~výsledky KB a~Erste. Tučně jsou $p$-hodnoty pod 0,05 po korekci.\\
+  {Všech 16~srovnání zahrnuje protichůdné stanovisko ministra financí při E2 a~nemůže tak podpořit H3. U~bank připadají na den hlasování (E3) i~výsledky KB a~Erste. Tučně jsou $p$-hodnoty pod 0,05 po korekci.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
 \section{Modely volatility}\label{sec:pril-volatilita}
+\vspace{-14pt}
 \tabulka[H]{volatilita}{$p$-hodnoty po Holmově korekci podle modelu volatility}
   {final_priloha_volatilita_holm}
   {Tučně jsou $p$-hodnoty pod 0,05. Rozhodující je \garcht{} s~informacemi do $t=-1$. Průběžný \garcht{} před každou událostí znovu odhaduje i~parametry volatility, norm. značí normální rozdělení. U~E3 činí $p$ u~ČEZ ve všech modelech 1,000.\\
@@ -31,8 +33,10 @@
 \section{Data a citlivost odhadů}\label{sec:pril-data}
 \begingroup\small\singlespacing
 \paragraph{Data a programy.}
-Ceny, dividendy, kurz EUR/CZK i~fond evropských bank (EXV1.DE) pocházejí z~Yahoo Finance, index PX z~pražské burzy \parencite{pse_px}. U~KB byla doplněna chybějící dividenda 23,86~Kč na akcii \parencite{kb2021}, bez nároku na ni se akcie poprvé obchodovala 10.~listopadu 2021 \parencite{fio_bez_roku}. Dividendy Erste a~VIG v~eurech byly přepočteny na koruny. Výpočty proběhly v~programu R~4.5.1 s~balíčky tseries, lmtest, FinTS, car a~rugarch.
+Ceny akcií a~fondu evropských bank (EXV1.DE), dividendy i~kurz EUR/CZK pocházejí z~Yahoo Finance, index PX z~pražské burzy \parencite{pse_px}. U~KB byla doplněna chybějící dividenda 23,86~Kč na akcii \parencite{kb2021}, bez nároku na ni se akcie poprvé obchodovala 10.~listopadu 2021 \parencite{fio_bez_roku}. Dividendy Erste a~VIG v~eurech byly přepočteny na koruny. Výpočty proběhly v~programu R~4.5.1 s~balíčky tseries, lmtest, FinTS, car a~rugarch.
 
+% Rovnice zůstane na jedné straně se svým vysvětlením.
+\pagebreak
 \paragraph{Přepočet do korun.}
 Abnormální změna tržní kapitalizace se odhaduje zvlášť pro každou firmu jako
 \begin{equation}\label{eq:kapitalizace}
@@ -58,6 +62,12 @@ kde $MV_{\text{před}}$ je součin neupravené závěrečné ceny před oknem a~
   {Události popisuje graf~\ref{graf:graf0}, pro E4a a~E4b se \garcht{} nepočítal. Značka $\dagger$ upozorňuje u~ČEZ na podpis prezidenta, u~Erste na souběhy z~tabulky~\ref{tab:tab2}. Dvoudenní pokles ČEZ po 19.~srpnu (E0c2) je statisticky významný v~obou modelech, do H1 však nepatří.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 \endgroup
+
+\section*{Prohlášení o využití umělé inteligence}
+\addcontentsline{toc}{section}{Prohlášení o využití umělé inteligence}
+\begingroup\small\singlespacing
+Při práci jsem využil nástroje generativní umělé inteligence Claude a~Codex, a~to v~R při kontrole kódu a~při úpravách grafů a~tabulek, dále při vyhledávání a~ověřování zdrojů a~při úpravách textu. Výstupy jsem ověřil a~za obsah práce odpovídám.
+\par\endgroup
 
 % Volitelné elektronické podklady. Pro tisk zapnout jen potřebné položky.
 \iffalse
