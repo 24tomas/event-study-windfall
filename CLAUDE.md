@@ -613,6 +613,9 @@ změna tržní kapitalizace.
   a −10,6 %) jsou ekonomicky velké a významné v plánovaném tržním modelu, ale jejich významnost závisí na
   předpokladu o volatilitě. U bank jsme zápornou reakci neprokázali; test by ale spolehlivě odhalil jen
   velké pohyby.“
+  *Zdůvodnění H1 (nižší očekávaný zisk a dividendy)* ceny přímo neověřují, dokládají ho ale odhady Fio: 27. 6. 2022 by 25% daň na celý
+  ČEZ snížila očištěný čistý zisk za rok 2022 ze 47,8 na 32,9 mld. Kč (−31 %), 6. 10. 2022 klesl odhad dividendy vyplacené v roce
+  2024 ze 124 na 60–75 Kč na akcii (kvůli dani i cenovým limitům). V práci oddíly 5.1 a 6.1 (31. 12. 2026).
 - **H2 – nepotvrzena v rozhodující specifikaci:** „V rozhodující specifikaci jsme H2 nepotvrdili. U E1 však
   plánovaný tržní model i kontrola s volatilitou ex ante ukazují výrazně záporný rozdíl mezi ČEZ a bankami.“
   Čísla k tomu: rozdíl −6,8 p. b. podle OLS a −7,2 p. b. podle GARCH-t, za dva dny −10,6 a −11,0 p. b.;

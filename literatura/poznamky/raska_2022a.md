@@ -2,11 +2,11 @@
 
 **Raška, Jan**
 
-2022-06-27 · Fio banka. Ověřeno 14. 12. 2026.
+2022-06-27 · Fio banka. Ověřeno 31. 12. 2026.
 
 [Online zdroj](https://www.fio.cz/zpravodajstvi/zpravy-z-burzy/269385-sektorova-dan-optikou-cezu-vs-moznosti-vyuziti-dividendove-politiky)
 
-**Využití v práci** · 5.1, dobový analytický doklad mechanismu vazby mezi hrozbou sektorové daně, čistým ziskem a dividendovým potenciálem ČEZ.
+**Využití v práci** · 5.1 a 6.1, dobový analytický doklad mechanismu vazby mezi hrozbou sektorové daně, čistým ziskem a dividendovým potenciálem ČEZ.
 
 **Odkaz do plánu** · Posudek 6, odd. 3.4
 
