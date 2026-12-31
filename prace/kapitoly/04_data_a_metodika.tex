@@ -53,7 +53,7 @@ Breusch--Pagan test zjišťuje u~většiny řad proměnlivý rozptyl a~test ARCH
 \begin{equation}\label{eq:garch}
   h_{t+1}=\omega+a\varepsilon_t^2+b h_t.
 \end{equation}
-Podmíněný rozptyl inovace $h_{t+1}$ závisí vedle konstanty $\omega$ na čtverci posledního šoku $\varepsilon_t$ (váha $a$) a~minulém rozptylu (váha $b$). Model se Studentovým rozdělením (\garcht{}) připouští častější extrémy než normální model \parencite{bollerslev1987} a~znovu odhaduje konstantu i~betu. U~rozdílové řady má i~autoregresní člen AR(1), protože autokorelaci ukazuje Durbin--Watson test, byť ne Ljung--Box test na deseti zpožděních.
+Podmíněný rozptyl inovace $h_{t+1}$ závisí vedle konstanty $\omega$ na čtverci posledního šoku $\varepsilon_t$ (váha $a$) a~minulém rozptylu (váha $b$). Model se Studentovým rozdělením (\garcht{}) připouští častější extrémy než normální model \parencite{bollerslev1987}. Konstantu i~betu odhaduje znovu a~u~rozdílové řady má i~autoregresní člen AR(1), protože autokorelaci ukazuje Durbin--Watson test, byť ne Ljung--Box test na deseti zpožděních.
 
 Zatímco parametry se odhadnou jen jednou, rozptyl se aktualizuje až do dne před oknem. Pro druhý den závisí na dosud neznámém šoku z~prvního dne, proto se $p$ dvoudenního CAR získává simulací. Varianta \textit{ex ante} je $t$-test s~volatilitou předchozích dnů od června 2022 mimo okna událostí.
 
