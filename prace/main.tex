@@ -19,8 +19,9 @@
 \addbibresource{literatura.bib}
 % Instituce s polem shortauthor: první citace vytiskne celý název se zkratkou
 % v hranatých závorkách, další už jen zkratku (APA 7, 8.21). Záznamy s klíčovým
-% slovem jenzkratka (KB, Moneta, VIG a Erste zavádí sám text, Senát a ČNB jsou
-% citovány jednou) se citují vždy jen zkratkou.
+% slovem jenzkratka (KB, Moneta, VIG, Erste a ČNB zavádí sám text, Senát je citován
+% jednou) se citují vždy jen zkratkou. Evropská komise a Burza cenných papírů Praha
+% jsou citovány jednou, proto zkratku nemají.
 \makeatletter
 \let\cbx@apa@ifnamesaved@apa\cbx@apa@ifnamesaved
 \def\cbx@apa@ifnamesaved{\ifkeyword{jenzkratka}{\@firstoftwo}{\cbx@apa@ifnamesaved@apa}}
