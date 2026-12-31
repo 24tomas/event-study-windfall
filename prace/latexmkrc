@@ -4,3 +4,5 @@ if (-x "$tiny/pdflatex" && -x "$tiny/biber") {
     $ENV{'PATH'} = "$tiny:$ENV{PATH}";
 }
 $pdf_mode = 1;
+# Název výsledného PDF. Stejný název musí mít latex-workshop.latex.jobname v .vscode/settings.json.
+$jobname = 'event-study-windfall-Gabriel';

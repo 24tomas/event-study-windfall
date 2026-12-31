@@ -32,13 +32,13 @@ Oboustranný $t$-test poměřuje CAR jeho směrodatnou chybou, v~níž k~denním
   \widehat{\mathrm{Var}}(CAR)=N\hat\sigma^2+
   \widehat{\mathrm{Var}}\!\left(N\hat\alpha+\hat\beta\sum_{t\in W}R_{mt}\right).
 \end{equation}
-Zde $N$ značí počet dnů a~$\hat\sigma^2$ odhad rozptylu chyb. Při nulové očekávané reakci a~nezávislých normálních chybách se stálým rozptylem má podíl CAR a~jeho směrodatné chyby Studentovo rozdělení s~248~stupni volnosti.
+Zde $N$ značí počet dnů okna a~$\hat\sigma^2$ odhad rozptylu chyb. Při nulové očekávané reakci a~nezávislých normálních chybách se stálým rozptylem má podíl CAR a~jeho směrodatné chyby Studentovo rozdělení s~248~stupni volnosti.
 
 Pro přímé porovnání dvou zpráv má každý den jejich oken v~regresi vlastní umělou proměnnou, jejíž koeficient zachytí AR vůči modelu z~odhadovacího období \parencite{gelbach2013}. Hypotézy o~těchto koeficientech lze testovat jako lineární omezení \parencite{binder1985}. U~H3 pak $F$-test v~OLS porovnává součet koeficientů při debatě o~zpětném zdanění (E2) postupně se součty při oznámení (E1) a~hlasování (E3).
 
 \subsection{Diagnostika a proměnlivá volatilita}\label{sec:volatilita}
 
-Rozšířený Dickey--Fuller test (ADF) u~logaritmů cen akcií a~indexu jednotkový kořen nezamítá, u~výnosů jej zamítá, proto model pracuje s~výnosy.
+Rozšířený Dickey--Fuller test (ADF) u~logaritmů cen akcií a~indexu hypotézu jednotkového kořene nezamítá, u~výnosů ji zamítá, proto model pracuje s~výnosy.
 
 \tabulka{tab5}{Tržní model s~indexem STOXX Europe~600 (OLS) a~testy reziduí}
   {final_tab5_trzni_model}

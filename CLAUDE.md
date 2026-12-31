@@ -132,9 +132,12 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
   **Confounding:** ve středu 22. 6. večer Fialův televizní projev o možném rozdělení ČEZ
   (23. 6. ČEZ −1,7 %); 28. 6. valná hromada ČEZ (dividenda 48 Kč místo 44 Kč) a večer Stanjura
   „připraven o dani debatovat“ (Bloomberg Tax). Okno [0] a [0, +1] interpretovat opatrně.
+  **Obhajoba:** premiér 28. 6. sektorovou daň odmítl, ale zpráva vyšla až po závěrečné aukci (ČTK 16:28, Fio 16:42)
+  a ČEZ rostl už ráno (Fio 9:37 +3,16 %, 10:30 +4,7 %) → úterní růst jí vysvětlit nejde a do okna [0, +1] nepatří.
 - 1. 7. 2022: **ex-dividend den ČEZ (48 Kč)** → pokles je z části technický. Používat upravené
   ceny (adjusted close) a ověřit, že je dividenda v datech správně zohledněna.
-- 1. 8. 2022: ČEZ v 16:00 −7 % (Novinky, ČTK); analytici přisuzují propad zprávám o speciální dani.
+- 1. 8. 2022: ČEZ v 16:00 −7 % (Novinky, ČTK); analytici přisuzují propad zprávám o speciální dani. Novinkou 30. 7. byla
+  **shoda koalice**; dočasnou sektorovou daň připustil premiér už 2. 7. 2022 (ČT24) → nepsat „už i premiér zvažoval“.
 - E0a a E0b se týkají hlavně energetiky → u bank v těchto dnech nečekáme významnou reakci. Banky
   jsou ale **jen nedokonalá kontrola**, hlavně u E0b: o zdanění bank se mluvilo už v červenci
   a Fio (1. 8. 2022) připouští dopad i na banky.

@@ -1,4 +1,5 @@
 {
+  "latex-workshop.latex.jobname": "event-study-windfall-Gabriel",
   "latex-workshop.latex.search.rootFiles.exclude": [
     "**/renv/**",
     "**/data/**",

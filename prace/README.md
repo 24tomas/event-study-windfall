@@ -7,7 +7,7 @@ cd prace
 latexmk -pdf main.tex
 ```
 
-[Hlavní PDF](main.pdf) obsahuje [kapitolu 3](kapitoly/03_dan_a_casova_osa.tex), [kapitolu 4](kapitoly/04_data_a_metodika.tex), [výsledky včetně citlivosti](kapitoly/05_vysledky.tex), citovanou literaturu a přílohy. Kapitoly 1, 2 a 6 mají zatím jen nadpisy. Až budou první kapitoly napsané, odstraň z hlavního souboru dočasné oddělení prázdných nadpisů příkazem `\ifvystupy\else\clearpage\fi`. [Osnova](../OSNOVA.md) uvádí rozpočty znaků i návaznost kapitol.
+[Hlavní PDF](event-study-windfall-Gabriel.pdf) obsahuje celou práci včetně literatury a příloh. Jeho název určuje `$jobname` v [latexmkrc](latexmkrc), pro náhled ve VS Code stejná hodnota v [nastavení](../.vscode/settings.json). [Osnova](../OSNOVA.md) uvádí rozpočty znaků i návaznost kapitol.
 
 ## Citování
 
