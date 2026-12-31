@@ -218,11 +218,11 @@ pwalk(tab1, function(id, t0, soubezne, ...) {
   if (length(chybi) > 0) stop("V tabulce událostí u ", id, " chybí souběžná zpráva z ", paste(chybi, collapse = ", "))
 })
 sloupec_textu <- \(cm) paste0(">{\\raggedright\\arraybackslash}p{", cm, "cm}")
-# V sazbě stačí kratší popis. Přesná data, souběžné zprávy a plné znění zůstávají v CSV.
-kratce <- c(E0a = "Čtyři z pěti koaličních stran připustily sektorovou daň pro energetiku.",
+# V sazbě stačí kratší popis (~ = nezlomitelná mezera v LaTeXu). Přesná data, souběžné zprávy a plné znění zůstávají v CSV.
+kratce <- c(E0a = "Čtyři z~pěti koaličních stran připustily sektorovou daň pro energetiku.",
             E0b = "Premiér Fiala zmínil zvláštní daň nebo dobrovolnou platbu energetických firem.",
             E1 = "MF ČR představilo dodatečnou 60\\% daň na roky 2023–2025.",
-            E2 = "Zpráva o dohodě koalice na zdanění už za rok 2022. Ministr financí 19. 10. podpořil začátek v roce 2023.",
+            E2 = "Zpráva o~dohodě koalice na zdanění už za rok 2022. Ministr financí 19.~10. podpořil začátek v~roce 2023.",
             E3 = "Sněmovna schválila návrh daně.")
 # Datum t = 0 je vždy odvozeno z kalendáře událostí, v tabulce uvádíme rok jednou.
 uloz_tabulku(

@@ -33,7 +33,10 @@
   \iffieldundef{year}{}{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
 \usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{pdfauthor={Tomáš Gabriel},pdftitle={Reakce akcií ČEZ a českých bank na daň z neočekávaných zisků v roce 2022}}
-\setlength{\emergencystretch}{2em}
+% Text do bloku bez dělení slov: slovo, které se nevejde, přejde celé na další řádek.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{3em}
 \clubpenalty=10000
 \widowpenalty=10000
 \brokenpenalty=10000 % nepřenášet část slova přes stránku s plovoucími objekty
@@ -128,7 +131,6 @@
   \par\bigskip\raggedright
   \printbibliography[title={Seznam literatury}]
 \else
-\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 {\large Vysoká škola ekonomická v Praze (VŠE)\par}
@@ -141,7 +143,8 @@ Empirické finance\par
 {\large Tomáš Gabriel\par}
 ZS 2026/27
 \end{titlepage}
-\hypersetup{pageanchor=true}
+% Titulní strana je strana 1 (bez čísla), úvod začíná na straně 2.
+\setcounter{page}{2}
 
 \input{kapitoly/01_uvod}
 \input{kapitoly/02_dosavadni_poznatky}
@@ -152,6 +155,7 @@ ZS 2026/27
 
 \clearpage
 \ifcitovano
+  % Literatura zůstává zarovnaná vlevo: v bloku by se dlouhé URL roztáhly velkými mezerami.
   \begingroup\raggedright
   \printbibliography[title={Seznam literatury}]
   \endgroup
