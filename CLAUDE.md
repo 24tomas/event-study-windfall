@@ -790,6 +790,9 @@ Posuvné odhadovací okno. **Nedělat:** Chowův test změny bety, GJR/EGARCH, b
   chybějící exaktní metodu → hlavní motivace práce; **Seeuws (2025, DP Ghent University)** – evropská
   event study bankovních daní zahrnující KB a Monetu k 4. 11. 2022 (E3, [−1, +1], STOXX Europe 600; srovnání v `OSNOVA.md`)
 - **Kurz:** Arlt & Arltová, Ekonomické časové řady; přednášky (regrese, CAPM)
+- **Programy (citované v příloze C):** R Core Team (2025, R 4.5.1); tseries (Trapletti & Hornik, 2026: ADF, JB);
+  lmtest (Zeileis & Hothorn, 2002: DW, BP, White); FinTS (Graves, 2024: ARCH LM); rugarch (Galanos, 2026: GARCH).
+- **Komentáře Fio** citovat z fio.cz (Akcie.cz měla 31. 12. 2026 údržbu a odkazy vracely 404).
 - **Kontext:** tisková zpráva MF (6. 10. 2022, 85 mld. Kč za rok 2023, všechna odvětví), ČT24 (6. 10. 2022, z toho banky 33 mld.),
   nařízení Rady (EU) 2022/1854, výroční zprávy 2022 ČEZ, KB a Monety (počty akcií)
 
@@ -845,6 +848,8 @@ output/figures/  output/tables/
 ```
 
 ## Otevřené body
+- [ ] **Prohlášení o využití AI:** pravidla VŠE pro studenty vyžadují využití GenAI v písemné práci deklarovat
+  (příloha, metodika nebo prohlášení), pokud sylabus předmětu nestanoví jinak. V práci zatím není; rozhoduje autor.
 - [x] E0 doloženo z médií (27. 6. a 1. 8. 2022 pro ČEZ, 10. 8. / 19. 8. 2022 i pro banky)
 - [x] Upravené ceny ČEZ zohledňují dividendu: ex-date 1. 7. 2022, 48 Kč (`kontrola_dividendy.csv`)
 - [x] Dividendy zkontrolované: Yahoo vynechal dividendu KB 23,86 Kč (ex 10. 11. 2021) →

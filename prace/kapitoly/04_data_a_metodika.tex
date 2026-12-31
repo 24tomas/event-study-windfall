@@ -4,37 +4,37 @@ U~společných zpráv se výnosy tří akcií měří ve stejných dnech. I~slab
 
 \subsection{Data a konstrukce řad}\label{sec:rady}
 
-Za roky 2021--2022 připadá na každou akcii 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Po doplnění chybějící dividendy KB jsou řady sladěny s~pražským kalendářem. V~indexu PX měly ČEZ, KB a~Erste v~červnu 2022 váhu po $20\,\%$ \parencite{pokorny2022a}, takže by se část jejich reakce připsala trhu. Trh proto zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
+Za roky 2021--2022 má každá akcie 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Po doplnění chybějící dividendy \parencite{kb2021} jsou řady sladěny s~pražským kalendářem. V~indexu PX měly ČEZ, KB a~Erste v~červnu 2022 váhu po $20\,\%$ \parencite{pokorny2022a}, takže by se část jejich reakce připsala trhu. Trh proto zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
 
 Pro sčítání v~čase se používají logaritmické výnosy. Portfolio bank se denně vyvažuje rovným dílem, takže se nejprve zprůměrují prosté výnosy obou bank a~teprve po přičtení jedné se výsledek logaritmuje. Pro H2 se tento výnos odečítá od logaritmického výnosu ČEZ. Rozptyl rozdílové řady (LS) tak zohledňuje i~souběžný pohyb obou stran.
 
-Zvlášť se sleduje Erste Group kvůli expozici přes Českou spořitelnu \parencite[s.~56]{uvirova2024}. Ke srovnání slouží také Vienna Insurance Group (VIG) a~Philip Morris ČR, na něž návrh nemířil \parencite[s.~4]{mf2022b}.
+Zvlášť se sleduje Erste Group kvůli expozici přes Českou spořitelnu \parencite[s.~56]{uvirova2024}. Ke srovnání slouží také Vienna Insurance Group (VIG) a~Philip Morris ČR, na něž návrh nemířil \parencite{mf2022b}.
 
 \subsection{Tržní model a abnormální výnosy}\label{sec:trzni-model}
 
-Aby bylo možné zohlednit pohyb celého trhu, odhaduje se očekávaný výnos metodou nejmenších čtverců (OLS) v~tržním modelu
+Aby bylo možné zohlednit pohyb celého trhu, odhaduje se očekávaný výnos metodou nejmenších čtverců (OLS) v~tržním modelu \parencite{mackinlay1997}
 \begin{equation}\label{eq:trzni-model}
   R_{it}=\alpha_i+\beta_i R_{mt}+\varepsilon_{it}.
 \end{equation}
 V~den $t$ značí $R_{it}$ výnos řady $i$, $R_{mt}$ výnos indexu a~$\varepsilon_{it}$ náhodnou odchylku. Stejně jako v~regresní podobě CAPM měří $\beta_i$ citlivost na trh. Bezriziková sazba se zde však neodečítá, takže $\alpha_i$ je předpověď výnosu při nulovém pohybu indexu.
 
-Odhad z~250~seancí od 4.~5.~2021 do 29.~4.~2022 končí před květnovými úvahami o~rozdělení ČEZ \parencite{ct2022d}. Předpokládá se, že parametry platily ještě o~půl roku později. AR je chyba předpovědi při daném pohybu trhu.
+Odhad z~250~obchodních dnů od 4.~5.~2021 do 29.~4.~2022 končí před květnovými úvahami o~rozdělení ČEZ \parencite{ct2022d}. Předpokládá se, že parametry platily ještě o~půl roku později. AR je chyba předpovědi při daném pohybu trhu.
 \begin{equation}\label{eq:ar-car}
   AR_{it}=R_{it}-(\hat\alpha_i+\hat\beta_i R_{mt}),\qquad
   CAR_i(W)=\sum_{t\in W}AR_{it}.
 \end{equation}
-Okno $W$ se počítá v~seancích od dne nula (oddíl~\ref{sec:den-nula}). Hlavní okna $[0]$ a~$[0,+1]$ omezují vliv dalších zpráv, zatímco $[-1,+1]$ a~$[-5,+5]$ zahrnují i~předchozí vývoj.
+Okno $W$ se počítá v~obchodních dnech od dne nula. Hlavní okna $[0]$ a~$[0,+1]$ omezují vliv dalších zpráv, zatímco $[-1,+1]$ a~$[-5,+5]$ zahrnují i~předchozí vývoj.
 
 \subsection{Testy abnormálních výnosů}\label{sec:testy}
 
-Oboustranný $t$-test poměřuje CAR jeho směrodatnou chybou. K~denním šokům v~ní přistupuje nepřesnost odhadu konstanty a~bety, společná všem dnům okna \parencite[s.~21]{mackinlay1997}. Po jejím zahrnutí lze odhad rozptylu CAR zapsat jako
+Oboustranný $t$-test poměřuje CAR jeho směrodatnou chybou. K~denním šokům v~ní přistupuje nepřesnost odhadu konstanty a~bety, společná všem dnům okna \parencite{mackinlay1997}. Po jejím zahrnutí lze odhad rozptylu CAR zapsat jako
 \begin{equation}\label{eq:rozptyl-car}
   \widehat{\mathrm{Var}}(CAR)=N\hat\sigma^2+
   \widehat{\mathrm{Var}}\!\left(N\hat\alpha+\hat\beta\sum_{t\in W}R_{mt}\right).
 \end{equation}
 Zde $N$ značí počet dnů a~$\hat\sigma^2$ odhad rozptylu chyb. Při nulové očekávané reakci a~nezávislých normálních chybách se stálým rozptylem má podíl CAR a~jeho směrodatné chyby Studentovo rozdělení s~248~stupni volnosti.
 
-Pro přímé porovnání zpráv má každý den obou oken v~regresi vlastní umělou proměnnou. Její koeficient zachytí AR vůči modelu odhadnutému z~předchozích seancí \parencite[s.~\mbox{508--509}]{gelbach2013}. Hypotézy o~těchto koeficientech lze testovat jako lineární omezení \parencite[s.~\mbox{172--173}]{binder1985}. U~H3 proto $F$-test v~OLS porovnává součet koeficientů při debatě o~zpětném zdanění (E2) postupně se součty při oznámení (E1) a~hlasování (E3).
+Pro přímé porovnání zpráv má každý den obou oken v~regresi vlastní umělou proměnnou. Její koeficient zachytí AR vůči modelu odhadnutému z~předchozích dnů \parencite{gelbach2013}. Hypotézy o~těchto koeficientech lze testovat jako lineární omezení \parencite{binder1985}. U~H3 proto $F$-test v~OLS porovnává součet koeficientů při debatě o~zpětném zdanění (E2) postupně se součty při oznámení (E1) a~hlasování (E3).
 
 \subsection{Diagnostika a proměnlivá volatilita}\label{sec:volatilita}
 
@@ -45,7 +45,7 @@ U~akcií a~indexu test ADF v~hladinách logaritmů cen jednotkový kořen nezam�
   {Odhad za 250 obchodních dnů od 4.~5.~2021 do 29.~4.~2022. $\alpha$ je denní konstanta, $\sigma$ směrodatná odchylka reziduí. $t(\beta)$ testuje nulovou betu. Diagnostické $p$-hodnoty se posuzují na hladině $5\,\%$ bez korekce. Ljungův--Boxův test má 10~zpoždění, ARCH~LM pět.\\
   Zdroj: Vlastní výpočet z~dat Yahoo Finance a~Investing.com.}
 
-Index vysvětluje $29\,\%$ kolísání výnosů KB s~betou blízkou jedné, u~Monety jen $6\,\%$ (tabulka~\ref{tab:tab5}). I~po očištění o~trh však KB kolísala více, takže stejná odchylka je u~Monety překvapivější. Kladná konstanta ČEZ sama zvyšuje předpověď za jedenáct seancí okna $[-5,+5]$ o~$2{,}55$~procentního bodu (p.~b.). Pokud se dřívější růst vyčerpal, mohl proto model v~delších oknech ztráty nadhodnocovat (oddíl~\ref{sec:citlivost-vynos}).
+Index vysvětluje $29\,\%$ kolísání výnosů KB s~betou blízkou jedné, u~Monety jen $6\,\%$ (tabulka~\ref{tab:tab5}). I~po očištění o~trh však KB kolísala více, takže stejná odchylka je u~Monety překvapivější. Kladná konstanta ČEZ sama zvyšuje předpověď za jedenáct dnů okna $[-5,+5]$ o~$2{,}55$~procentního bodu (p.~b.). Pokud se dřívější růst vyčerpal, mohl proto model v~delších oknech ztráty nadhodnocovat.
 
 Jarqueův--Berův test zamítá normalitu u~všech pěti řad. Test výběrových kvantilů (SQ) ji nepotřebuje, protože rozhoduje pořadí AR mezi historickými rezidui \parencite{gelbach2013}. Ve vlastním rozšíření se dvoudenní CAR řadí mezi součty překrývajících se sousedních dvojic. Rozdělení odchylek však musí zůstat v~čase srovnatelné.
 
@@ -61,7 +61,7 @@ Parametry se odhadnou jednou, rozptyl se však aktualizuje až do dne před okne
 
 Při platných dílčích $p$-hodnotách omezuje Holmova korekce pravděpodobnost alespoň jednoho chybného zamítnutí v~rodině na $5\,\%$ \parencite{holm1979}. Od nejnižšího $p$ postupuje do prvního nezamítnutí a~hladinu vždy dělí počtem zbývajících testů.
 
-H1 zahrnuje 40~testů, H2 čtyři, H3 celkem 16~orientačních $F$-testů a~kontrolní rodina (oddíl~\ref{sec:kontrolni-firmy}) dalších~40. Koriguje se zvlášť pro každou rodinu a~model včetně oken se souběhem ($\dagger$). SQ se uvádí bez korekce, s~níž by v~H1 nemohl zamítnout.
+H1 zahrnuje 40~testů, H2 čtyři, H3 celkem 16~orientačních $F$-testů a~kontrolní rodina, u~níž se reakce nečeká, dalších~40. Koriguje se zvlášť pro každou rodinu a~model včetně oken se souběhem ($\dagger$). SQ se uvádí bez korekce, s~níž by v~H1 nemohl zamítnout.
 
 Hypotézy i~výběr firem předcházely výpočtu AR, letní propady ČEZ však již byly známé. Až po prvních výsledcích se výběr zúžil na dvě krátká okna a~doplnila se Holmova korekce i~oboustranný test H2. Korekce nezohledňuje, že se původně kontrolní model \garcht{} stal rozhodujícím až po diagnostice a~placebo testech.
 

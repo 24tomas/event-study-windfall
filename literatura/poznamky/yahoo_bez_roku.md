@@ -10,7 +10,7 @@ Bez data · Online. Ověřeno 13. 12. 2026.
 
 **Odkaz do plánu** · O 100–104 · C 733–737
 
-**Klíč** · `yahoo_bez_roku` (pražské tituly). Samostatné záznamy mají [EXV1.DE](https://finance.yahoo.com/quote/EXV1.DE/history/) `yahoo_exv1`, [EXSA.DE](https://finance.yahoo.com/quote/EXSA.DE/history/) `yahoo_exsa` a [EURCZK=X](https://finance.yahoo.com/quote/EURCZK=X/history/) `yahoo_eurczk`.
+**Klíč** · `yahoo_bez_roku` (jediný záznam pro všechna data z Yahoo, tickery uvádí příloha C). Dřívější samostatné záznamy, zrušené 31. 12. 2026: [EXV1.DE](https://finance.yahoo.com/quote/EXV1.DE/history/) `yahoo_exv1`, [EXSA.DE](https://finance.yahoo.com/quote/EXSA.DE/history/) `yahoo_exsa` a [EURCZK=X](https://finance.yahoo.com/quote/EURCZK=X/history/) `yahoo_eurczk`.
 
 ## Opora pro text
 

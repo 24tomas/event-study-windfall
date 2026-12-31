@@ -10,7 +10,7 @@ Bez data · Online. Ověřeno 13. 12. 2026.
 
 **Odkaz do plánu** · O 96 · C 125–126
 
-**Klíč** · `fiodividendy_bez_roku`
+**Klíč** · `fio_bez_roku` (společný záznam pro přehledy za roky 2021 a 2022)
 
 ## Opora pro text
 
