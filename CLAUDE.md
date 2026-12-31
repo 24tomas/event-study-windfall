@@ -104,6 +104,12 @@ daně** a má zdroj doložený nezávisle na pohybu cen. Nejde o formální pře
   Příznivé čtení úniku dokládá Fio (**Ranní přehled 10. 10. 2022**): růst ČEZ se vypařil, protože se
   nepotvrdila spekulace, že ČEZ dani nebude podléhat. Ranní přehled 7. 10. 2022 uvádí jen růst ČEZ
   6. 10. o 5,61 % na 932 Kč, důvod ne.
+- **E1 a regulace cen elektřiny:** týž večer 6. 10. 2022 ministr mluvil i o regulaci cen elektřiny podle nákladů
+  jednotlivých typů elektráren (Echo24 7. 10. 2022, 6:45; Fio 6. 10. 2022, 22:43). Týká se ČEZ, ne bank → reakci ČEZ
+  na E1 ani rozdíl ČEZ − banky nepřipisovat samotné dani. Dohledáno až 31. 12. 2026, příznak `zkresleno` se u E1 nemění;
+  závěry podle GARCH-t by se nezměnily, v OLS by z pěti podporujících výsledků zbyly tři.
+- **Dobový odhad pro banky (H2):** Patria Finance čekala růst efektivní míry zdanění z 19 % u KB na 19–21 % a u Monety
+  na 22–27 % (Ekonomický deník 7. 10. 2022).
 - **28.–29. 7. 2022 (E0b, t = −2 a −1):** CAR portfolia bank −5,92 % (ČEZ 28. 7. AR −4,47 %) ještě před premiérovým výrokem. Fio
   (ranní přehled 1. 8. 2022) pokles spojuje s možnou mimořádnou daní; Moneta 28. 7. při výsledcích předpokládala
   zdanění i finančního sektoru. Dohledáno až podle pohybu cen → **netestovat**, jen přiznat v textu. Závěr o bankách

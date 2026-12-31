@@ -4,7 +4,7 @@ U~společných zpráv se výnosy tří akcií měří ve stejných dnech. I~slab
 
 \subsection{Data a konstrukce řad}\label{sec:rady}
 
-Za roky 2021--2022 připadá na každou akcii 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Po doplnění chybějící dividendy KB jsou řady sladěny s~pražským kalendářem. V~indexu PX mají sledované akcie velkou váhu, takže by se část jejich reakce připsala trhu. Trh proto zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
+Za roky 2021--2022 připadá na každou akcii 503~denních výnosů z~korunových cen upravených o~dividendy \parencite{yahoo_bez_roku}. Po doplnění chybějící dividendy KB jsou řady sladěny s~pražským kalendářem. V~indexu PX měly ČEZ, KB a~Erste v~červnu 2022 váhu po $20\,\%$ \parencite{pokorny2022a}, takže by se část jejich reakce připsala trhu. Trh proto zastupuje cenový index STOXX Europe~600 v~eurech \parencite{investing_bez_roku}.
 
 Pro sčítání v~čase se používají logaritmické výnosy. Portfolio bank se denně vyvažuje rovným dílem, takže se nejprve zprůměrují prosté výnosy obou bank a~teprve po přičtení jedné se výsledek logaritmuje. Pro H2 se tento výnos odečítá od logaritmického výnosu ČEZ. Rozptyl rozdílové řady (LS) tak zohledňuje i~souběžný pohyb obou stran.
 
@@ -34,7 +34,7 @@ Oboustranný $t$-test poměřuje CAR jeho směrodatnou chybou. K~denním šokům
 \end{equation}
 Zde $N$ značí počet dnů a~$\hat\sigma^2$ odhad rozptylu chyb. Při nulové očekávané reakci a~nezávislých normálních chybách se stálým rozptylem má podíl CAR a~jeho směrodatné chyby Studentovo rozdělení s~248~stupni volnosti.
 
-Pro přímé porovnání zpráv má každý den obou oken v~regresi vlastní umělou proměnnou. Její koeficient zachytí AR vůči modelu odhadnutému z~předchozích seancí \parencite[s.~\mbox{508--509}]{gelbach2013}. U~H3 klasický $F$-test lineárního omezení v~OLS \parencite[s.~\mbox{172--173}]{binder1985} porovnává součet koeficientů při debatě o~zpětném zdanění (E2) postupně se součty při oznámení (E1) a~hlasování (E3).
+Pro přímé porovnání zpráv má každý den obou oken v~regresi vlastní umělou proměnnou. Její koeficient zachytí AR vůči modelu odhadnutému z~předchozích seancí \parencite[s.~\mbox{508--509}]{gelbach2013}. Hypotézy o~těchto koeficientech lze testovat jako lineární omezení \parencite[s.~\mbox{172--173}]{binder1985}. U~H3 proto $F$-test v~OLS porovnává součet koeficientů při debatě o~zpětném zdanění (E2) postupně se součty při oznámení (E1) a~hlasování (E3).
 
 \subsection{Diagnostika a proměnlivá volatilita}\label{sec:volatilita}
 
